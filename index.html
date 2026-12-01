@@ -33117,36 +33117,67 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
       return;
     }
 
-    /* Optional Live Gemini API if key is set (multi-model fallback + clear error) */
+    /* Optional Live Gemini API if key is set (auto-discover ListModels + fallback) */
     var key = String(lsGet(GKEY) || '').trim().replace(/^["']|["']$/g, '');
     if(key){
-      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-1.5-flash'];
-      var lastGemErr = '';
-      var tryGemini = function(idx){
-        if(idx >= models.length){
+      var cachedModel = '';
+      try{ cachedModel = sessionStorage.getItem('mahaAI_gemModel') || ''; }catch(e){}
+      var callGen = function(modelList, idx, firstErr){
+        if(idx >= modelList.length){
           fetchWorldKnowledge(q, function(wikiAns){
-            var out = wikiAns || ('⚠ Gemini API Error: ' + (lastGemErr || 'Network/Key error') + ' — Settings (⚙) mein apni Gemini API key check karein. (ERP, Math, Unit Convert, Banner aur File Editing bina internet ke bhi 100% kaam karte hain!)');
+            var out = wikiAns || ('⚠ Gemini API Error: ' + (firstErr || 'Network/Key error') + ' — Settings (⚙) mein apni Gemini API key check karein. (ERP, Math, Unit Convert, Banner aur File Editing bina internet ke bhi 100% kaam karte hain!)');
             addMsg('bot', out); speakOut(out);
           });
           return;
         }
-        fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[idx] + ':generateContent?key=' + encodeURIComponent(key), {
+        var m = modelList[idx].replace(/^models\//, '');
+        fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(key), {
           method:'POST',
           headers:{'Content-Type':'application/json'},
           body:JSON.stringify({contents:[{parts:[{text:'You are Maha AI, a friendly female assistant for MahaIndustries. Answer accurately in simple, easy-to-understand Hindi/Hinglish: ' + q}]}]})
         }).then(function(r){ return r.json(); }).then(function(d){
           var ans = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text);
-          if(ans){ addMsg('bot', ans); speakOut(ans); }
-          else {
-            if(d && d.error && d.error.message) lastGemErr = d.error.message;
-            tryGemini(idx + 1);
+          if(ans){
+            try{ sessionStorage.setItem('mahaAI_gemModel', m); }catch(e){}
+            addMsg('bot', ans); speakOut(ans);
+          } else {
+            var em = (d && d.error && d.error.message) ? (m + ': ' + d.error.message) : '';
+            callGen(modelList, idx + 1, firstErr || em);
           }
         }).catch(function(err){
-          if(err && err.message) lastGemErr = err.message;
-          tryGemini(idx + 1);
+          var em = (err && err.message) ? (m + ': ' + err.message) : '';
+          callGen(modelList, idx + 1, firstErr || em);
         });
       };
-      tryGemini(0);
+
+      if(cachedModel){
+        callGen([cachedModel], 0, '');
+      } else {
+        fetch('https://generativelanguage.googleapis.com/v1beta/models?key=' + encodeURIComponent(key))
+          .then(function(r){ return r.json(); })
+          .then(function(d){
+            if(d && d.error && d.error.message){
+              callGen([], 0, d.error.message);
+              return;
+            }
+            var avail = (d && d.models || []).filter(function(x){
+              return x && x.name && Array.isArray(x.supportedGenerationMethods) && x.supportedGenerationMethods.indexOf('generateContent') !== -1 && /gemini/i.test(x.name);
+            }).map(function(x){ return x.name.replace(/^models\//, ''); });
+            avail.sort(function(a, b){
+              var score = function(n){
+                if(/2\.5-flash/i.test(n) && !/lite|preview|image|tts/i.test(n)) return 0;
+                if(/flash/i.test(n) && !/image|tts|audio/i.test(n)) return 1;
+                if(/pro/i.test(n)) return 2;
+                return 3;
+              };
+              return score(a) - score(b);
+            });
+            if(!avail.length) avail = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+            callGen(avail.slice(0, 5), 0, '');
+          }).catch(function(err){
+            callGen(['gemini-2.5-flash', 'gemini-2.0-flash'], 0, (err && err.message) || '');
+          });
+      }
       return;
     }
 
