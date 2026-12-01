@@ -33117,23 +33117,36 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
       return;
     }
 
-    /* Optional Live Gemini API if key is set */
-    var key = lsGet(GKEY);
+    /* Optional Live Gemini API if key is set (multi-model fallback + clear error) */
+    var key = String(lsGet(GKEY) || '').trim().replace(/^["']|["']$/g, '');
     if(key){
-      fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=' + encodeURIComponent(key), {
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify({contents:[{parts:[{text:'You are Maha AI, a friendly female assistant for MahaIndustries. Answer accurately in simple, easy-to-understand Hindi/Hinglish: ' + q}]}]})
-      }).then(function(r){ return r.json(); }).then(function(d){
-        var ans = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0].text);
-        if(ans){ addMsg('bot', ans); speakOut(ans); }
-        else throw new Error('no-ans');
-      }).catch(function(){
-        fetchWorldKnowledge(q, function(wikiAns){
-          var out = wikiAns || 'Is sawal ka jawab abhi internet/API se nahi mil saka. ERP data, Math, Unit Convert, Banner Design aur File Editing bina internet ke bhi 100% kaam karte hain!';
-          addMsg('bot', out); speakOut(out);
+      var models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+      var lastGemErr = '';
+      var tryGemini = function(idx){
+        if(idx >= models.length){
+          fetchWorldKnowledge(q, function(wikiAns){
+            var out = wikiAns || ('⚠ Gemini API Error: ' + (lastGemErr || 'Network/Key error') + ' — Settings (⚙) mein apni Gemini API key check karein. (ERP, Math, Unit Convert, Banner aur File Editing bina internet ke bhi 100% kaam karte hain!)');
+            addMsg('bot', out); speakOut(out);
+          });
+          return;
+        }
+        fetch('https://generativelanguage.googleapis.com/v1beta/models/' + models[idx] + ':generateContent?key=' + encodeURIComponent(key), {
+          method:'POST',
+          headers:{'Content-Type':'application/json'},
+          body:JSON.stringify({contents:[{parts:[{text:'You are Maha AI, a friendly female assistant for MahaIndustries. Answer accurately in simple, easy-to-understand Hindi/Hinglish: ' + q}]}]})
+        }).then(function(r){ return r.json(); }).then(function(d){
+          var ans = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text);
+          if(ans){ addMsg('bot', ans); speakOut(ans); }
+          else {
+            if(d && d.error && d.error.message) lastGemErr = d.error.message;
+            tryGemini(idx + 1);
+          }
+        }).catch(function(err){
+          if(err && err.message) lastGemErr = err.message;
+          tryGemini(idx + 1);
         });
-      });
+      };
+      tryGemini(0);
       return;
     }
 
@@ -33214,10 +33227,11 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
 
   window.mahaAiSaveKey = function(){
     var k = document.getElementById('mahaAiKeyIn');
-    lsSet(GKEY, (k && k.value || '').trim());
+    var cleanKey = (k && k.value || '').trim().replace(/^["']|["']$/g, '');
+    lsSet(GKEY, cleanKey);
     var c = document.getElementById('mahaAiCfg');
     if(c) c.classList.remove('show');
-    if(typeof toast === 'function') toast('AI API Key saved!');
+    if(typeof toast === 'function') toast(cleanKey ? 'Gemini API Key saved! Ab koi bhi sawal puchein.' : 'API Key cleared.');
   };
 
   function applyVoiceMaster(on){
