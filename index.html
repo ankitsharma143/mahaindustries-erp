@@ -1034,6 +1034,30 @@ body.rbac-locked #loginOv{display:flex}
 @media(max-width:640px){.top-voice-btn span,.top-upi-btn span{display:none}.an-bar-row{grid-template-columns:110px 1fr 75px;font-size:11px}}
 </style>
 
+<style id="mahaMobileScrollFix">
+@media(max-width:900px){
+  .topbar{max-width:100vw!important;box-sizing:border-box!important;flex-wrap:wrap!important}
+  .topbar .top-actions{
+    order:20!important;
+    flex:1 1 100%!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    margin-left:0!important;
+    overflow-x:auto!important;
+    overflow-y:hidden!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-x!important;
+    flex-wrap:nowrap!important;
+    gap:6px!important;
+    padding:5px 2px 6px!important;
+    scrollbar-width:none;
+  }
+  .topbar .top-actions::-webkit-scrollbar{display:none}
+  .topbar .top-actions > *{flex:0 0 auto!important;white-space:nowrap!important}
+  .sidebar{overflow-y:auto!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior:contain!important;touch-action:pan-y!important}
+}
+</style>
 </head>
 <body>
 <div id="mahaLuxurySplash" role="presentation" aria-label="Welcome to MahaIndustries — A Brand Of India" onclick="if(window.__erpShow)window.__erpShow(true)">
@@ -32362,6 +32386,7 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     </div>
     <div class="mai-head-r">
       <button type="button" id="maiMasterBtn" class="mai-icobtn" onclick="toggleMahaVoiceMaster()" title="Poore App mein Voice ON/OFF">🎙 ON</button><button type="button" id="maiLangBtn" class="mai-icobtn" onclick="mahaAiToggleLang()" title="Switch Hindi / English Voice">HI</button>
+      <button type="button" id="maiStopBtn" class="mai-icobtn" onclick="mahaAiStopSpeaking()" title="Bolna turant rokein (Stop)" style="display:none;background:#dc2626;color:#fff;border-color:#ef4444;width:auto;padding:0 9px;font-size:11px;font-weight:700">⏹ Stop</button>
       <button type="button" id="maiSpeakBtn" class="mai-icobtn" onclick="mahaAiToggleSpeak()" title="Auto Voice Reply On/Off">🔊</button>
       <button type="button" class="mai-icobtn" onclick="mahaAiToggleCfg()" title="Optional AI API Setup">⚙</button>
       <button type="button" class="mai-icobtn" onclick="toggleMahaAi()" title="Close">×</button>
@@ -32383,11 +32408,51 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     <button type="button" class="mai-chip" onclick="mahaAiAsk('Special wholesale offer banner banao Dev Namkeen ₹145')">🎨 Banner Banao</button><button type="button" class="mai-chip" onclick="mahaAiAsk('10 quintal to kg')">⚖️ Unit Convert</button><button type="button" class="mai-chip" onclick="mahaAiAsk('50000 ka 18% GST kitna hoga')">🧮 Math / GST</button><button type="button" class="mai-chip" onclick="document.getElementById('maiFileIn').click()">📎 File Edit</button><button type="button" class="mai-chip" onclick="mahaAiAsk('New customer add karo')">➕ Voice Entry</button>
   </div>
   <div id="mahaAiMsgs" class="mai-msgs"></div>
-  <div id="mahaAiCfg" class="mai-cfg">
-    <b>Optional Gemini API Key</b> (general sawalon ke liye; ERP data &amp; voice entry bina key ke bhi 100% kaam karta hai):
+  <div id="mahaAiCfg" class="mai-cfg" style="max-height:320px;overflow-y:auto">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px">
+      <b>🎙 Voice Tuning &amp; Local Bhasha</b>
+      <button type="button" class="mai-mini-btn" onclick="mahaAiTestVoice()">🔊 Test Voice</button>
+    </div>
+    <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px">
+      <button type="button" class="mai-mini-btn" onclick="mahaAiPreset(1.03,0.98)">✨ Gemini Natural</button>
+      <button type="button" class="mai-mini-btn" onclick="mahaAiPreset(1.13,0.96)">👧 Sweet Girl</button>
+      <button type="button" class="mai-mini-btn" onclick="mahaAiPreset(0.96,0.88)">🧘 Calm</button>
+      <button type="button" class="mai-mini-btn" onclick="mahaAiPreset(1.00,1.12)">⚡ Fast</button>
+    </div>
+    <label style="display:block;font-size:11px;margin:4px 0 2px">Voice / Aawaz Chunein:</label>
+    <select id="maiVoiceSel" onchange="mahaAiSaveVoiceCfg()" style="width:100%;padding:5px 7px;border-radius:6px;border:1px solid #cbd5e1;font-size:11.5px;margin-bottom:6px">
+      <option value="">Auto (Best Gemini / Google Girl Voice)</option>
+    </select>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+      <div>
+        <label style="font-size:11px;display:flex;justify-content:space-between"><span>Pitch (Sur):</span><b id="maiPitchVal">1.04</b></label>
+        <input id="maiPitchIn" type="range" min="0.65" max="1.45" step="0.01" value="1.04" oninput="mahaAiSaveVoiceCfg()" style="width:100%;margin:2px 0">
+      </div>
+      <div>
+        <label style="font-size:11px;display:flex;justify-content:space-between"><span>Speed (Gati):</span><b id="maiRateVal">0.97</b></label>
+        <input id="maiRateIn" type="range" min="0.65" max="1.45" step="0.01" value="0.97" oninput="mahaAiSaveVoiceCfg()" style="width:100%;margin:2px 0">
+      </div>
+    </div>
+    <label style="display:block;font-size:11px;margin:2px 0">Bhasha / Local Language (Gemini Style):</label>
+    <select id="maiLocalLangSel" onchange="mahaAiSaveVoiceCfg()" style="width:100%;padding:5px 7px;border-radius:6px;border:1px solid #cbd5e1;font-size:11.5px;margin-bottom:8px">
+      <option value="auto">🌐 Auto (Jis bhasha mein puchein usi mein jawab)</option>
+      <option value="Hinglish (simple Hindi + English mix)">🇮🇳 Hinglish (Simple Bolchal)</option>
+      <option value="Sudh Hindi (Devanagari)">🇮🇳 Hindi (शुद्ध हिन्दी)</option>
+      <option value="Desi / UP Local Boli (Khadi Boli / Dehati friendly tone)">🌾 Local UP / Desi Boli</option>
+      <option value="Bhojpuri">🎵 Bhojpuri (भोजपुरी)</option>
+      <option value="Haryanvi">💪 Haryanvi (हरियाणवी)</option>
+      <option value="Punjabi">🥁 Punjabi (ਪੰਜਾਬੀ)</option>
+      <option value="Marathi">🚩 Marathi (मराठी)</option>
+      <option value="Gujarati">🦁 Gujarati (ગુજરાતી)</option>
+      <option value="Bengali">🎨 Bengali (বাংলা)</option>
+      <option value="Tamil">🏛 Tamil (தமிழ்)</option>
+      <option value="Telugu">⭐ Telugu (తెలుగు)</option>
+      <option value="English (Indian conversational)">🌍 English (India)</option>
+    </select>
+    <b>Optional Gemini API Key</b> (sabhi bhashaon &amp; duniya bhar ke sawalon ke liye):
     <input id="mahaAiKeyIn" type="password" placeholder="AIza... (optional)">
-    <div style="display:flex;justify-content:flex-end;gap:6px">
-      <button type="button" class="mai-mini-btn" onclick="mahaAiSaveKey()">Save Key</button>
+    <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px">
+      <button type="button" class="mai-mini-btn" onclick="mahaAiSaveKey()">Save Settings</button>
     </div>
   </div>
   <div class="mai-foot">
@@ -32406,6 +32471,25 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
   var SPEAK_KEY = 'mahaAI_autoSpeak';
   var LANG_KEY  = 'mahaAI_lang';
   var GKEY      = 'mahaAI_geminiKey';
+  var PITCH_KEY = 'mahaAI_pitch';
+  var RATE_KEY  = 'mahaAI_rate';
+  var VNAME_KEY = 'mahaAI_voiceName';
+  var LLANG_KEY = 'mahaAI_localLang';
+  function getPitch(){ return Math.max(0.65, Math.min(1.45, parseFloat(lsGet(PITCH_KEY) || '1.04') || 1.04)); }
+  function getRate(){ return Math.max(0.65, Math.min(1.45, parseFloat(lsGet(RATE_KEY) || '0.97') || 0.97)); }
+  function getVoiceName(){ return lsGet(VNAME_KEY) || ''; }
+  function getLocalLang(){ return lsGet(LLANG_KEY) || 'auto'; }
+  function detectSpeechLang(text){
+    var ll = getLocalLang();
+    if(/[ऀ-ॿ]/.test(text || '')) return /Marathi/i.test(ll) ? 'mr-IN' : 'hi-IN';
+    if(/[਀-੿]/.test(text || '')) return 'pa-IN';
+    if(/[઀-૿]/.test(text || '')) return 'gu-IN';
+    if(/[ঀ-৿]/.test(text || '')) return 'bn-IN';
+    if(/[஀-௿]/.test(text || '')) return 'ta-IN';
+    if(/[ఀ-౿]/.test(text || '')) return 'te-IN';
+    if(/English/i.test(ll)) return 'en-IN';
+    return voiceLang || 'hi-IN';
+  }
   var autoSpeak = true;
   var voiceLang = 'hi-IN';
   var activeField = null;
@@ -32451,8 +32535,10 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     }
     if(fab) fab.classList.toggle('speaking', !!speaking);
     if(av) av.classList.toggle('speaking', !!speaking);
+    var stopB = document.getElementById('maiStopBtn');
+    if(stopB) stopB.style.display = speaking ? 'inline-flex' : 'none';
     if(lbl){
-      lbl.textContent = speaking ? '🔊 Bol rahi hoon...' : (listening ? '🎙 Sun rahi hoon... Boliye' : 'Tap to hear welcome • Mic se puchein');
+      lbl.textContent = speaking ? '🔊 Bol rahi hoon... (Stop dabakar rokein)' : (listening ? '🎙 Sun rahi hoon... Boliye' : 'Poochiye — main pura jawab bolkar dungi');
     }
   }
 
@@ -32482,7 +32568,9 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     if(!isHindiVoice) return s.replace(/\s+/g, ' ').trim();
     var map = [
       [/Welcome to MahaIndustries/gi, 'वेलकम टू महा इंडस्ट्रीज'],
-      [/Main Maha AI hoon/gi, 'मैं महा ए आई हूँ'],
+      [/Main Mahu hoon/gi, 'मैं महू हूँ'],
+      [/Main Maha AI hoon/gi, 'मैं महू हूँ'],
+      [/\bMahu\b/gi, 'महू'],
       [/aapki kis tarah sahayta kar sakti hoon/gi, 'आपकी किस तरह सहायता कर सकती हूँ'],
       [/MahaIndustries/gi, 'महा इंडस्ट्रीज'],
       [/Maha AI/gi, 'महा ए आई'],
@@ -32501,32 +32589,167 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
   }
 
   var talkFallbackTimer = null;
-  function speakOut(text){
-    if(!voiceMasterOn || !autoSpeak || !('speechSynthesis' in window)) return;
+  var speechQueue = [];
+  var speechStopped = false;
+  var speechChunkIdx = 0;
+
+  function splitIntoSpeechChunks(clean){
+    if(!clean) return [];
+    var parts = clean.split(/(?<=[।.!?\n])\s+/);
+    var chunks = [];
+    var cur = '';
+    for(var i=0;i<parts.length;i++){
+      var p = String(parts[i] || '').trim();
+      if(!p) continue;
+      if((cur + ' ' + p).trim().length <= 220){
+        cur = (cur ? cur + ' ' : '') + p;
+      } else {
+        if(cur) chunks.push(cur);
+        if(p.length <= 220){
+          cur = p;
+        } else {
+          var words = p.split(/\s+/);
+          var buf = '';
+          for(var w=0;w<words.length;w++){
+            if((buf + ' ' + words[w]).trim().length > 200){
+              if(buf) chunks.push(buf);
+              buf = words[w];
+            } else {
+              buf = (buf ? buf + ' ' : '') + words[w];
+            }
+          }
+          cur = buf;
+        }
+      }
+    }
+    if(cur) chunks.push(cur);
+    return chunks;
+  }
+
+  window.mahaAiStopSpeaking = function(){
+    speechStopped = true;
+    speechQueue = [];
+    speechChunkIdx = 0;
+    if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
     try{
-      window.speechSynthesis.cancel();
+      if(window.AndroidTTS && typeof window.AndroidTTS.stop === 'function'){
+        window.AndroidTTS.stop();
+      }
+    }catch(e){}
+    try{
+      if('speechSynthesis' in window) window.speechSynthesis.cancel();
+    }catch(e){}
+    setTalkingState(false, false);
+  };
+
+  function speakNextChunk(){
+    if(speechStopped || !voiceMasterOn || !autoSpeak || speechChunkIdx >= speechQueue.length){
       if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
-      var voice = pickRealGirlVoice();
-      var isHi = voice ? /^hi/i.test(voice.lang || '') : (voiceLang === 'hi-IN');
-      var clean = toNaturalHindiSpeech(text, isHi);
-      if(!clean) return;
-      var u = new SpeechSynthesisUtterance(clean.slice(0, 320));
+      setTalkingState(false, false);
+      return;
+    }
+    var chunk = speechQueue[speechChunkIdx++];
+    if(!chunk){ speakNextChunk(); return; }
+
+    var pVal = getPitch(), rVal = getRate(), vName = getVoiceName();
+    var cLang = detectSpeechLang(chunk);
+    /* Native Android APK TextToSpeech Bridge */
+    if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
+      setTalkingState(true, false);
+      if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
+      talkFallbackTimer = setTimeout(function(){
+        if(!speechStopped) speakNextChunk();
+      }, Math.min(25000, Math.max(4000, chunk.length * 110)));
+      if(typeof window.AndroidTTS.speakWithConfig === 'function'){
+        window.AndroidTTS.speakWithConfig(chunk, cLang, pVal, rVal, vName);
+      } else {
+        window.AndroidTTS.speak(chunk, cLang);
+      }
+      return;
+    }
+
+    if(!('speechSynthesis' in window)){
+      setTalkingState(false, false);
+      return;
+    }
+    try{
+      var voice = null;
+      if(vName && cachedVoices.length){
+        voice = cachedVoices.find(function(v){ return v.name === vName; }) || null;
+      }
+      if(!voice) voice = pickRealGirlVoice();
+      var u = new SpeechSynthesisUtterance(chunk);
       if(voice){
         u.voice = voice;
-        u.lang = voice.lang || voiceLang;
+        u.lang = voice.lang || cLang;
       } else {
-        u.lang = voiceLang;
+        u.lang = cLang;
       }
-      u.pitch = 1.12;
-      u.rate = 0.97;
+      u.pitch = pVal;
+      u.rate = rVal;
       u.volume = 1.0;
       u.onstart = function(){ setTalkingState(true, false); };
-      u.onend = function(){ if(talkFallbackTimer) clearTimeout(talkFallbackTimer); setTalkingState(false, false); };
-      u.onerror = function(){ if(talkFallbackTimer) clearTimeout(talkFallbackTimer); setTalkingState(false, false); };
+      u.onend = function(){
+        if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
+        if(!speechStopped) speakNextChunk();
+      };
+      u.onerror = function(){
+        if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
+        if(!speechStopped) speakNextChunk();
+      };
       setTalkingState(true, false);
-      talkFallbackTimer = setTimeout(function(){ setTalkingState(false, false); }, Math.min(14000, Math.max(2200, clean.length * 75)));
+      if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
+      talkFallbackTimer = setTimeout(function(){
+        if(!speechStopped) speakNextChunk();
+      }, Math.min(22000, Math.max(3500, chunk.length * 100)));
       window.speechSynthesis.speak(u);
-    }catch(e){ setTalkingState(false, false); }
+    }catch(e){
+      setTalkingState(false, false);
+    }
+  }
+
+  window.mahaAiTtsDone = function(){
+    if(talkFallbackTimer) clearTimeout(talkFallbackTimer);
+    if(!speechStopped && speechChunkIdx < speechQueue.length){
+      speakNextChunk();
+    } else {
+      setTalkingState(false, false);
+    }
+  };
+
+  function speakOut(text){
+    if(!voiceMasterOn || !autoSpeak) return;
+    try{
+      window.mahaAiStopSpeaking();
+      speechStopped = false;
+      var isHi = (voiceLang === 'hi-IN');
+      if(window.AndroidTTS && typeof window.AndroidTTS.getStatus === 'function'){
+        var st = window.AndroidTTS.getStatus();
+        var stEl = document.getElementById('maiStageStatus');
+        if(stEl && st && st.indexOf('ERROR') === 0){
+          stEl.textContent = '⚠ Phone TTS Engine Error: ' + st;
+        }
+      } else if(!('speechSynthesis' in window)){
+        var stEl2 = document.getElementById('maiStageStatus');
+        if(stEl2) stEl2.textContent = '⚠ Is device par voice support nahi hai';
+        return;
+      } else {
+        if(window.speechSynthesis.paused) window.speechSynthesis.resume();
+        var voice = pickRealGirlVoice();
+        if(voice) isHi = /^hi/i.test(voice.lang || '');
+      }
+      var clean = toNaturalHindiSpeech(text, isHi)
+        .replace(/https?:\/\/\S+/g, '')
+        .replace(/%/g, ' percent ')
+        .replace(/&/g, ' aur ')
+        .replace(/\s+/g, ' ').trim();
+      if(!clean) return;
+      speechQueue = splitIntoSpeechChunks(clean);
+      speechChunkIdx = 0;
+      setTimeout(speakNextChunk, 50);
+    }catch(e){
+      setTalkingState(false, false);
+    }
   }
 
   window.mahaAiGreetNow = function(){
@@ -33134,7 +33357,7 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
         fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(m) + ':generateContent?key=' + encodeURIComponent(key), {
           method:'POST',
           headers:{'Content-Type':'application/json'},
-          body:JSON.stringify({contents:[{parts:[{text:'You are Maha AI, a friendly female assistant for MahaIndustries. Answer accurately in simple, easy-to-understand Hindi/Hinglish: ' + q}]}]})
+          body:JSON.stringify({contents:[{parts:[{text:'You are Maha AI, a warm, intelligent female assistant for MahaIndustries (like Google Gemini). Reply in a natural, friendly human-like conversational female tone. ' + (getLocalLang()==='auto' ? 'Detect the exact language/dialect the user wrote in (Hindi, Hinglish, Bhojpuri, Haryanvi, Punjabi, Marathi, Gujarati, Bengali, Tamil, Telugu, local UP boli, or English) and reply in that exact same language naturally.' : 'Reply strictly in ' + getLocalLang() + '.') + ' User question: ' + q}]}]})
         }).then(function(r){ return r.json(); }).then(function(d){
           var ans = (d && d.candidates && d.candidates[0] && d.candidates[0].content && d.candidates[0].content.parts && d.candidates[0].content.parts[0] && d.candidates[0].content.parts[0].text);
           if(ans){
@@ -33223,7 +33446,10 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     d.classList.toggle('open', opening);
     if(opening){
       var msgs = document.getElementById('mahaAiMsgs');
-      if(msgs && !msgs.children.length){
+      var greeted = false;
+      try{ greeted = sessionStorage.getItem('mahaAI_greetedOnce') === '1'; }catch(e){}
+      if(msgs && !msgs.children.length && !greeted){
+        try{ sessionStorage.setItem('mahaAI_greetedOnce', '1'); }catch(e){}
         var wg = 'Welcome to MahaIndustries! Main Maha AI hoon, aapki kis tarah sahayta kar sakti hoon?';
         addMsg('bot', wg);
         speakOut(wg);
@@ -33238,7 +33464,7 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     lsSet(SPEAK_KEY, autoSpeak ? '1' : '0');
     var b = document.getElementById('maiSpeakBtn');
     if(b){ b.classList.toggle('muted', !autoSpeak); b.textContent = autoSpeak ? '🔊' : '🔇'; }
-    if(!autoSpeak && 'speechSynthesis' in window) try{ window.speechSynthesis.cancel(); }catch(e){}
+    if(!autoSpeak) mahaAiStopSpeaking();
   };
 
   window.mahaAiToggleLang = function(){
@@ -33249,10 +33475,75 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     if(typeof toast === 'function') toast('Voice Language: ' + (voiceLang === 'hi-IN' ? 'Hindi (hi-IN)' : 'English India (en-IN)'));
   };
 
+  function populateVoiceDropdown(){
+    var sel = document.getElementById('maiVoiceSel');
+    if(!sel) return;
+    var cur = getVoiceName();
+    var opts = '<option value="">Auto (Best Gemini / Google Girl Voice)</option>';
+    try{
+      if(window.AndroidTTS && typeof window.AndroidTTS.getVoicesList === 'function'){
+        var raw = String(window.AndroidTTS.getVoicesList() || '');
+        if(raw){
+          raw.split('||').forEach(function(item){
+            if(!item) return;
+            var parts = item.split('::');
+            var vn = parts[0], vl = parts[1] || '';
+            opts += '<option value="' + vn.replace(/"/g,'&quot;') + '">' + vn + (vl ? ' ('+vl+')' : '') + '</option>';
+          });
+        }
+      } else if(cachedVoices && cachedVoices.length){
+        cachedVoices.filter(function(v){ return /hi|en-in|pa|gu|mr|bn|ta|te|female|swara|neerja|google/i.test((v.name||'')+' '+(v.lang||'')); })
+          .concat(cachedVoices.slice(0, 12))
+          .forEach(function(v){
+            opts += '<option value="' + String(v.name).replace(/"/g,'&quot;') + '">' + v.name + ' (' + v.lang + ')</option>';
+          });
+      }
+    }catch(e){}
+    sel.innerHTML = opts;
+    sel.value = cur;
+  }
+
+  window.mahaAiSaveVoiceCfg = function(){
+    var p = document.getElementById('maiPitchIn');
+    var r = document.getElementById('maiRateIn');
+    var v = document.getElementById('maiVoiceSel');
+    var l = document.getElementById('maiLocalLangSel');
+    if(p){ lsSet(PITCH_KEY, p.value); var pv = document.getElementById('maiPitchVal'); if(pv) pv.textContent = Number(p.value).toFixed(2); }
+    if(r){ lsSet(RATE_KEY, r.value); var rv = document.getElementById('maiRateVal'); if(rv) rv.textContent = Number(r.value).toFixed(2); }
+    if(v) lsSet(VNAME_KEY, v.value || '');
+    if(l) lsSet(LLANG_KEY, l.value || 'auto');
+  };
+
+  window.mahaAiPreset = function(pitch, rate){
+    var p = document.getElementById('maiPitchIn');
+    var r = document.getElementById('maiRateIn');
+    if(p) p.value = pitch;
+    if(r) r.value = rate;
+    mahaAiSaveVoiceCfg();
+    mahaAiTestVoice();
+  };
+
+  window.mahaAiTestVoice = function(){
+    var ll = getLocalLang();
+    var sample = 'Namaste! Main Maha AI hoon. Meri aawaz aur bolne ki speed ab aapke hisab se set ho gayi hai.';
+    if(/Bhojpuri/i.test(ll)) sample = 'Pranam! Ham Maha AI bani, batai aapke ka madad kari?';
+    else if(/Punjabi/i.test(ll)) sample = 'Sat Sri Akal! Main Maha AI haan, dasso main tuhadi ki madad karaan?';
+    else if(/Haryanvi/i.test(ll)) sample = 'Ram Ram ji! Main Maha AI su, batao ke kaam karwana hai?';
+    else if(/English/i.test(ll)) sample = 'Hello! I am Maha AI. My voice pitch and speed are now tuned for you.';
+    speakOut(sample);
+  };
+
   window.mahaAiToggleCfg = function(){
     var c = document.getElementById('mahaAiCfg');
     var k = document.getElementById('mahaAiKeyIn');
+    var p = document.getElementById('maiPitchIn');
+    var r = document.getElementById('maiRateIn');
+    var l = document.getElementById('maiLocalLangSel');
     if(k) k.value = lsGet(GKEY);
+    if(p){ p.value = getPitch(); var pv = document.getElementById('maiPitchVal'); if(pv) pv.textContent = getPitch().toFixed(2); }
+    if(r){ r.value = getRate(); var rv = document.getElementById('maiRateVal'); if(rv) rv.textContent = getRate().toFixed(2); }
+    if(l) l.value = getLocalLang();
+    populateVoiceDropdown();
     if(c) c.classList.toggle('show');
   };
 
