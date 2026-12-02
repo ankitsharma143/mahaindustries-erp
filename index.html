@@ -1221,7 +1221,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">▥</span>Reports</a><div class="sub"><a data-page="reports">Live Overview</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-page="report" data-tab="purreg">Purchase Report</a><a data-page="report" data-tab="customer">Customer Account Statement</a><a data-page="report" data-tab="supplier">Supplier Account Statement</a><a data-page="report" data-tab="sale">Item Wise Sale Summary</a><a data-page="report" data-tab="purchase">Item Wise Purchase Summary</a><a data-page="bomcost">BOM Costing (Old BOM)</a><a data-page="report" data-tab="recon">Bill / Bilty vs GRN Reconciliation</a><a data-page="report" data-tab="jv">Journal Transaction Report</a><a data-page="report" data-tab="issue">Item Wise Issue Summary</a><a data-page="report" data-tab="receive">Item Wise Receive Summary</a><a data-page="report" data-tab="repl">Replacement Summary (Customer / Supplier wise)</a><a data-page="report" data-tab="parts">Parts Account Statement</a><a data-mod="sales-orders">Sales Report</a><a data-page="report" data-tab="stock">Stock Report</a><a data-page="report" data-tab="fg">Finished Goods Statement</a><a data-mod="dispatch-entry">Dispatch Report</a><a data-page="report" data-tab="dies">Dies Report (who has which die)</a><a data-page="report" data-tab="dietr">Die Transfer Report</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">⚙</span>Settings</a><div class="sub"><a data-company="1">Company</a><a data-mod="users-roles">Users &amp; Roles</a><a data-set="rwa" onclick="adReportNo()">Report WhatsApp Nos.</a><a data-set="sig" onclick="adSig()">Message Signature</a><a data-set="rd" onclick="rdEdit('Store')">Update Store</a><a data-set="rd" onclick="rdEdit('Accounts')">Update Accounts</a><a data-set="rd" onclick="rdEdit('Dispatch')">Update Dispatch</a><a data-set="lg" onclick="lgToggle()">Login Screen</a></div></div></nav><script>/* Build 269: the menu as it is in the software (before any arrangement) */window.__navDefault=[...document.querySelectorAll('.nav a')].map(a=>({mod:a.dataset.mod||'',page:a.dataset.page||'',tab:a.dataset.tab||''})).filter(x=>x.mod||x.page);</script>
 <div class="side-bottom"><div class="brand-logo mini" role="img" aria-label="Maha Industries logo"></div><div class="side-name"><b>Maha Industries</b><div class="version">v2.0.1 • 01-10 Edit</div></div><button type="button" class="arr-toggle" id="arrangeBtn" onclick="toggleArrange()" title="Arrange / hide / rename menu items">⇅ Arrange</button></div></aside>
-<main class="main"><header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="search">⌕<input id="globalSearch" placeholder="Search by Dispatch No. Invoice No., Customer, etc..."></div><div class="top-actions"><div class="sd-bar md-bar" style="justify-content:flex-end;flex-wrap:nowrap;gap:6px"><span id="mdLbl" style="display:none"></span><select id="mdDays" onchange="mdDaysChg(this.value)"><option value="live" selected>Live (all data, as of now)</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="custom">Date range…</option></select><span class="dr-box" id="mdDR" style="display:none"><input type="date" id="mdFrom" title="From date" onchange="mdRange()"><span>to</span><input type="date" id="mdTo" title="To date" onchange="mdRange()"></span><button class="btn primary" id="mdLive" onclick="mdLive()">● Live</button></div><div class="date">📅 <span id="topDate">26-09-2026</span></div><button type="button" id="mahaCloudBtn" class="maha-top-ico" onclick="openMahaCloudSync()" title="Firebase Real-Time Sync, Offline Queue & Auto-Backup">☁️ Sync</button><button type="button" id="mahaStudioBtn" class="maha-top-ico gold" onclick="openMahaStudio()" title="Maha Studio — Ad Banner Maker, Photo Catalogue, Pro GST Bill, Super Calculators">👑 Studio</button><button type="button" id="mahaNextLvlBtn" class="maha-top-ico gold" onclick="openMahaNextLvl()" title="Next-Level Enterprise Suite">🚀 Next-Lvl</button><button type="button" id="mahaTvBtn" class="maha-top-ico" onclick="openMahaTvKiosk()" title="Full-Screen Live TV / Factory Display">📺 TV</button><button type="button" id="mahaUiLangBtn" class="maha-top-ico" onclick="toggleMahaUiLang()" title="Switch UI Language (English / Hindi)">🌐 EN</button><button type="button" id="mahaPro20Btn" class="maha-top-ico gold" onclick="openMahaPro20()" title="20 Advanced Pro ERP Features">⚡ Pro 20</button><button type="button" id="mahaLockBtn" class="maha-top-ico" onclick="mahaLockScreen()" title="Quick PIN Screen Lock">🔒</button><button type="button" id="mahaCmdBtn" class="maha-top-ico" onclick="openMahaCmd()" title="Quick Search (Ctrl+K)">⌘K</button><button type="button" id="mahaVoiceMasterBtn" class="maha-top-ico active" onclick="toggleMahaVoiceMaster()" title="Poore app mein Voice / Bolne ka option ON ya OFF karein">🎙 Voice ON</button><button type="button" id="mahaPrivBtn" class="maha-top-ico" onclick="toggleMahaPrivacy()" title="Privacy Mode — Hide/Show ₹ Amounts">👁</button><button type="button" id="mahaThemeBtn" class="maha-top-ico gold" onclick="toggleMahaRoyalTheme()" title="Switch Royal Gold Dark / Classic Theme">👑 Gold</button><button type="button" id="mahaAppHubBtn" class="maha-app-btn" onclick="openMahaAppHub()" title="Download APK / EXE, Install & Share App">📲 App</button><div class="bell" onclick="goPage('reminders')" style="cursor:pointer" title="Reminders">🔔<span class="badge2" id="bellCount">0</span></div><div class="user"><div class="avatar">●</div><div class="user-info"><b>Ankit Sharma</b><small>Admin</small></div><span>⌄</span></div><div class="logout" id="logout">⇥</div></div></header>
+<main class="main"><header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="search">⌕<input id="globalSearch" placeholder="Search by Dispatch No. Invoice No., Customer, etc..."></div><div class="top-actions"><div class="sd-bar md-bar" style="justify-content:flex-end;flex-wrap:nowrap;gap:6px"><span id="mdLbl" style="display:none"></span><select id="mdDays" onchange="mdDaysChg(this.value)"><option value="live" selected>Live (all data, as of now)</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="custom">Date range…</option></select><span class="dr-box" id="mdDR" style="display:none"><input type="date" id="mdFrom" title="From date" onchange="mdRange()"><span>to</span><input type="date" id="mdTo" title="To date" onchange="mdRange()"></span><button class="btn primary" id="mdLive" onclick="mdLive()">● Live</button></div><div class="date">📅 <span id="topDate">26-09-2026</span></div><button type="button" id="mahaCloudBtn" class="maha-top-ico" onclick="openMahaCloudSync()" title="Firebase Real-Time Sync, Offline Queue & Auto-Backup">☁️ Sync</button><button type="button" id="mahaStudioBtn" class="maha-top-ico gold" onclick="openMahaStudio()" title="Maha Studio — Ad Banner Maker, Photo Catalogue, Pro GST Bill, Super Calculators">👑 Studio</button><button type="button" id="mahaNextLvlBtn" class="maha-top-ico gold" onclick="openMahaNextLvl()" title="Next-Level Enterprise Suite">🚀 Next-Lvl</button><button type="button" id="mahaTvBtn" class="maha-top-ico" onclick="openMahaTvKiosk()" title="Full-Screen Live TV / Factory Display">📺 TV</button><button type="button" id="mahaUiLangBtn" class="maha-top-ico" onclick="toggleMahaUiLang()" title="Switch UI Language (English / Hindi)">🌐 EN</button><button type="button" id="mahaMasala12Btn" class="maha-top-ico gold" onclick="openMahaMasala12()" title="12 Masala Factory, Stock, Accounting & Hisab-Kitab Gold Features">👑 Masala 12</button><button type="button" id="mahaPro20Btn" class="maha-top-ico gold" onclick="openMahaPro20()" title="20 Advanced Pro ERP Features">⚡ Pro 20</button><button type="button" id="mahaLockBtn" class="maha-top-ico" onclick="mahaLockScreen()" title="Quick PIN Screen Lock">🔒</button><button type="button" id="mahaCmdBtn" class="maha-top-ico" onclick="openMahaCmd()" title="Quick Search (Ctrl+K)">⌘K</button><button type="button" id="mahaVoiceMasterBtn" class="maha-top-ico active" onclick="toggleMahaVoiceMaster()" title="Poore app mein Voice / Bolne ka option ON ya OFF karein">🎙 Voice ON</button><button type="button" id="mahaPrivBtn" class="maha-top-ico" onclick="toggleMahaPrivacy()" title="Privacy Mode — Hide/Show ₹ Amounts">👁</button><button type="button" id="mahaThemeBtn" class="maha-top-ico gold" onclick="toggleMahaRoyalTheme()" title="Switch Royal Gold Dark / Classic Theme">👑 Gold</button><button type="button" id="mahaAppHubBtn" class="maha-app-btn" onclick="openMahaAppHub()" title="Download APK / EXE, Install & Share App">📲 App</button><div class="bell" onclick="goPage('reminders')" style="cursor:pointer" title="Reminders">🔔<span class="badge2" id="bellCount">0</span></div><div class="user"><div class="avatar">●</div><div class="user-info"><b>Ankit Sharma</b><small>Admin</small></div><span>⌄</span></div><div class="logout" id="logout">⇥</div></div></header>
 <div class="content">
 <section id="dashboardPage" class="page active">
 <div id="mahaExecBar" class="maha-exec-bar">
@@ -32152,7 +32152,7 @@ html.maha-royal-theme .wa-row{border-color:rgba(212,175,55,.22);background:#1522
 
   /* INIT ON LOAD & HOOK AFTERDATA */
   function initLuxurySuite(){
-    applyTheme(lsGet(THEME_KEY) === '1');
+    applyTheme(lsGet(THEME_KEY) !== '0');
     applyPrivacy(lsGet(PRIV_KEY) === '1');
     wrapLuxuryPrint();
     renderMahaExecBar(false);
@@ -35576,7 +35576,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     var pushTimer = null;
     localStorage.setItem = function(k, v){
       origSet(k, v);
-      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_)/.test(k)){
+      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_)/.test(k)){
         origSet(Q_KEY, '1');
         refreshNetPill();
         if(navigator.onLine !== false && normalizeFbUrl(lsGet(FB_KEY,''))){
@@ -35664,4 +35664,519 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 })();
 </script>
 
+
+<style id="mahaGlobalGoldLuxuryCss">
+html.maha-royal-theme{
+  color-scheme:dark;
+}
+html.maha-royal-theme body{
+  background:radial-gradient(circle at top right,#16233b 0%,#080d18 55%,#050811 100%)!important;
+  color:#f3efe4!important;
+}
+html.maha-royal-theme .sidebar{
+  background:linear-gradient(180deg,#060b14 0%,#0f1a2e 55%,#060b14 100%)!important;
+  border-right:1.5px solid rgba(212,175,55,.42)!important;
+  box-shadow:6px 0 30px rgba(0,0,0,.55)!important;
+}
+html.maha-royal-theme .brand b,
+html.maha-royal-theme .welcome h1,
+html.maha-royal-theme .panel h3,
+html.maha-royal-theme .page-title h2{
+  background:linear-gradient(135deg,#fff3c4 0%,#f0c95c 50%,#c8962c 100%);
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+  font-weight:800;
+}
+html.maha-royal-theme .topbar{
+  background:linear-gradient(90deg,#091120 0%,#121f38 50%,#091120 100%)!important;
+  border-bottom:1.5px solid rgba(212,175,55,.45)!important;
+  box-shadow:0 6px 26px rgba(0,0,0,.5)!important;
+}
+html.maha-royal-theme .card,
+html.maha-royal-theme .panel,
+html.maha-royal-theme .counter,
+html.maha-royal-theme .kpi,
+html.maha-royal-theme .mb-box,
+html.maha-royal-theme .tile,
+html.maha-royal-theme .modal{
+  background:linear-gradient(160deg,#111b31 0%,#0b1324 100%)!important;
+  border:1px solid rgba(212,175,55,.32)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,232,163,.1)!important;
+  color:#f3efe4!important;
+}
+html.maha-royal-theme .kpi .num,
+html.maha-royal-theme .counter b,
+html.maha-royal-theme .mb-box .t{
+  color:#ffe28a!important;
+}
+html.maha-royal-theme table th{
+  background:linear-gradient(180deg,#1a2847,#121d35)!important;
+  color:#f6db88!important;
+  border-bottom:1px solid rgba(212,175,55,.35)!important;
+}
+html.maha-royal-theme table td{
+  border-color:rgba(212,175,55,.14)!important;
+  color:#e7ecf6!important;
+}
+html.maha-royal-theme input,
+html.maha-royal-theme select,
+html.maha-royal-theme textarea{
+  background:#0d1629!important;
+  color:#fff6dc!important;
+  border:1px solid rgba(212,175,55,.34)!important;
+}
+html.maha-royal-theme .btn.primary,
+html.maha-royal-theme .maha-top-ico.gold{
+  background:linear-gradient(135deg,#b88623 0%,#e9c460 55%,#c6922c 100%)!important;
+  color:#111827!important;
+  border:1px solid #fae39c!important;
+  font-weight:800!important;
+  box-shadow:0 4px 14px rgba(212,175,55,.28)!important;
+}
+html.maha-royal-theme .maha-top-ico{
+  background:rgba(212,175,55,.1)!important;
+  color:#f7e29c!important;
+  border-color:rgba(212,175,55,.38)!important;
+}
+html.maha-royal-theme ::-webkit-scrollbar{width:7px;height:7px}
+html.maha-royal-theme ::-webkit-scrollbar-thumb{background:rgba(212,175,55,.45);border-radius:99px}
+html.maha-royal-theme ::-webkit-scrollbar-track{background:#09101f}
+
+#mahaMasala12Ov{
+  position:fixed;inset:0;z-index:99996;display:none;align-items:center;justify-content:center;
+  background:rgba(3,7,18,.82);backdrop-filter:blur(8px);padding:14px;
+}
+#mahaMasala12Ov.show{display:flex}
+.ms12-shell{
+  width:min(1100px,98vw);height:min(88vh,760px);display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#0f182c 0%,#080e1b 100%);
+  border:1.5px solid #d4af37;box-shadow:0 32px 95px rgba(0,0,0,.72);color:#f3efe4;
+}
+.ms12-head{
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#091122 0%,#192c50 100%);border-bottom:2px solid #d4af37;
+}
+.ms12-head h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#fce69c}
+.ms12-grid{display:grid;grid-template-columns:255px 1fr;flex:1;min-height:0}
+@media(max-width:760px){.ms12-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.ms12-nav{
+  overflow-y:auto;padding:10px;border-right:1px solid rgba(212,175,55,.25);
+  background:#0a1120;display:flex;flex-direction:column;gap:5px;
+}
+@media(max-width:760px){.ms12-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(212,175,55,.25)}}
+.ms12-btn{
+  padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:#e4dcc6;font:600 12px/1.3 Inter,'Segoe UI',sans-serif;text-align:left;cursor:pointer;white-space:nowrap;
+}
+.ms12-btn:hover{background:rgba(212,175,55,.12)}
+.ms12-btn.active{background:linear-gradient(135deg,#b88623,#e9c460);color:#111827;font-weight:800}
+.ms12-stage{overflow-y:auto;padding:18px 20px}
+.ms12-card{
+  background:rgba(19,31,56,.88);border:1px solid rgba(212,175,55,.32);
+  border-radius:12px;padding:16px;margin-bottom:14px;
+}
+.ms12-card h3{margin:0 0 6px;font-size:15px;color:#fce69c}
+.ms12-sub{font-size:12px;color:#cbd5e1;margin:0 0 12px}
+.ms12-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.ms12-row label{display:block;font-size:11px;font-weight:700;color:#f4d57b;margin-bottom:4px}
+.ms12-row input,.ms12-row select,.ms12-row textarea{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.38);
+  background:#091121;color:#fff;font-size:12.5px;box-sizing:border-box;
+}
+</style>
+
+<div id="mahaMasala12Ov" role="dialog" aria-modal="true" aria-label="MahaIndustries Luxury Masala 12 Suite">
+  <div class="ms12-shell">
+    <div class="ms12-head">
+      <div>
+        <h2>👑 MAHA INDUSTRIES • LUXURY MASALA &amp; HISAB-KITAB 12 SUITE</h2>
+        <span style="font-size:11px;color:#d8c488">Spice Formulation • Grinding Loss • Agmark QR • Camera Scanner • Bank Rec • TDS/Tally • Chakki Labour</span>
+      </div>
+      <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="closeMahaMasala12()">✕ Close</button>
+    </div>
+    <div class="ms12-grid">
+      <div class="ms12-nav" id="ms12Nav"></div>
+      <div class="ms12-stage" id="ms12Stage"></div>
+    </div>
+  </div>
+</div>
+
+<script id="mahaMasala12Js">
+(function(){
+  var P = 'mahaMS12_';
+  function lsG(k, d){ try{ var v = localStorage.getItem(P+k); return v===null?d:v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+  function lsJ(k, d){ try{ var v = lsG(k, ''); return v ? JSON.parse(v) : d; }catch(e){ return d; } }
+  function setJ(k, v){ lsS(k, JSON.stringify(v)); }
+  function dbGet(){ try{ return (typeof REALDB!=='undefined' && REALDB) ? REALDB : (typeof db!=='undefined' ? db : {}); }catch(e){ return {}; } }
+  function inr(n){ return '₹' + Math.round(Number(n)||0).toLocaleString('en-IN'); }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+  function say(m){ if(typeof toast==='function') toast(m); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  var defaultRecipes = [
+    { name:'Shahi Garam Masala', items:[{n:'Jeera (Cumin)',p:25,r:340},{n:'Dhaniya (Coriander)',p:25,r:115},{n:'Kali Mirch (Black Pepper)',p:15,r:680},{n:'Badi Elaichi',p:10,r:1450},{n:'Dalchini (Cinnamon)',p:10,r:380},{n:'Laung (Clove)',p:5,r:920},{n:'Tejpatta & Jaiphal',p:10,r:290}] },
+    { name:'Kitchen King Masala', items:[{n:'Dhaniya',p:30,r:115},{n:'Haldi (Turmeric)',p:15,r:165},{n:'Lal Mirch',p:15,r:240},{n:'Jeera',p:15,r:340},{n:'Chana Dal / Besan',p:10,r:85},{n:'Kasuri Methi & Ginger',p:15,r:260}] },
+    { name:'Chatpata Chaat Masala', items:[{n:'Kala Namak',p:28,r:45},{n:'Amchur (Dry Mango)',p:25,r:280},{n:'Jeera Bhuna',p:20,r:350},{n:'Kali Mirch',p:10,r:680},{n:'Sonth & Pudina',p:12,r:310},{n:'Hing / Citric',p:5,r:900}] },
+    { name:'Sabji Masala Blend', items:[{n:'Dhaniya',p:38,r:115},{n:'Lal Mirch',p:20,r:240},{n:'Haldi',p:18,r:165},{n:'Jeera',p:12,r:340},{n:'Saunf & Garam Spice',p:12,r:290}] }
+  ];
+
+  var tools = [
+    {id:'recipe',   t:'🌶️ 1. Masala Recipe & Blend'},
+    {id:'roast',    t:'🔥 2. Roasting & Grinding Loss'},
+    {id:'agmark',   t:'🏷️ 3. Agmark Lab & QR Label'},
+    {id:'scanner',  t:'📷 4. Camera Barcode Scanner'},
+    {id:'deadstock',t:'📦 5. Dead & Slow Stock Alert'},
+    {id:'packaging',t:'🛍️ 6. Packaging Material Stock'},
+    {id:'bankrec',  t:'🏦 7. Bank CSV Reconciliation'},
+    {id:'tdstally', t:'🧾 8. TDS & Tally XML Export'},
+    {id:'interest', t:'💰 9. Credit & Interest Hisab'},
+    {id:'nightrep', t:'🌙 10. Owner Night WhatsApp'},
+    {id:'chakki',   t:'⚙️ 11. Chakki Piece-Rate Labour'},
+    {id:'ratediff', t:'📉 12. Mandi Rate-Diff Alert'}
+  ];
+  var activeId = 'recipe';
+  var camStream = null;
+
+  function stopCam(){
+    if(camStream){ try{ camStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){} camStream = null; }
+  }
+
+  window.openMahaMasala12 = function(toolId){
+    if(toolId) activeId = toolId;
+    var ov = document.getElementById('mahaMasala12Ov');
+    if(ov) ov.classList.add('show');
+    renderNav();
+    renderStage();
+  };
+  window.closeMahaMasala12 = function(){
+    stopCam();
+    var ov = document.getElementById('mahaMasala12Ov');
+    if(ov) ov.classList.remove('show');
+  };
+
+  function renderNav(){
+    var nav = document.getElementById('ms12Nav');
+    if(!nav) return;
+    nav.innerHTML = tools.map(function(x){
+      return '<button type="button" class="ms12-btn'+(x.id===activeId?' active':'')+'" onclick="ms12Pick(\''+x.id+'\')">'+x.t+'</button>';
+    }).join('');
+  }
+  window.ms12Pick = function(id){ stopCam(); activeId = id; renderNav(); renderStage(); };
+
+  function renderStage(){
+    var st = document.getElementById('ms12Stage');
+    if(!st) return;
+    var D = dbGet();
+
+    if(activeId === 'recipe'){
+      var recs = lsJ('recipes', defaultRecipes);
+      var selIdx = Number(lsG('recSel', '0')) || 0;
+      if(selIdx >= recs.length) selIdx = 0;
+      var batchKg = Number(lsG('recKg', '500')) || 500;
+      var cur = recs[selIdx];
+      var totCost = 0;
+      var rows = cur.items.map(function(it){
+        var kg = (batchKg * it.p / 100);
+        var cost = kg * it.r;
+        totCost += cost;
+        return '<tr><td>'+esc(it.n)+'</td><td>'+it.p+'%</td><td><b>'+kg.toFixed(2)+' kg</b></td><td>'+inr(it.r)+'/kg</td><td>'+inr(cost)+'</td></tr>';
+      }).join('');
+      st.innerHTML = '<div class="ms12-card"><h3>🌶️ Master Masala Recipe &amp; Blending Calculator</h3>'
+        +'<p class="ms12-sub">Batch size daalte hi har khade masale ka exact weight aur raw cost/kg turant nikal aayega.</p>'
+        +'<div class="ms12-row">'
+        +'<div><label>Masala Blend Chunein</label><select id="msRecSel" onchange="ms12RecUpd()">'+recs.map(function(r,i){return '<option value="'+i+'"'+(i===selIdx?' selected':'')+'>'+esc(r.name)+'</option>';}).join('')+'</select></div>'
+        +'<div><label>Batch Size (Kg)</label><input id="msRecKg" type="number" value="'+batchKg+'" oninput="ms12RecUpd()"></div>'
+        +'<div><label>Per Kg Raw Cost</label><input readonly value="'+inr(totCost/Math.max(1,batchKg))+' / kg"></div>'
+        +'<div><label>Total Batch Cost</label><input readonly value="'+inr(totCost)+'"></div></div>'
+        +'<table class="mp20-tbl"><thead><tr><th>Khada Masala</th><th>Mix %</th><th>Required Kg</th><th>Rate/Kg</th><th>Cost</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
+    }
+    else if(activeId === 'roast'){
+      var logs = lsJ('roastLogs', []);
+      st.innerHTML = '<div class="ms12-card"><h3>🔥 Roasting, Grinding &amp; Moisture Weight-Loss Tracker</h3>'
+        +'<p class="ms12-sub">100 kg khadi mirch/haldi se kitna powder bana aur bijli/chakki kharch ke baad real cost/kg kya aayi.</p>'
+        +'<div class="ms12-row">'
+        +'<div><label>Masala Name</label><input id="mrName" placeholder="e.g. Lal Mirch Powder"></div>'
+        +'<div><label>Raw Weight (Kg)</label><input id="mrRaw" type="number" value="100"></div>'
+        +'<div><label>Raw Cost Total (₹)</label><input id="mrRawC" type="number" value="22000"></div>'
+        +'<div><label>Final Output (Kg)</label><input id="mrOut" type="number" value="94"></div>'
+        +'<div><label>Grinding + Bijli Cost (₹)</label><input id="mrExp" type="number" value="650"></div></div>'
+        +'<button type="button" class="meb-btn gold" onclick="ms12SaveRoast()">💾 Calculate &amp; Save Batch</button>'
+        +'<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Item</th><th>Raw→Out</th><th>Loss %</th><th>Final Cost/Kg</th></tr></thead><tbody>'
+        +(logs.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td>'+esc(x.n)+'</td><td>'+x.raw+'→'+x.out+' kg</td><td><span class="mp20-b warn">'+x.loss+'%</span></td><td><b>'+inr(x.cpkg)+'/kg</b></td></tr>';}).join('')||'<tr><td colspan="5">Abhi koi batch record nahi hai.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'agmark'){
+      var labs = lsJ('agmarkLogs', []);
+      st.innerHTML = '<div class="ms12-card"><h3>🏷️ Agmark Lab Quality &amp; Gold QR Batch Label</h3>'
+        +'<p class="ms12-sub">Moisture %, Volatile Oil %, Mesh size aur Best-Before record karke QR Batch Label print karein.</p>'
+        +'<div class="ms12-row">'
+        +'<div><label>Product &amp; Batch No.</label><input id="agProd" placeholder="Haldi Powder • B-1201"></div>'
+        +'<div><label>Moisture %</label><input id="agMoist" value="8.5%"></div>'
+        +'<div><label>Volatile Oil / Curcumin %</label><input id="agOil" value="3.2%"></div>'
+        +'<div><label>Mesh Size</label><input id="agMesh" value="60 Mesh"></div>'
+        +'<div><label>Best Before</label><input id="agExp" value="12 Months"></div></div>'
+        +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="meb-btn gold" onclick="ms12SaveAgmark()">💾 Save &amp; Print Gold QR Label</button></div>'
+        +'<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Batch</th><th>Moisture</th><th>Oil/Value</th><th>Mesh</th><th>Shelf Life</th></tr></thead><tbody>'
+        +(labs.map(function(x){return '<tr><td><b>'+esc(x.p)+'</b></td><td>'+esc(x.m)+'</td><td>'+esc(x.o)+'</td><td>'+esc(x.mesh)+'</td><td>'+esc(x.exp)+'</td></tr>';}).join('')||'<tr><td colspan="5">Abhi koi lab test entry nahi hai.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'scanner'){
+      st.innerHTML = '<div class="ms12-card"><h3>📷 Camera Barcode / QR Stock Scanner</h3>'
+        +'<p class="ms12-sub">Camera se pouch/box scan karein ya item code likh kar turant stock &amp; rate dekhein.</p>'
+        +'<div class="ms12-row">'
+        +'<div><label>Item Name / Barcode / Code</label><input id="scCode" placeholder="Scan or type item name..." oninput="ms12LookupScan()"></div>'
+        +'<div style="display:flex;align-items:flex-end;gap:8px"><button type="button" class="meb-btn gold" onclick="ms12StartCam()">📷 Start Camera Scan</button><button type="button" class="meb-btn" style="background:#dc2626;color:#fff" onclick="ms12StopCamUi()">⏹ Stop</button></div></div>'
+        +'<video id="ms12CamVid" autoplay playsinline style="width:100%;max-height:220px;border-radius:10px;display:none;background:#000;margin-bottom:10px"></video>'
+        +'<div id="ms12ScanRes" style="font-size:13px"></div></div>';
+      ms12LookupScan();
+    }
+    else if(activeId === 'deadstock'){
+      var invs = (D.invoices||[]).concat(D['sales-orders']||[]);
+      var soldSet = {};
+      invs.forEach(function(r){ (r.items||r.lines||[]).forEach(function(l){ if(l.item||l.name) soldSet[String(l.item||l.name).toLowerCase()]=true; }); });
+      var dead = (D.stock||[]).filter(function(s){ return Number(s.qty)>0 && !soldSet[String(s.name||'').toLowerCase()]; });
+      st.innerHTML = '<div class="ms12-card"><h3>📦 Dead Stock &amp; Slow-Moving Clearance List ('+dead.length+' items)</h3>'
+        +'<p class="ms12-sub">Jin items ki haal hi mein koi sale nahi hui unhe 5%–10% clearance offer par bechne ke liye list:</p>'
+        +'<table class="mp20-tbl"><thead><tr><th>Item</th><th>Qty</th><th>Rate</th><th>Est. Value</th><th>Action</th></tr></thead><tbody>'
+        +(dead.slice(0,25).map(function(s){ var v=(Number(s.qty)||0)*(Number(s.rate)||0); return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+s.qty+' '+(s.unit||'')+'</td><td>'+inr(s.rate)+'</td><td>'+inr(v)+'</td><td><a class="meb-btn gold" style="padding:4px 9px;font-size:11px;text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent('Special Clearance Offer — MahaIndustries: '+s.name+' @ '+inr((Number(s.rate)||0)*0.92)+'! Contact: 7500343487')+'">💬 Offer</a></td></tr>'; }).join('')||'<tr><td colspan="5">Badhiya! Koi dead stock nahi mila.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'packaging'){
+      var pks = lsJ('pkgStock', [{n:'100g Pouch Laminate Roll',q:120,u:'Kg'},{n:'500g Mono Carton',q:4500,u:'Pcs'},{n:'25 Kg Master Bori',q:800,u:'Pcs'},{n:'BOPP Packing Tape',q:140,u:'Rolls'}]);
+      st.innerHTML = '<div class="ms12-card"><h3>🛍️ Packaging Material Stock (Pouch, Carton, Tape, Bori)</h3>'
+        +'<div class="ms12-row"><div><label>Material Name</label><input id="pkName" placeholder="e.g. 200g Haldi Pouch"></div><div><label>Qty (+/-)</label><input id="pkQty" type="number" value="100"></div><div><label>Unit</label><input id="pkUnit" value="Pcs"></div></div>'
+        +'<button type="button" class="meb-btn gold" onclick="ms12AddPkg()">➕ Update Packaging Stock</button>'
+        +'<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Material</th><th>Available Stock</th><th>Status</th></tr></thead><tbody>'
+        +pks.map(function(p){return '<tr><td><b>'+esc(p.n)+'</b></td><td>'+p.q+' '+esc(p.u)+'</td><td><span class="mp20-b '+(p.q<50?'bad':'ok')+'">'+(p.q<50?'Low Stock':'OK')+'</span></td></tr>';}).join('')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'bankrec'){
+      var recRows = lsJ('bankRecRows', []);
+      st.innerHTML = '<div class="ms12-card"><h3>🏦 Bank Statement CSV Auto-Reconciliation</h3>'
+        +'<p class="ms12-sub">Apne bank ka CSV/Text statement upload karein — ERP ke vouchers se matching apne aap dikhegi.</p>'
+        +'<input type="file" accept=".csv,.txt" onchange="ms12ParseBankCsv(this)" style="margin-bottom:10px">'
+        +'<table class="mp20-tbl"><thead><tr><th>Line / Ref</th><th>Amount</th><th>ERP Match Status</th></tr></thead><tbody>'
+        +(recRows.map(function(r){return '<tr><td>'+esc(r.txt)+'</td><td><b>'+inr(r.amt)+'</b></td><td><span class="mp20-b '+(r.ok?'ok':'warn')+'">'+(r.ok?'✅ Matched in ERP':'⚠ Unmatched')+'</span></td></tr>';}).join('')||'<tr><td colspan="3">Bank statement CSV select karein.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'tdstally'){
+      var invs = D.invoices || [];
+      var tot = invs.reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+      st.innerHTML = '<div class="ms12-card"><h3>🧾 TDS (194C / 194Q) &amp; 1-Click Tally XML Export</h3>'
+        +'<p class="ms12-sub">Total ERP Invoices: <b>'+invs.length+'</b> • Total Billing: <b>'+inr(tot)+'</b></p>'
+        +'<div class="ms12-row">'
+        +'<div><label>Party Bill Amount (₹)</label><input id="tdsAmt" type="number" value="100000" oninput="ms12CalcTds()"></div>'
+        +'<div><label>Section</label><select id="tdsSec" onchange="ms12CalcTds()"><option value="0.01">194C (1% Individual)</option><option value="0.02">194C (2% Company)</option><option value="0.001">194Q (0.1% Purchase &gt;50L)</option></select></div>'
+        +'<div><label>TDS Deduction</label><input id="tdsOut" readonly></div>'
+        +'<div><label>Net Payable</label><input id="tdsNet" readonly></div></div>'
+        +'<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="meb-btn gold" onclick="ms12ExportTally()">📥 Download Tally Prime XML</button></div></div>';
+      ms12CalcTds();
+    }
+    else if(activeId === 'interest'){
+      var pend = (D.receivables||[]).filter(function(r){ return (Number(r.bal||r.pending||r.amt)||0) > 0; });
+      var ratePa = Number(lsG('intRate', '18')) || 18;
+      var days = Number(lsG('intDays', '45')) || 45;
+      st.innerHTML = '<div class="ms12-card"><h3>💰 Party Credit Overdue &amp; Interest Hisab</h3>'
+        +'<div class="ms12-row"><div><label>Interest Rate (% Yearly)</label><input id="msIntR" type="number" value="'+ratePa+'" oninput="ms12SaveInt()"></div><div><label>Overdue Days</label><input id="msIntD" type="number" value="'+days+'" oninput="ms12SaveInt()"></div></div>'
+        +'<table class="mp20-tbl"><thead><tr><th>Party</th><th>Pending</th><th>Interest ('+days+'d @'+ratePa+'%)</th><th>Total</th></tr></thead><tbody>'
+        +(pend.slice(0,20).map(function(r){ var b=Number(r.bal||r.pending||r.amt)||0; var intr=b*(ratePa/100)*(days/365); return '<tr><td><b>'+esc(r.party||r.customer||'Party')+'</b></td><td>'+inr(b)+'</td><td>'+inr(intr)+'</td><td><b>'+inr(b+intr)+'</b></td></tr>'; }).join('')||'<tr><td colspan="4">Koi pending udhar nahi hai.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'nightrep'){
+      var td = today();
+      var invs = (D.invoices||[]).filter(function(r){return String(r.date||'').slice(0,10)===td;});
+      var sale = invs.reduce(function(a,r){return a+(Number(r.total||r.amt)||0);},0);
+      var udhar = (D.receivables||[]).reduce(function(a,r){return a+(Number(r.bal||r.pending||r.amt)||0);},0);
+      var msg = '*🌙 MAHA INDUSTRIES — NIGHT REPORT ('+td+')*%0A'
+        +'• Aaj ki Sale: *'+inr(sale)+'* ('+invs.length+' Bills)%0A'
+        +'• Kul Pending Udhar: *'+inr(udhar)+'*%0A'
+        +'• Stock Items: *'+(D.stock||[]).length+'*%0A'
+        +'_Sent from MahaIndustries Luxury ERP_';
+      st.innerHTML = '<div class="ms12-card"><h3>🌙 Daily Owner Night WhatsApp Report</h3>'
+        +'<p class="ms12-sub">Raat ko factory band karte samay 1 click mein poore din ka hisab WhatsApp par bhejein:</p>'
+        +'<div style="padding:12px;border-radius:10px;background:#08101f;border:1px solid rgba(212,175,55,.35);margin-bottom:12px;font-size:13px;line-height:1.7">'
+        +'📅 Date: <b>'+td+'</b><br>📈 Aaj ki Sale: <b>'+inr(sale)+'</b> ('+invs.length+' Bills)<br>💰 Kul Pending Udhar: <b>'+inr(udhar)+'</b><br>📦 Active Stock SKUs: <b>'+(D.stock||[]).length+'</b></div>'
+        +'<a class="meb-btn gold" style="text-decoration:none" target="_blank" href="https://wa.me/917500343487?text='+msg+'">📲 Send Night Report on WhatsApp</a></div>';
+    }
+    else if(activeId === 'chakki'){
+      var cLogs = lsJ('chakkiLogs', []);
+      var totW = cLogs.reduce(function(a,x){return a+(Number(x.wage)||0);},0);
+      st.innerHTML = '<div class="ms12-card"><h3>⚙️ Chakki / Machine Piece-Rate &amp; Labour Hisab (Total: '+inr(totW)+')</h3>'
+        +'<div class="ms12-row">'
+        +'<div><label>Operator / Karigar</label><input id="ckOp" placeholder="Name"></div>'
+        +'<div><label>Chakki / Machine</label><input id="ckMac" placeholder="Chakki #1"></div>'
+        +'<div><label>Kg Ground</label><input id="ckKg" type="number" value="250"></div>'
+        +'<div><label>Rate / Kg (₹)</label><input id="ckRate" type="number" step="0.5" value="2.5"></div></div>'
+        +'<button type="button" class="meb-btn gold" onclick="ms12AddChakki()">➕ Save Production &amp; Wage</button>'
+        +'<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Operator</th><th>Machine</th><th>Kg</th><th>Mazdoori</th></tr></thead><tbody>'
+        +(cLogs.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.op)+'</b></td><td>'+esc(x.m)+'</td><td>'+x.kg+' kg</td><td><b>'+inr(x.wage)+'</b></td></tr>';}).join('')||'<tr><td colspan="5">Abhi koi chakki entry nahi hai.</td></tr>')
+        +'</tbody></table></div>';
+    }
+    else if(activeId === 'ratediff'){
+      var rLogs = lsJ('rateDiffs', []);
+      st.innerHTML = '<div class="ms12-card"><h3>📉 Mandi Rate-Diff &amp; Supplier Price Alert</h3>'
+        +'<div class="ms12-row">'
+        +'<div><label>Khada Masala / Item</label><input id="rdItem" placeholder="Jeera / Haldi / Mirch"></div>'
+        +'<div><label>Pichla Rate (₹/Kg)</label><input id="rdOld" type="number" value="240"></div>'
+        +'<div><label>Aaj ka Rate (₹/Kg)</label><input id="rdNew" type="number" value="232"></div>'
+        +'<div><label>Supplier</label><input id="rdSup" placeholder="Mandi Trader"></div></div>'
+        +'<button type="button" class="meb-btn gold" onclick="ms12AddRateDiff()">📊 Compare &amp; Save</button>'
+        +'<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Item</th><th>Supplier</th><th>Old → New</th><th>Difference</th></tr></thead><tbody>'
+        +(rLogs.map(function(x){ var diff=x.n-x.o; return '<tr><td><b>'+esc(x.i)+'</b></td><td>'+esc(x.s)+'</td><td>'+inr(x.o)+' → '+inr(x.n)+'</td><td><span class="mp20-b '+(diff<=0?'ok':'bad')+'">'+(diff<=0?'↓ '+inr(Math.abs(diff))+' Sasta':'↑ '+inr(diff)+' Mehenga')+'</span></td></tr>'; }).join('')||'<tr><td colspan="4">Compare karne ke liye entry add karein.</td></tr>')
+        +'</tbody></table></div>';
+    }
+  }
+
+  window.ms12RecUpd = function(){
+    var s = document.getElementById('msRecSel'), k = document.getElementById('msRecKg');
+    if(s) lsS('recSel', s.value);
+    if(k) lsS('recKg', k.value);
+    renderStage();
+  };
+  window.ms12SaveRoast = function(){
+    var n = (document.getElementById('mrName')||{}).value || 'Masala Batch';
+    var raw = Number((document.getElementById('mrRaw')||{}).value)||100;
+    var rawC = Number((document.getElementById('mrRawC')||{}).value)||0;
+    var out = Math.max(1, Number((document.getElementById('mrOut')||{}).value)||95);
+    var exp = Number((document.getElementById('mrExp')||{}).value)||0;
+    var loss = (((raw - out)/Math.max(1,raw))*100).toFixed(1);
+    var cpkg = (rawC + exp)/out;
+    var logs = lsJ('roastLogs', []);
+    logs.unshift({d:today(), n:n, raw:raw, out:out, loss:loss, cpkg:cpkg});
+    setJ('roastLogs', logs.slice(0,30));
+    say('Batch saved! Loss: '+loss+'%, Cost: '+inr(cpkg)+'/kg');
+    renderStage();
+  };
+  window.ms12SaveAgmark = function(){
+    var p = (document.getElementById('agProd')||{}).value || 'Masala Batch';
+    var m = (document.getElementById('agMoist')||{}).value || '8%';
+    var o = (document.getElementById('agOil')||{}).value || '3%';
+    var mesh = (document.getElementById('agMesh')||{}).value || '60 Mesh';
+    var exp = (document.getElementById('agExp')||{}).value || '12 Months';
+    var labs = lsJ('agmarkLogs', []);
+    labs.unshift({p:p, m:m, o:o, mesh:mesh, exp:exp});
+    setJ('agmarkLogs', labs.slice(0,30));
+    say('Agmark Batch Label saved!');
+    renderStage();
+  };
+  window.ms12LookupScan = function(){
+    var q = String((document.getElementById('scCode')||{}).value||'').trim().toLowerCase();
+    var box = document.getElementById('ms12ScanRes');
+    if(!box) return;
+    var list = (dbGet().stock || []).filter(function(s){
+      return !q || String(s.name||'').toLowerCase().indexOf(q)!==-1 || String(s.code||'').toLowerCase().indexOf(q)!==-1;
+    }).slice(0,8);
+    box.innerHTML = list.map(function(s){
+      return '<div style="padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.28);margin-bottom:6px;display:flex;justify-content:space-between"><b>'+esc(s.name)+'</b><span>Stock: <b>'+(s.qty||0)+' '+(s.unit||'')+'</b> • Rate: <b>'+inr(s.rate)+'</b></span></div>';
+    }).join('') || 'Koi matching item nahi mila.';
+  };
+  window.ms12StartCam = function(){
+    var v = document.getElementById('ms12CamVid');
+    if(!v || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ say('Camera access browser mein supported nahi hai.'); return; }
+    navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}}).then(function(stream){
+      camStream = stream; v.srcObject = stream; v.style.display = 'block';
+      if('BarcodeDetector' in window){
+        var det = new window.BarcodeDetector();
+        var tick = function(){
+          if(!camStream) return;
+          det.detect(v).then(function(codes){
+            if(codes && codes[0] && codes[0].rawValue){
+              var sc = document.getElementById('scCode');
+              if(sc){ sc.value = codes[0].rawValue; ms12LookupScan(); }
+              say('Scanned: ' + codes[0].rawValue);
+            }
+          }).catch(function(){});
+          if(camStream) setTimeout(tick, 700);
+        };
+        setTimeout(tick, 600);
+      }
+    }).catch(function(){ say('Camera permission allow karein.'); });
+  };
+  window.ms12StopCamUi = function(){ stopCam(); var v=document.getElementById('ms12CamVid'); if(v) v.style.display='none'; };
+  window.ms12AddPkg = function(){
+    var n = ((document.getElementById('pkName')||{}).value||'').trim();
+    var q = Number((document.getElementById('pkQty')||{}).value)||0;
+    var u = ((document.getElementById('pkUnit')||{}).value||'Pcs').trim();
+    if(!n) return;
+    var pks = lsJ('pkgStock', [{n:'100g Pouch Laminate Roll',q:120,u:'Kg'},{n:'500g Mono Carton',q:4500,u:'Pcs'},{n:'25 Kg Master Bori',q:800,u:'Pcs'},{n:'BOPP Packing Tape',q:140,u:'Rolls'}]);
+    var ex = pks.find(function(x){return x.n.toLowerCase()===n.toLowerCase();});
+    if(ex) ex.q += q; else pks.unshift({n:n, q:q, u:u});
+    setJ('pkgStock', pks);
+    say('Packaging stock updated!');
+    renderStage();
+  };
+  window.ms12ParseBankCsv = function(inp){
+    var f = inp && inp.files && inp.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      var D = dbGet();
+      var erpAmts = {};
+      (D['bank-voucher']||[]).concat(D.receivables||[], D.payments||[]).forEach(function(x){
+        var a = Math.round(Number(x.amt||x.total||0)); if(a>0) erpAmts[a]=true;
+      });
+      var rows = String(r.result||'').split(/\r?\n/).filter(Boolean).slice(0,40).map(function(line){
+        var nums = line.match(/\d+(?:\.\d+)?/g) || [];
+        var amt = nums.length ? Math.round(Number(nums[nums.length-1])) : 0;
+        return {txt: line.slice(0,55), amt: amt, ok: !!erpAmts[amt]};
+      }).filter(function(x){return x.amt>0;});
+      setJ('bankRecRows', rows);
+      say(rows.length + ' bank lines check ho gayi!');
+      renderStage();
+    };
+    r.readAsText(f);
+  };
+  window.ms12CalcTds = function(){
+    var a = Number((document.getElementById('tdsAmt')||{}).value)||0;
+    var r = Number((document.getElementById('tdsSec')||{}).value)||0.01;
+    var tds = Math.round(a*r);
+    var o = document.getElementById('tdsOut'), n = document.getElementById('tdsNet');
+    if(o) o.value = inr(tds);
+    if(n) n.value = inr(a - tds);
+  };
+  window.ms12ExportTally = function(){
+    var invs = dbGet().invoices || [];
+    var xml = '<ENVELOPE><HEADER><TALLYREQUEST>Import Data</TALLYREQUEST></HEADER><BODY><IMPORTDATA><REQUESTDESC><REPORTNAME>Vouchers</REPORTNAME></REQUESTDESC><REQUESTDATA>'
+      + invs.slice(0,100).map(function(v){
+          return '<TALLYMESSAGE><VOUCHER VCHTYPE="Sales" ACTION="Create"><DATE>'+String(v.date||today()).replace(/-/g,'')+'</DATE><PARTYLEDGERNAME>'+esc(v.party||v.customer||'Cash')+'</PARTYLEDGERNAME><AMOUNT>'+Number(v.total||v.amt||0)+'</AMOUNT></VOUCHER></TALLYMESSAGE>';
+        }).join('')
+      + '</REQUESTDATA></IMPORTDATA></BODY></ENVELOPE>';
+    var b = new Blob([xml], {type:'application/xml'});
+    var u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = 'MahaIndustries_Tally_' + today() + '.xml';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 1200);
+    say('✅ Tally Prime XML download ho gaya!');
+  };
+  window.ms12SaveInt = function(){
+    var r = document.getElementById('msIntR'), d = document.getElementById('msIntD');
+    if(r) lsS('intRate', r.value);
+    if(d) lsS('intDays', d.value);
+    renderStage();
+  };
+  window.ms12AddChakki = function(){
+    var op = (document.getElementById('ckOp')||{}).value || 'Operator';
+    var m = (document.getElementById('ckMac')||{}).value || 'Chakki #1';
+    var kg = Number((document.getElementById('ckKg')||{}).value)||0;
+    var rate = Number((document.getElementById('ckRate')||{}).value)||0;
+    var logs = lsJ('chakkiLogs', []);
+    logs.unshift({d:today(), op:op, m:m, kg:kg, wage:kg*rate});
+    setJ('chakkiLogs', logs.slice(0,40));
+    say('Chakki wage entry saved!');
+    renderStage();
+  };
+  window.ms12AddRateDiff = function(){
+    var i = (document.getElementById('rdItem')||{}).value || 'Masala';
+    var o = Number((document.getElementById('rdOld')||{}).value)||0;
+    var n = Number((document.getElementById('rdNew')||{}).value)||0;
+    var s = (document.getElementById('rdSup')||{}).value || 'Supplier';
+    var logs = lsJ('rateDiffs', []);
+    logs.unshift({i:i, o:o, n:n, s:s});
+    setJ('rateDiffs', logs.slice(0,30));
+    say('Rate comparison saved!');
+    renderStage();
+  };
+})();
+</script>
 </body></html>
