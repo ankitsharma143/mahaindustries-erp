@@ -32449,6 +32449,11 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
       <option value="Telugu">⭐ Telugu (తెలుగు)</option>
       <option value="English (Indian conversational)">🌍 English (India)</option>
     </select>
+    <label style="display:block;font-size:11px;margin:2px 0">Custom Greeting Message (Welcome par kya bulwana hai):</label>
+    <div style="display:flex;gap:6px;align-items:center;margin-bottom:8px">
+      <input id="maiGreetIn" type="text" placeholder="Welcome to MahaIndustries! Main Maha AI hoon..." style="flex:1;margin:0">
+      <button type="button" class="mai-mini-btn" onclick="mahaAiSaveGreetAndTest()">🔊 Test</button>
+    </div>
     <b>Optional Gemini API Key</b> (sabhi bhashaon &amp; duniya bhar ke sawalon ke liye):
     <input id="mahaAiKeyIn" type="password" placeholder="AIza... (optional)">
     <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:4px">
@@ -32475,6 +32480,9 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
   var RATE_KEY  = 'mahaAI_rate';
   var VNAME_KEY = 'mahaAI_voiceName';
   var LLANG_KEY = 'mahaAI_localLang';
+  var GREET_KEY = 'mahaAI_customGreeting';
+  var DEFAULT_GREET = 'Welcome to MahaIndustries! Main Maha AI hoon, aapki kis tarah sahayta kar sakti hoon?';
+  function getGreeting(){ return (lsGet(GREET_KEY) || '').trim() || DEFAULT_GREET; }
   function getPitch(){ return Math.max(0.65, Math.min(1.45, parseFloat(lsGet(PITCH_KEY) || '1.04') || 1.04)); }
   function getRate(){ return Math.max(0.65, Math.min(1.45, parseFloat(lsGet(RATE_KEY) || '0.97') || 0.97)); }
   function getVoiceName(){ return lsGet(VNAME_KEY) || ''; }
@@ -32753,8 +32761,12 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
   }
 
   window.mahaAiGreetNow = function(){
-    var g = 'Welcome to MahaIndustries! Main Maha AI hoon, aapki kis tarah sahayta kar sakti hoon?';
-    speakOut(g);
+    speakOut(getGreeting());
+  };
+  window.mahaAiSaveGreetAndTest = function(){
+    var gIn = document.getElementById('maiGreetIn');
+    if(gIn) lsSet(GREET_KEY, (gIn.value || '').trim());
+    speakOut(getGreeting());
   };
 
   function addMsg(role, text, actions){
@@ -33450,7 +33462,7 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
       try{ greeted = sessionStorage.getItem('mahaAI_greetedOnce') === '1'; }catch(e){}
       if(msgs && !msgs.children.length && !greeted){
         try{ sessionStorage.setItem('mahaAI_greetedOnce', '1'); }catch(e){}
-        var wg = 'Welcome to MahaIndustries! Main Maha AI hoon, aapki kis tarah sahayta kar sakti hoon?';
+        var wg = getGreeting();
         addMsg('bot', wg);
         speakOut(wg);
       }
@@ -33539,7 +33551,9 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
     var p = document.getElementById('maiPitchIn');
     var r = document.getElementById('maiRateIn');
     var l = document.getElementById('maiLocalLangSel');
+    var gIn = document.getElementById('maiGreetIn');
     if(k) k.value = lsGet(GKEY);
+    if(gIn) gIn.value = lsGet(GREET_KEY) || DEFAULT_GREET;
     if(p){ p.value = getPitch(); var pv = document.getElementById('maiPitchVal'); if(pv) pv.textContent = getPitch().toFixed(2); }
     if(r){ r.value = getRate(); var rv = document.getElementById('maiRateVal'); if(rv) rv.textContent = getRate().toFixed(2); }
     if(l) l.value = getLocalLang();
@@ -33549,11 +33563,14 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
 
   window.mahaAiSaveKey = function(){
     var k = document.getElementById('mahaAiKeyIn');
+    var gIn = document.getElementById('maiGreetIn');
     var cleanKey = (k && k.value || '').trim().replace(/^["']|["']$/g, '');
     lsSet(GKEY, cleanKey);
+    if(gIn) lsSet(GREET_KEY, (gIn.value || '').trim());
+    mahaAiSaveVoiceCfg();
     var c = document.getElementById('mahaAiCfg');
     if(c) c.classList.remove('show');
-    if(typeof toast === 'function') toast(cleanKey ? 'Gemini API Key saved! Ab koi bhi sawal puchein.' : 'API Key cleared.');
+    if(typeof toast === 'function') toast('Maha AI Settings & Greeting saved!');
   };
 
   function applyVoiceMaster(on){
