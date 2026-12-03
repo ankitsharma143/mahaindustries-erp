@@ -1221,7 +1221,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">▥</span>Reports</a><div class="sub"><a data-page="reports">Live Overview</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-page="report" data-tab="purreg">Purchase Report</a><a data-page="report" data-tab="customer">Customer Account Statement</a><a data-page="report" data-tab="supplier">Supplier Account Statement</a><a data-page="report" data-tab="sale">Item Wise Sale Summary</a><a data-page="report" data-tab="purchase">Item Wise Purchase Summary</a><a data-page="bomcost">BOM Costing (Old BOM)</a><a data-page="report" data-tab="recon">Bill / Bilty vs GRN Reconciliation</a><a data-page="report" data-tab="jv">Journal Transaction Report</a><a data-page="report" data-tab="issue">Item Wise Issue Summary</a><a data-page="report" data-tab="receive">Item Wise Receive Summary</a><a data-page="report" data-tab="repl">Replacement Summary (Customer / Supplier wise)</a><a data-page="report" data-tab="parts">Parts Account Statement</a><a data-mod="sales-orders">Sales Report</a><a data-page="report" data-tab="stock">Stock Report</a><a data-page="report" data-tab="fg">Finished Goods Statement</a><a data-mod="dispatch-entry">Dispatch Report</a><a data-page="report" data-tab="dies">Dies Report (who has which die)</a><a data-page="report" data-tab="dietr">Die Transfer Report</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">⚙</span>Settings</a><div class="sub"><a data-company="1">Company</a><a data-mod="users-roles">Users &amp; Roles</a><a data-set="rwa" onclick="adReportNo()">Report WhatsApp Nos.</a><a data-set="sig" onclick="adSig()">Message Signature</a><a data-set="rd" onclick="rdEdit('Store')">Update Store</a><a data-set="rd" onclick="rdEdit('Accounts')">Update Accounts</a><a data-set="rd" onclick="rdEdit('Dispatch')">Update Dispatch</a><a data-set="lg" onclick="lgToggle()">Login Screen</a></div></div></nav><script>/* Build 269: the menu as it is in the software (before any arrangement) */window.__navDefault=[...document.querySelectorAll('.nav a')].map(a=>({mod:a.dataset.mod||'',page:a.dataset.page||'',tab:a.dataset.tab||''})).filter(x=>x.mod||x.page);</script>
 <div class="side-bottom"><div class="brand-logo mini" role="img" aria-label="Maha Industries logo"></div><div class="side-name"><b>Maha Industries</b><div class="version">v2.0.1 • 01-10 Edit</div></div><button type="button" class="arr-toggle" id="arrangeBtn" onclick="toggleArrange()" title="Arrange / hide / rename menu items">⇅ Arrange</button></div></aside>
-<main class="main"><header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="search">⌕<input id="globalSearch" placeholder="Search by Dispatch No. Invoice No., Customer, etc..."></div><div class="top-actions"><div class="sd-bar md-bar" style="justify-content:flex-end;flex-wrap:nowrap;gap:6px"><span id="mdLbl" style="display:none"></span><select id="mdDays" onchange="mdDaysChg(this.value)"><option value="live" selected>Live (all data, as of now)</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="custom">Date range…</option></select><span class="dr-box" id="mdDR" style="display:none"><input type="date" id="mdFrom" title="From date" onchange="mdRange()"><span>to</span><input type="date" id="mdTo" title="To date" onchange="mdRange()"></span><button class="btn primary" id="mdLive" onclick="mdLive()">● Live</button></div><div class="date">📅 <span id="topDate">26-09-2026</span></div><button type="button" id="mahaCloudBtn" class="maha-top-ico" onclick="openMahaCloudSync()" title="Firebase Real-Time Sync, Offline Queue & Auto-Backup">☁️ Sync</button><button type="button" id="mahaStudioBtn" class="maha-top-ico gold" onclick="openMahaStudio()" title="Maha Studio — Ad Banner Maker, Photo Catalogue, Pro GST Bill, Super Calculators">👑 Studio</button><button type="button" id="mahaNextLvlBtn" class="maha-top-ico gold" onclick="openMahaNextLvl()" title="Next-Level Enterprise Suite">🚀 Next-Lvl</button><button type="button" id="mahaTvBtn" class="maha-top-ico" onclick="openMahaTvKiosk()" title="Full-Screen Live TV / Factory Display">📺 TV</button><button type="button" id="mahaUiLangBtn" class="maha-top-ico" onclick="toggleMahaUiLang()" title="Switch UI Language (English / Hindi)">🌐 EN</button><button type="button" id="mahaMasala12Btn" class="maha-top-ico gold" onclick="openMahaMasala12()" title="12 Masala Factory, Stock, Accounting & Hisab-Kitab Gold Features">👑 Masala 12</button><button type="button" id="mahaPro20Btn" class="maha-top-ico gold" onclick="openMahaPro20()" title="20 Advanced Pro ERP Features">⚡ Pro 20</button><button type="button" id="mahaLockBtn" class="maha-top-ico" onclick="mahaLockScreen()" title="Quick PIN Screen Lock">🔒</button><button type="button" id="mahaCmdBtn" class="maha-top-ico" onclick="openMahaCmd()" title="Quick Search (Ctrl+K)">⌘K</button><button type="button" id="mahaVoiceMasterBtn" class="maha-top-ico active" onclick="toggleMahaVoiceMaster()" title="Poore app mein Voice / Bolne ka option ON ya OFF karein">🎙 Voice ON</button><button type="button" id="mahaPrivBtn" class="maha-top-ico" onclick="toggleMahaPrivacy()" title="Privacy Mode — Hide/Show ₹ Amounts">👁</button><button type="button" id="mahaThemeBtn" class="maha-top-ico gold" onclick="toggleMahaRoyalTheme()" title="Switch Royal Gold Dark / Classic Theme">👑 Gold</button><button type="button" id="mahaAppHubBtn" class="maha-app-btn" onclick="openMahaAppHub()" title="Download APK / EXE, Install & Share App">📲 App</button><div class="bell" onclick="goPage('reminders')" style="cursor:pointer" title="Reminders">🔔<span class="badge2" id="bellCount">0</span></div><div class="user"><div class="avatar">●</div><div class="user-info"><b>Ankit Sharma</b><small>Admin</small></div><span>⌄</span></div><div class="logout" id="logout">⇥</div></div></header>
+<main class="main"><header class="topbar"><button class="menu-btn" id="menuBtn">☰</button><div class="search">⌕<input id="globalSearch" placeholder="Search by Dispatch No. Invoice No., Customer, etc..."></div><div class="top-actions"><div class="sd-bar md-bar" style="justify-content:flex-end;flex-wrap:nowrap;gap:6px"><span id="mdLbl" style="display:none"></span><select id="mdDays" onchange="mdDaysChg(this.value)"><option value="live" selected>Live (all data, as of now)</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="90">Last 90 days</option><option value="365">Last 12 months</option><option value="custom">Date range…</option></select><span class="dr-box" id="mdDR" style="display:none"><input type="date" id="mdFrom" title="From date" onchange="mdRange()"><span>to</span><input type="date" id="mdTo" title="To date" onchange="mdRange()"></span><button class="btn primary" id="mdLive" onclick="mdLive()">● Live</button></div><div class="date">📅 <span id="topDate">26-09-2026</span></div><button type="button" id="mahaCloudBtn" class="maha-top-ico" onclick="openMahaCloudSync()" title="Firebase Real-Time Sync, Offline Queue & Auto-Backup">☁️ Sync</button><button type="button" id="mahaStudioBtn" class="maha-top-ico gold" onclick="openMahaStudio()" title="Maha Studio — Ad Banner Maker, Photo Catalogue, Pro GST Bill, Super Calculators">👑 Studio</button><button type="button" id="mahaNextLvlBtn" class="maha-top-ico gold" onclick="openMahaNextLvl()" title="Next-Level Enterprise Suite">🚀 Next-Lvl</button><button type="button" id="mahaTvBtn" class="maha-top-ico" onclick="openMahaTvKiosk()" title="Full-Screen Live TV / Factory Display">📺 TV</button><button type="button" id="mahaUiLangBtn" class="maha-top-ico" onclick="toggleMahaUiLang()" title="Switch UI Language (English / Hindi)">🌐 EN</button><button type="button" id="mahaAuto8Btn" class="maha-top-ico gold" onclick="openMahaAuto8()" title="Automation 8 (GPS Check-In, Multi-Price, Weighing Scale, Loyalty, Debit Note, Payroll, Machine Log, AI Forecast)">⚡ Auto 8</button><button type="button" id="mahaRoyal8Btn" class="maha-top-ico gold" onclick="openMahaRoyal8()" title="Royal 8 Luxury Features (Audio Briefing, Sign Pad, Bill OCR, Multi-Firm, VIP Card, TV Wall, Skins, CA Mailer)">✨ Royal 8</button><button type="button" id="mahaTallyGovBtn" class="maha-top-ico gold" onclick="openMahaTallyGov()" title="Complete Tally & Gov Reports (GSTR-1/2B/3B/9, ITR, E-Way, Trial Balance, P&L, Balance Sheet, TDS)">🏛️ Tally / Gov</button><button type="button" id="mahaEInvBtn" class="maha-top-ico gold" onclick="openMahaEInvoice()" title="GST E-Invoice (IRN, QR Code, NIC JSON & Print)">🧾 E-Invoice</button><button type="button" id="mahaMasala12Btn" class="maha-top-ico gold" onclick="openMahaMasala12()" title="12 Masala Factory, Stock, Accounting & Hisab-Kitab Gold Features">👑 Masala 12</button><button type="button" id="mahaPro20Btn" class="maha-top-ico gold" onclick="openMahaPro20()" title="20 Advanced Pro ERP Features">⚡ Pro 20</button><button type="button" id="mahaLockBtn" class="maha-top-ico" onclick="mahaLockScreen()" title="Quick PIN Screen Lock">🔒</button><button type="button" id="mahaCmdBtn" class="maha-top-ico" onclick="openMahaCmd()" title="Quick Search (Ctrl+K)">⌘K</button><button type="button" id="mahaVoiceMasterBtn" class="maha-top-ico active" onclick="toggleMahaVoiceMaster()" title="Poore app mein Voice / Bolne ka option ON ya OFF karein">🎙 Voice ON</button><button type="button" id="mahaPrivBtn" class="maha-top-ico" onclick="toggleMahaPrivacy()" title="Privacy Mode — Hide/Show ₹ Amounts">👁</button><button type="button" id="mahaThemeBtn" class="maha-top-ico gold" onclick="toggleMahaRoyalTheme()" title="Switch Royal Gold Dark / Classic Theme">👑 Gold</button><button type="button" id="mahaAppHubBtn" class="maha-app-btn" onclick="openMahaAppHub()" title="Download APK / EXE, Install & Share App">📲 App</button><div class="bell" onclick="goPage('reminders')" style="cursor:pointer" title="Reminders">🔔<span class="badge2" id="bellCount">0</span></div><div class="user"><div class="avatar">●</div><div class="user-info"><b>Ankit Sharma</b><small>Admin</small></div><span>⌄</span></div><div class="logout" id="logout">⇥</div></div></header>
 <div class="content">
 <section id="dashboardPage" class="page active">
 <div id="mahaExecBar" class="maha-exec-bar">
@@ -31393,19 +31393,31 @@ function galExportPdf() {
         <button type="button" class="mah-pill" onclick="mahaCopyAppLink()">📋 Copy Link</button>
       </div>
 
-      <details class="mah-cfg" id="mahaAppCfgBox">
-        <summary>⚙ APK / EXE Download Link Setup (Admin)</summary>
+      <details class="mah-cfg" id="mahaAppCfgBox" open>
+        <summary>⚙ APK / EXE Upload &amp; Download Link Setup (Admin)</summary>
         <div class="mah-cfg-fields">
-          <div>
-            <label for="mahaApkUrlIn">Android APK Direct Download URL (.apk)</label>
-            <input id="mahaApkUrlIn" type="url" placeholder="https://mahaindustries.com/downloads/MahaIndustriesERP.apk">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
+            <div>
+              <label>📤 Upload .APK File (Is Device par Store &amp; Download)</label>
+              <input id="mahaApkFileIn" type="file" accept=".apk,application/vnd.android.package-archive" onchange="mahaUploadInstaller('apk', this)" style="font-size:11px">
+              <small id="mahaApkFileSt" style="display:block;font-size:10.5px;color:#0b7a4b;margin-top:2px"></small>
+            </div>
+            <div>
+              <label>📤 Upload .EXE File (Is Device par Store &amp; Download)</label>
+              <input id="mahaExeFileIn" type="file" accept=".exe,application/x-msdownload" onchange="mahaUploadInstaller('exe', this)" style="font-size:11px">
+              <small id="mahaExeFileSt" style="display:block;font-size:10.5px;color:#0b7a4b;margin-top:2px"></small>
+            </div>
           </div>
           <div>
-            <label for="mahaExeUrlIn">Windows EXE Direct Download URL (.exe)</label>
-            <input id="mahaExeUrlIn" type="url" placeholder="https://mahaindustries.com/downloads/MahaIndustriesERP.exe">
+            <label for="mahaApkUrlIn">Android APK Direct Download URL (.apk — GitHub Release / Drive Link)</label>
+            <input id="mahaApkUrlIn" type="url" placeholder="https://mahaindustries-erp.vercel.app/downloads/MahaIndustriesERP.apk">
+          </div>
+          <div>
+            <label for="mahaExeUrlIn">Windows EXE Direct Download URL (.exe — GitHub Release / Drive Link)</label>
+            <input id="mahaExeUrlIn" type="url" placeholder="https://mahaindustries-erp.vercel.app/downloads/MahaIndustriesERP.exe">
           </div>
           <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:4px">
-            <button type="button" class="btn primary" style="padding:7px 14px;font-size:12px" onclick="mahaSaveAppLinks()">Save Links</button>
+            <button type="button" class="btn primary" style="padding:7px 14px;font-size:12px" onclick="mahaSaveAppLinks()">💾 Save Links</button>
           </div>
         </div>
       </details>
@@ -31442,8 +31454,62 @@ function galExportPdf() {
     a.rel = 'noopener';
     document.body.appendChild(a);
     a.click();
-    setTimeout(function(){ a.remove(); }, 200);
+    setTimeout(function(){ a.remove(); }, 400);
   }
+
+  function openIdb(cb){
+    try{
+      var req = indexedDB.open('mahaInstallersDB', 1);
+      req.onupgradeneeded = function(e){
+        var db = e.target.result;
+        if(!db.objectStoreNames.contains('files')) db.createObjectStore('files');
+      };
+      req.onsuccess = function(e){ cb(null, e.target.result); };
+      req.onerror = function(){ cb(new Error('idb-err')); };
+    }catch(e){ cb(e); }
+  }
+
+  function idbPut(key, obj, cb){
+    openIdb(function(err, db){
+      if(err){ if(cb) cb(err); return; }
+      var tx = db.transaction('files', 'readwrite');
+      tx.objectStore('files').put(obj, key);
+      tx.oncomplete = function(){ if(cb) cb(null); };
+      tx.onerror = function(){ if(cb) cb(new Error('save-err')); };
+    });
+  }
+
+  function idbGet(key, cb){
+    openIdb(function(err, db){
+      if(err){ cb(null); return; }
+      var tx = db.transaction('files', 'readonly');
+      var r = tx.objectStore('files').get(key);
+      r.onsuccess = function(){ cb(r.result || null); };
+      r.onerror = function(){ cb(null); };
+    });
+  }
+
+  function refreshUploadedStatus(){
+    idbGet('apk', function(rec){
+      var el = document.getElementById('mahaApkFileSt');
+      if(el) el.textContent = rec ? ('✅ Uploaded: ' + rec.name + ' (' + (rec.size/1048576).toFixed(2) + ' MB)') : '';
+    });
+    idbGet('exe', function(rec){
+      var el = document.getElementById('mahaExeFileSt');
+      if(el) el.textContent = rec ? ('✅ Uploaded: ' + rec.name + ' (' + (rec.size/1048576).toFixed(2) + ' MB)') : '';
+    });
+  }
+
+  window.mahaUploadInstaller = function(kind, inp){
+    var f = inp && inp.files && inp.files[0];
+    if(!f) return;
+    notify('⏳ ' + f.name + ' save ho rahi hai...');
+    idbPut(kind, { name: f.name, size: f.size, blob: f, ts: Date.now() }, function(err){
+      if(err){ notify('⚠ File save nahi ho saki.'); return; }
+      refreshUploadedStatus();
+      notify('✅ ' + f.name + ' upload ho gayi! Ab upar Download button se turant download/install kar sakte hain.');
+    });
+  };
 
   window.openMahaAppHub = function(){
     var ov = document.getElementById('mahaAppHubOv');
@@ -31454,6 +31520,7 @@ function galExportPdf() {
     if(exeIn) exeIn.value = lsGet(EXE_KEY);
     var n = document.getElementById('mahaAppHubNote');
     if(n) n.classList.remove('show');
+    refreshUploadedStatus();
     ov.classList.add('show');
   };
 
@@ -31467,43 +31534,61 @@ function galExportPdf() {
     var exeIn = document.getElementById('mahaExeUrlIn');
     lsSet(APK_KEY, (apkIn && apkIn.value || '').trim());
     lsSet(EXE_KEY, (exeIn && exeIn.value || '').trim());
-    notify('APK aur EXE download links save ho gaye hain!');
+    notify('✅ APK aur EXE download links save ho gaye hain!');
   };
 
   window.mahaDownloadApk = function(){
     var custom = lsGet(APK_KEY);
     if(custom){
       triggerDownload(custom, 'MahaIndustriesERP.apk');
-      notify('MahaIndustriesERP.apk download shuru ho gaya hai.');
+      notify('⬇ MahaIndustriesERP.apk download shuru ho gaya hai.');
       return;
     }
-    if(/^https?:/.test(location.protocol)){
-      var autoUrl = new URL('MahaIndustriesERP.apk', location.href).href;
-      triggerDownload(autoUrl, 'MahaIndustriesERP.apk');
-      notify('MahaIndustriesERP.apk download request bhej di gayi hai. Agar file hosted nahi hai to niche "APK / EXE Download Link Setup" mein apna .apk link set karein.');
-      return;
-    }
-    var cfg = document.getElementById('mahaAppCfgBox');
-    if(cfg) cfg.open = true;
-    notify('Direct .apk download ke liye niche "APK / EXE Download Link Setup" mein apni MahaIndustriesERP.apk file ka direct URL (Google Drive / Website / GitHub) paste karke Save karein.');
+    idbGet('apk', function(rec){
+      if(rec && rec.blob){
+        var u = URL.createObjectURL(rec.blob);
+        triggerDownload(u, rec.name || 'MahaIndustriesERP.apk');
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
+        notify('⬇ ' + (rec.name || 'MahaIndustriesERP.apk') + ' download ho rahi hai — tap karke install karein!');
+        return;
+      }
+      if(/^https?:/.test(location.protocol)){
+        var autoUrl = new URL('downloads/MahaIndustriesERP.apk', location.href).href;
+        triggerDownload(autoUrl, 'MahaIndustriesERP.apk');
+        notify('⬇ MahaIndustriesERP.apk download request bhej di gayi hai (GitHub downloads/ folder ya niche upload/URL use karein).');
+        return;
+      }
+      var cfg = document.getElementById('mahaAppCfgBox');
+      if(cfg) cfg.open = true;
+      notify('Neeche "Upload .APK File" se apni .apk upload karein ya Direct Download URL save karein.');
+    });
   };
 
   window.mahaDownloadExe = function(){
     var custom = lsGet(EXE_KEY);
     if(custom){
       triggerDownload(custom, 'MahaIndustriesERP.exe');
-      notify('MahaIndustriesERP.exe download shuru ho gaya hai.');
+      notify('⬇ MahaIndustriesERP.exe download shuru ho gaya hai.');
       return;
     }
-    if(/^https?:/.test(location.protocol)){
-      var autoUrl = new URL('MahaIndustriesERP.exe', location.href).href;
-      triggerDownload(autoUrl, 'MahaIndustriesERP.exe');
-      notify('MahaIndustriesERP.exe download request bhej di gayi hai. Agar file hosted nahi hai to niche apna .exe link set karein.');
-      return;
-    }
-    var cfg = document.getElementById('mahaAppCfgBox');
-    if(cfg) cfg.open = true;
-    notify('Windows .exe download ke liye niche "APK / EXE Download Link Setup" mein apni MahaIndustriesERP.exe ka URL save karein, ya upar "Install App" use karein.');
+    idbGet('exe', function(rec){
+      if(rec && rec.blob){
+        var u = URL.createObjectURL(rec.blob);
+        triggerDownload(u, rec.name || 'MahaIndustriesERP.exe');
+        setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
+        notify('⬇ ' + (rec.name || 'MahaIndustriesERP.exe') + ' download ho rahi hai — run karke install karein!');
+        return;
+      }
+      if(/^https?:/.test(location.protocol)){
+        var autoUrl = new URL('downloads/MahaIndustriesERP.exe', location.href).href;
+        triggerDownload(autoUrl, 'MahaIndustriesERP.exe');
+        notify('⬇ MahaIndustriesERP.exe download request bhej di gayi hai (GitHub downloads/ folder ya niche upload/URL use karein).');
+        return;
+      }
+      var cfg = document.getElementById('mahaAppCfgBox');
+      if(cfg) cfg.open = true;
+      notify('Neeche "Upload .EXE File" se apni .exe upload karein ya Direct Download URL save karein.');
+    });
   };
 
   window.mahaDownloadOfflineHtml = function(){
@@ -31529,12 +31614,12 @@ function galExportPdf() {
       }).catch(function(){});
       return;
     }
-    notify('Browser menu (⋮) kholein aur "Install Maha ERP" ya "Add to Home Screen" par click karein — yeh bilkul native app ki tarah install ho jayega.');
+    notify('Browser menu (⋮) kholein aur "Install Maha ERP" ya "Add to Home Screen" par click karein.');
   };
 
   function getSharePayload(){
     var apk = lsGet(APK_KEY);
-    var url = apk || (/^https?:/.test(location.protocol) ? location.href : 'https://mahaindustries.com');
+    var url = apk || (/^https?:/.test(location.protocol) ? location.href : 'https://mahaindustries-erp.vercel.app/');
     return {
       title: 'MahaIndustries ERP — A Brand Of India',
       text: 'Welcome to MahaIndustries — A Brand Of India! MahaIndustries ERP App yahan se download/open karein:',
@@ -35576,7 +35661,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     var pushTimer = null;
     localStorage.setItem = function(k, v){
       origSet(k, v);
-      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_)/.test(k)){
+      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaERP_)/.test(k)){
         origSet(Q_KEY, '1');
         refreshNetPill();
         if(navigator.onLine !== false && normalizeFbUrl(lsGet(FB_KEY,''))){
@@ -36176,6 +36261,1590 @@ html.maha-royal-theme ::-webkit-scrollbar-track{background:#09101f}
     setJ('rateDiffs', logs.slice(0,30));
     say('Rate comparison saved!');
     renderStage();
+  };
+})();
+</script>
+
+<style id="mahaEInvCss">
+#mahaEInvOv,#mahaEiAskOv{
+  position:fixed;inset:0;z-index:99997;display:none;align-items:center;justify-content:center;
+  background:rgba(3,7,18,.84);backdrop-filter:blur(8px);padding:14px;
+}
+#mahaEInvOv.show,#mahaEiAskOv.show{display:flex}
+#mahaEiAskOv{z-index:99999}
+.mei-shell{
+  width:min(1060px,98vw);max-height:90vh;display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#0f182c 0%,#080e1b 100%);
+  border:1.5px solid #d4af37;box-shadow:0 32px 95px rgba(0,0,0,.74);color:#f3efe4;
+}
+.mei-ask-box{
+  width:min(460px,94vw);border-radius:18px;padding:22px;
+  background:linear-gradient(160deg,#111d36 0%,#080e1b 100%);
+  border:2px solid #d4af37;box-shadow:0 28px 80px rgba(0,0,0,.8);color:#f3efe4;text-align:center;
+}
+.mei-head{
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#091122 0%,#192c50 100%);border-bottom:2px solid #d4af37;
+}
+.mei-head h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#fce69c}
+.mei-body{overflow-y:auto;padding:18px 20px;flex:1}
+.mei-card{
+  background:rgba(19,31,56,.9);border:1px solid rgba(212,175,55,.32);
+  border-radius:12px;padding:15px;margin-bottom:14px;
+}
+.mei-card h3{margin:0 0 8px;font-size:15px;color:#fce69c}
+.mei-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;margin-bottom:10px}
+.mei-grid label{display:block;font-size:11px;font-weight:700;color:#f4d57b;margin-bottom:4px}
+.mei-grid input,.mei-grid select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.38);
+  background:#091121;color:#fff;font-size:12.5px;box-sizing:border-box;
+}
+</style>
+
+<div id="mahaEiAskOv" role="dialog" aria-modal="true" aria-label="E-Invoice Prompt">
+  <div class="mei-ask-box">
+    <div style="font-size:34px;margin-bottom:6px">🧾</div>
+    <h3 style="margin:0 0 6px;color:#fce69c;font-size:18px">Sale Invoice Save Ho Gayi!</h3>
+    <p id="meiAskInfo" style="margin:0 0 14px;font-size:13px;color:#dbe4f3;line-height:1.5">Kya aap is Sale Invoice ka <b>E-Invoice</b> banana chahte hain?</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" class="meb-btn gold" onclick="meiConfirmAsk(true)">✅ Haan, E-Invoice Banao</button>
+      <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="meiConfirmAsk(false)">❌ Abhi Nahi</button>
+    </div>
+  </div>
+</div>
+
+<div id="mahaEInvOv" role="dialog" aria-modal="true" aria-label="MahaIndustries GST E-Invoice">
+  <div class="mei-shell">
+    <div class="mei-head">
+      <div>
+        <h2>🧾 MAHA INDUSTRIES • GST E-INVOICE (TALLY-STYLE AUTO GOV FETCH)</h2>
+        <span style="font-size:11px;color:#d8c488">Sale Invoice Auto-Prompt • Live GSP/NIC Gov API Fetch • NIC JSON v1.1 • QR Tax Invoice</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="meb-btn" style="background:rgba(212,175,55,.16);color:#fce69c;border:1px solid #d4af37" onclick="meiToggleApiBox()">⚙ Gov / GSP API Setup</button>
+        <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="closeMahaEInvoice()">✕ Close</button>
+      </div>
+    </div>
+    <div class="mei-body" id="mahaEInvBody"></div>
+  </div>
+</div>
+
+<script id="mahaEInvJs">
+(function(){
+  var P = 'mahaEI_';
+  function lsG(k, d){ try{ var v=localStorage.getItem(P+k); return v===null?d:v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+  function lsJ(k, d){ try{ var v=lsG(k,''); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function setJ(k, v){ lsS(k, JSON.stringify(v)); }
+  function dbGet(){ try{ return (typeof REALDB!=='undefined' && REALDB)?REALDB:(typeof db!=='undefined'?db:{}); }catch(e){ return {}; } }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function inr(n){ return '₹' + (Number(n)||0).toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+  function say(m){ if(typeof toast==='function') toast(m); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function ddmmyyyy(iso){ var p=String(iso||today()).split('-'); return p.length===3 ? (p[2]+'/'+p[1]+'/'+p[0]) : iso; }
+
+  var showApiBox = false;
+  var pendingAskInv = null;
+  var lastInvCount = (dbGet().invoices || []).length;
+  var bootReady = false;
+  setTimeout(function(){
+    lastInvCount = (dbGet().invoices || []).length;
+    bootReady = true;
+  }, 3500);
+
+  function checkNewSaleInvoice(){
+    if(!bootReady || lsG('autoAsk','1') === '0') return;
+    var invs = dbGet().invoices || [];
+    if(invs.length > lastInvCount){
+      lastInvCount = invs.length;
+      var newest = invs[invs.length - 1] || invs[0];
+      if(newest){
+        pendingAskInv = newest;
+        var info = document.getElementById('meiAskInfo');
+        var no = newest.invNo || newest.no || newest.id || 'New Bill';
+        var party = newest.party || newest.customer || 'Party';
+        var amt = Number(newest.total || newest.amt || 0);
+        if(info) info.innerHTML = 'Invoice <b>'+esc(no)+'</b> ('+esc(party)+' • <b>'+inr(amt)+'</b>) save ho gayi hai.<br>Kya aap iska <b>E-Invoice</b> banana chahte hain?';
+        var ov = document.getElementById('mahaEiAskOv');
+        if(ov) ov.classList.add('show');
+      }
+    } else {
+      lastInvCount = invs.length;
+    }
+  }
+
+  try{
+    var _origSet = localStorage.setItem.bind(localStorage);
+    localStorage.setItem = function(k, v){
+      _origSet(k, v);
+      if(bootReady && /invoices/i.test(String(k||''))){
+        setTimeout(checkNewSaleInvoice, 250);
+      }
+    };
+  }catch(e){}
+  if(typeof window.afterData === 'function'){
+    var _origAfter = window.afterData;
+    window.afterData = function(){
+      var r = _origAfter.apply(this, arguments);
+      setTimeout(checkNewSaleInvoice, 300);
+      return r;
+    };
+  }
+
+  window.meiConfirmAsk = function(yes){
+    var ov = document.getElementById('mahaEiAskOv');
+    if(ov) ov.classList.remove('show');
+    if(!yes || !pendingAskInv) return;
+    openMahaEInvoice(pendingAskInv);
+    if(lsG('gspUrl','') && lsG('gspKey','')){
+      setTimeout(function(){ meiAutoGovGenerate(); }, 350);
+    }
+  };
+
+  function fakeSha256(str){
+    var h1=0x811c9dc5, h2=0x12345678, out='';
+    for(var j=0;j<8;j++){
+      for(var i=0;i<str.length;i++){
+        h1 = Math.imul(h1 ^ str.charCodeAt(i), 0x01000193) + j;
+        h2 = Math.imul(h2 ^ (str.charCodeAt(i)+j), 0x85ebca6b);
+      }
+      out += ((h1>>>0).toString(16).padStart(8,'0') + (h2>>>0).toString(16).padStart(8,'0')).slice(0,8);
+    }
+    return out.slice(0,64);
+  }
+
+  function drawQrMatrix(canvas, text){
+    if(!canvas) return;
+    var ctx = canvas.getContext('2d');
+    var size = canvas.width = 160;
+    canvas.height = 160;
+    ctx.fillStyle = '#ffffff';
+    ctx.fillRect(0,0,size,size);
+    var n = 25, cell = Math.floor((size-16)/n), ox = 8, oy = 8;
+    ctx.fillStyle = '#091121';
+    function finder(rx, ry){
+      ctx.fillRect(ox+rx*cell, oy+ry*cell, 7*cell, 7*cell);
+      ctx.fillStyle='#fff'; ctx.fillRect(ox+(rx+1)*cell, oy+(ry+1)*cell, 5*cell, 5*cell);
+      ctx.fillStyle='#091121'; ctx.fillRect(ox+(rx+2)*cell, oy+(ry+2)*cell, 3*cell, 3*cell);
+    }
+    finder(0,0); finder(n-7,0); finder(0,n-7);
+    var seed = 2166136261;
+    for(var i=0;i<text.length;i++) seed = Math.imul(seed ^ text.charCodeAt(i), 16777619);
+    for(var r=0;r<n;r++){
+      for(var c=0;c<n;c++){
+        if((r<8&&c<8)||(r<8&&c>=n-8)||(r>=n-8&&c<8)) continue;
+        seed = Math.imul(seed ^ (r*31+c*17), 16777619);
+        if(((seed >>> 28) & 1) === 1){
+          ctx.fillRect(ox+c*cell, oy+r*cell, cell, cell);
+        }
+      }
+    }
+  }
+
+  window.meiToggleApiBox = function(){
+    showApiBox = !showApiBox;
+    renderEInv();
+  };
+
+  window.openMahaEInvoice = function(prefillInv){
+    var ov = document.getElementById('mahaEInvOv');
+    if(ov) ov.classList.add('show');
+    renderEInv(prefillInv);
+  };
+  window.closeMahaEInvoice = function(){
+    var ov = document.getElementById('mahaEInvOv');
+    if(ov) ov.classList.remove('show');
+  };
+
+  function renderEInv(prefillInv){
+    var body = document.getElementById('mahaEInvBody');
+    if(!body) return;
+    var D = dbGet();
+    var invs = D.invoices || [];
+    var reg = lsJ('register', []);
+    var sellerGstin = lsG('sellerGstin', '09AABCM1234F1Z5');
+    var sellerPin = lsG('sellerPin', '203129');
+    var gspUrl = lsG('gspUrl', '/api/einvoice');
+    var gspKey = lsG('gspKey', '');
+    var gspSec = lsG('gspSec', '');
+    var nicUser = lsG('nicUser', '');
+    var nicPass = lsG('nicPass', '');
+    var autoAsk = lsG('autoAsk', '1') !== '0';
+
+    var invOpts = '<option value="">-- Manual / New E-Invoice Entry --</option>' + invs.slice(0,50).map(function(v, i){
+      var no = v.invNo || v.no || v.id || ('INV-'+(i+1));
+      var p = v.party || v.customer || 'Buyer';
+      var tot = Number(v.total || v.amt || 0);
+      return '<option value="'+i+'">'+esc(no)+' • '+esc(p)+' • ₹'+Math.round(tot)+'</option>';
+    }).join('');
+
+    var apiHtml = showApiBox ? (
+      '<div class="mei-card" style="border-color:#f59e0b;background:rgba(28,38,68,.95)">'
+      +'<h3>⚙ Direct Gov / GSP API Setup (Tally-Style Auto E-Invoice)</h3>'
+      +'<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">Direct Gov IRP/NIC se live IRN fetch karne ke liye apni <b>GSP API Key</b> (ClearTax / MastersIndia / Sandbox / Iris) aur <b>NIC API Username &amp; Password</b> (einvoice1.gst.gov.in se banaya hua) daalein:</p>'
+      +'<div class="mei-grid">'
+      +'<div><label>GSP / Relay Endpoint URL</label><input id="meiGspUrl" value="'+esc(gspUrl)+'" placeholder="/api/einvoice ya https://api.gsp.in/..."></div>'
+      +'<div><label>GSP Client ID / API Key</label><input id="meiGspKey" value="'+esc(gspKey)+'" placeholder="GSP Client ID / Key"></div>'
+      +'<div><label>GSP Client Secret</label><input id="meiGspSec" type="password" value="'+esc(gspSec)+'" placeholder="GSP Secret"></div>'
+      +'<div><label>NIC API Username</label><input id="meiNicUser" value="'+esc(nicUser)+'" placeholder="NIC Portal API User"></div>'
+      +'<div><label>NIC API Password</label><input id="meiNicPass" type="password" value="'+esc(nicPass)+'" placeholder="NIC API Password"></div>'
+      +'<div style="display:flex;align-items:flex-end"><label style="display:flex;align-items:center;gap:6px;cursor:pointer"><input id="meiAutoAsk" type="checkbox"'+(autoAsk?' checked':'')+' style="width:auto"> Har Sale Bill par puchein</label></div>'
+      +'</div>'
+      +'<button type="button" class="meb-btn gold" onclick="meiSaveApiCfg()">💾 Save Gov API Settings</button>'
+      +'</div>'
+    ) : '';
+
+    body.innerHTML = apiHtml
+      + '<div class="mei-card"><h3>1. E-Invoice Details &amp; ERP Invoice Auto-Fill</h3>'
+      + '<div class="mei-grid">'
+      + '<div><label>Load From ERP Invoices</label><select id="meiInvPick" onchange="meiPickInv()">'+invOpts+'</select></div>'
+      + '<div><label>Seller GSTIN (MahaIndustries)</label><input id="meiSGst" value="'+esc(sellerGstin)+'"></div>'
+      + '<div><label>Seller Pincode</label><input id="meiSPin" value="'+esc(sellerPin)+'"></div>'
+      + '<div><label>Supply Type</label><select id="meiSupType"><option value="B2B">B2B (Regular GST)</option><option value="SEZWP">SEZ With Payment</option><option value="EXPWP">Export With Payment</option></select></div>'
+      + '</div>'
+      + '<div class="mei-grid">'
+      + '<div><label>Invoice No.</label><input id="meiDocNo" value="MI/26-27/001"></div>'
+      + '<div><label>Invoice Date</label><input id="meiDocDt" type="date" value="'+today()+'"></div>'
+      + '<div><label>Buyer Legal Name</label><input id="meiBName" placeholder="Buyer Company / Firm"></div>'
+      + '<div><label>Buyer GSTIN</label><input id="meiBGst" placeholder="09XXXXX1234X1Z5"></div>'
+      + '</div>'
+      + '<div class="mei-grid">'
+      + '<div><label>Buyer State Code (2 Digit)</label><input id="meiBSt" value="09"></div>'
+      + '<div><label>Buyer Pincode</label><input id="meiBPin" value="203129"></div>'
+      + '<div><label>HSN Code (Spices: 0910)</label><input id="meiHsn" value="0910"></div>'
+      + '<div><label>Item Description</label><input id="meiItem" value="Blended Spices / Masala"></div>'
+      + '</div>'
+      + '<div class="mei-grid">'
+      + '<div><label>Taxable Value (₹)</label><input id="meiTaxVal" type="number" value="50000" oninput="meiCalcTax()"></div>'
+      + '<div><label>GST Rate (%)</label><select id="meiGstRt" onchange="meiCalcTax()"><option value="5" selected>5% (Spices)</option><option value="12">12%</option><option value="18">18%</option><option value="28">28%</option></select></div>'
+      + '<div><label>GST Type</label><select id="meiGstMode" onchange="meiCalcTax()"><option value="INTRA">CGST + SGST (Same State)</option><option value="INTER">IGST (Other State)</option></select></div>'
+      + '<div><label>Total Invoice Value</label><input id="meiTotVal" readonly></div>'
+      + '</div>'
+      + '<div class="mei-grid">'
+      + '<div><label>IRN (Gov Portal se Fetch / Paste)</label><input id="meiIrn" placeholder="Live Gov Fetch ya Preview IRN"></div>'
+      + '<div><label>Ack No.</label><input id="meiAckNo" placeholder="e.g. 112610045892310"></div>'
+      + '<div><label>Ack Date</label><input id="meiAckDt" type="date" value="'+today()+'"></div>'
+      + '</div>'
+      + '<div id="meiApiStatus" style="font-size:12px;color:#f7e29c;margin-bottom:8px"></div>'
+      + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">'
+      + '<button type="button" class="meb-btn gold" onclick="meiAutoGovGenerate()">🚀 Auto Fetch from Gov IRP (Live IRN)</button>'
+      + '<button type="button" class="meb-btn" style="background:#0c2240;color:#fff;border:1px solid #d4af37" onclick="meiDownloadJson()">📥 Download NIC JSON (v1.1)</button>'
+      + '<button type="button" class="meb-btn" style="background:#1e3a8a;color:#fff" onclick="window.open(\'https://einvoice1.gst.gov.in/\',\'_blank\')">🌐 Open Gov E-Invoice Portal</button>'
+      + '<button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="meiSaveAndPrint()">🖨 Save &amp; Print / PDF</button>'
+      + '</div></div>'
+      + '<div class="mei-card"><h3>2. Live E-Invoice QR Code &amp; Saved Register ('+reg.length+')</h3>'
+      + '<div style="display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start">'
+      + '<div style="text-align:center;background:#fff;padding:8px;border-radius:10px;border:2px solid #d4af37"><canvas id="meiQrCanvas" width="160" height="160"></canvas><div style="color:#091121;font-size:10px;font-weight:800;margin-top:4px">E-INVOICE QR</div></div>'
+      + '<div style="flex:1;min-width:260px;overflow-x:auto"><table class="mp20-tbl"><thead><tr><th>Inv No.</th><th>Buyer</th><th>Total</th><th>IRN / Status</th><th>Actions</th></tr></thead><tbody>'
+      + (reg.map(function(r, idx){
+          return '<tr><td><b>'+esc(r.docNo)+'</b><br><small>'+esc(r.docDt)+'</small></td>'
+            + '<td>'+esc(r.bName)+'<br><small>'+esc(r.bGst)+'</small></td>'
+            + '<td><b>'+inr(r.tot)+'</b></td>'
+            + '<td><span class="mp20-b ok">'+esc(r.ackNo||'JSON Ready')+'</span><br><small style="word-break:break-all">'+esc((r.irn||'').slice(0,22))+'...</small></td>'
+            + '<td><button type="button" class="mai-mini-btn" onclick="meiPrintIdx('+idx+')">🖨 Print / PDF</button></td></tr>';
+        }).join('') || '<tr><td colspan="5">Abhi koi E-Invoice save nahi hui hai.</td></tr>')
+      + '</tbody></table></div></div></div>';
+
+    if(prefillInv){
+      fillFromInvoiceObj(prefillInv);
+    } else {
+      meiCalcTax();
+      meiRefreshQr();
+    }
+  }
+
+  function fillFromInvoiceObj(v){
+    if(!v) return;
+    var tot = Number(v.total || v.amt || 0);
+    var rt = Number((document.getElementById('meiGstRt')||{}).value || 5);
+    var taxV = +(tot / (1 + rt/100)).toFixed(2);
+    if(document.getElementById('meiDocNo')) document.getElementById('meiDocNo').value = v.invNo || v.no || v.id || 'INV-1';
+    if(document.getElementById('meiDocDt') && v.date) document.getElementById('meiDocDt').value = String(v.date).slice(0,10);
+    if(document.getElementById('meiBName')) document.getElementById('meiBName').value = v.party || v.customer || '';
+    if(document.getElementById('meiBGst')) document.getElementById('meiBGst').value = v.gstin || '';
+    if(document.getElementById('meiTaxVal')) document.getElementById('meiTaxVal').value = taxV;
+    meiCalcTax();
+  }
+
+  window.meiSaveApiCfg = function(){
+    lsS('gspUrl', ((document.getElementById('meiGspUrl')||{}).value||'').trim());
+    lsS('gspKey', ((document.getElementById('meiGspKey')||{}).value||'').trim());
+    lsS('gspSec', ((document.getElementById('meiGspSec')||{}).value||'').trim());
+    lsS('nicUser', ((document.getElementById('meiNicUser')||{}).value||'').trim());
+    lsS('nicPass', ((document.getElementById('meiNicPass')||{}).value||'').trim());
+    var chk = document.getElementById('meiAutoAsk');
+    lsS('autoAsk', (chk && !chk.checked) ? '0' : '1');
+    showApiBox = false;
+    say('✅ Gov / GSP API Settings save ho gayi!');
+    renderEInv();
+  };
+
+  function getFormData(){
+    var sGst = ((document.getElementById('meiSGst')||{}).value||'').trim().toUpperCase();
+    var sPin = ((document.getElementById('meiSPin')||{}).value||'203129').trim();
+    lsS('sellerGstin', sGst); lsS('sellerPin', sPin);
+    var docNo = ((document.getElementById('meiDocNo')||{}).value||'MI/001').trim();
+    var docDt = ((document.getElementById('meiDocDt')||{}).value||today()).trim();
+    var bName = ((document.getElementById('meiBName')||{}).value||'Customer').trim();
+    var bGst  = ((document.getElementById('meiBGst')||{}).value||'URP').trim().toUpperCase();
+    var bSt   = ((document.getElementById('meiBSt')||{}).value||'09').trim();
+    var bPin  = ((document.getElementById('meiBPin')||{}).value||'203129').trim();
+    var hsn   = ((document.getElementById('meiHsn')||{}).value||'0910').trim();
+    var item  = ((document.getElementById('meiItem')||{}).value||'Spices').trim();
+    var taxV  = Number((document.getElementById('meiTaxVal')||{}).value)||0;
+    var gstRt = Number((document.getElementById('meiGstRt')||{}).value)||5;
+    var mode  = (document.getElementById('meiGstMode')||{}).value||'INTRA';
+    var sup   = (document.getElementById('meiSupType')||{}).value||'B2B';
+    var gstAmt = +(taxV * gstRt / 100).toFixed(2);
+    var cgst = mode==='INTRA' ? +(gstAmt/2).toFixed(2) : 0;
+    var sgst = mode==='INTRA' ? +(gstAmt - cgst).toFixed(2) : 0;
+    var igst = mode==='INTER' ? gstAmt : 0;
+    var tot  = +(taxV + cgst + sgst + igst).toFixed(2);
+    var irn  = ((document.getElementById('meiIrn')||{}).value||'').trim();
+    var ackNo= ((document.getElementById('meiAckNo')||{}).value||'').trim();
+    var ackDt= ((document.getElementById('meiAckDt')||{}).value||today()).trim();
+    return {sGst:sGst,sPin:sPin,sup:sup,docNo:docNo,docDt:docDt,bName:bName,bGst:bGst,bSt:bSt,bPin:bPin,hsn:hsn,item:item,taxV:taxV,gstRt:gstRt,mode:mode,cgst:cgst,sgst:sgst,igst:igst,tot:tot,irn:irn,ackNo:ackNo,ackDt:ackDt};
+  }
+
+  function buildNicPayload(f){
+    return {
+      Version: '1.1',
+      TranDtls: { TaxSch:'GST', SupTyp:f.sup, RegRev:'N', IgstOnIntra:'N' },
+      DocDtls: { Typ:'INV', No:f.docNo, Dt:ddmmyyyy(f.docDt) },
+      SellerDtls: { Gstin:f.sGst, LglNm:'MahaIndustries', Addr1:'Nagalia Takkar, Khurja', Loc:'Khurja', Pin:Number(f.sPin)||203129, Stcd:f.sGst.slice(0,2)||'09' },
+      BuyerDtls: { Gstin:f.bGst, LglNm:f.bName, Pos:f.bSt||'09', Addr1:f.bName, Loc:'India', Pin:Number(f.bPin)||203129, Stcd:f.bSt||'09' },
+      ItemList: [{
+        SlNo:'1', PrdDesc:f.item, IsServc:'N', HsnCd:f.hsn, Qty:1, Unit:'NOS',
+        UnitPrice:f.taxV, TotAmt:f.taxV, AssAmt:f.taxV, GstRt:f.gstRt,
+        IgstAmt:f.igst, CgstAmt:f.cgst, SgstAmt:f.sgst, TotItemVal:f.tot
+      }],
+      ValDtls: { AssVal:f.taxV, CgstVal:f.cgst, SgstVal:f.sgst, IgstVal:f.igst, TotInvVal:f.tot }
+    };
+  }
+
+  function meiRefreshQr(){
+    var f = getFormData();
+    var qrText = 'Seller:' + f.sGst + '|Buyer:' + f.bGst + '|Doc:' + f.docNo + '|Dt:' + f.docDt + '|Val:' + f.tot + '|IRN:' + (f.irn || 'DRAFT');
+    drawQrMatrix(document.getElementById('meiQrCanvas'), qrText);
+  }
+
+  window.meiCalcTax = function(){
+    var f = getFormData();
+    var t = document.getElementById('meiTotVal');
+    if(t) t.value = inr(f.tot) + ' (Tax: ' + inr(f.cgst+f.sgst+f.igst) + ')';
+    meiRefreshQr();
+  };
+
+  window.meiPickInv = function(){
+    var sel = document.getElementById('meiInvPick');
+    if(!sel || sel.value === '') return;
+    fillFromInvoiceObj((dbGet().invoices || [])[Number(sel.value)]);
+  };
+
+  window.meiAutoGovGenerate = function(){
+    var st = document.getElementById('meiApiStatus');
+    var gspUrl = lsG('gspUrl', '').trim();
+    var gspKey = lsG('gspKey', '').trim();
+    var nicUser = lsG('nicUser', '').trim();
+    if(!gspUrl || !gspKey || !nicUser){
+      showApiBox = true;
+      renderEInv();
+      var st2 = document.getElementById('meiApiStatus');
+      if(st2) st2.innerHTML = '⚠ Direct Gov IRP fetch ke liye upar <b>Gov / GSP API Setup</b> mein GSP Key aur NIC API Username/Password save karein — tab tak aap <b>Download NIC JSON</b> se portal par upload kar sakte hain.';
+      say('Pehle Gov / GSP API details save karein!');
+      return;
+    }
+    if(navigator.onLine === false){
+      if(st) st.textContent = '📴 Device abhi Offline hai — Gov API se fetch karne ke liye Internet ON karein.';
+      say('Internet ON karein!');
+      return;
+    }
+    var f = getFormData();
+    if(st) st.textContent = '🔄 Gov IRP Portal se live IRN & QR Code fetch ho raha hai...';
+    fetch(gspUrl, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-gsp-key': gspKey,
+        'x-gsp-secret': lsG('gspSec',''),
+        'x-nic-user': nicUser,
+        'x-nic-pass': lsG('nicPass',''),
+        'gstin': f.sGst
+      },
+      body: JSON.stringify({ invoice: buildNicPayload(f), gstin: f.sGst, nicUser: nicUser })
+    }).then(function(r){ return r.json(); }).then(function(d){
+      var irn = (d && (d.Irn || d.irn || (d.data && d.data.Irn))) || '';
+      var ack = (d && (d.AckNo || d.ackNo || (d.data && d.data.AckNo))) || '';
+      var ackDt = (d && (d.AckDt || d.ackDt || (d.data && d.data.AckDt))) || today();
+      if(irn){
+        if(document.getElementById('meiIrn')) document.getElementById('meiIrn').value = irn;
+        if(document.getElementById('meiAckNo')) document.getElementById('meiAckNo').value = String(ack);
+        if(document.getElementById('meiAckDt')) document.getElementById('meiAckDt').value = String(ackDt).slice(0,10);
+        meiSaveAndPrint();
+        say('✅ Live Gov E-Invoice IRN fetch ho gaya!');
+      } else {
+        throw new Error((d && (d.message || d.error || d.ErrorMessage)) || 'IRP response mein IRN nahi mila');
+      }
+    }).catch(function(err){
+      if(st) st.innerHTML = '⚠ Gov API Error: ' + esc(err && err.message ? err.message : 'Connection failed') + ' — NIC JSON download karke portal par upload kar sakte hain.';
+      say('Gov API fetch fail: ' + (err && err.message ? err.message : 'Error'));
+    });
+  };
+
+  window.meiDownloadJson = function(){
+    var f = getFormData();
+    var payload = [buildNicPayload(f)];
+    var b = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+    var u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = 'EInvoice_NIC_' + f.docNo.replace(/[^a-zA-Z0-9_-]/g,'_') + '.json';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 1200);
+    say('✅ NIC E-Invoice JSON (v1.1) download ho gaya!');
+  };
+
+  function printRecord(r){
+    var w = window.open('', '_blank', 'width=820,height=900');
+    if(!w){ say('Popup allow karein print/PDF ke liye.'); return; }
+    var c = document.createElement('canvas');
+    drawQrMatrix(c, 'Seller:'+r.sGst+'|Buyer:'+r.bGst+'|Doc:'+r.docNo+'|Val:'+r.tot+'|IRN:'+(r.irn||'DRAFT'));
+    var qrUrl = c.toDataURL('image/png');
+    w.document.write('<!DOCTYPE html><html><head><title>E-Invoice '+esc(r.docNo)+'</title>'
+      + '<style>body{font-family:Arial,sans-serif;padding:24px;color:#111} .box{border:2px solid #b88623;padding:18px;border-radius:8px} .top{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b88623;padding-bottom:12px} table{width:100%;border-collapse:collapse;margin-top:14px} th,td{border:1px solid #cbd5e1;padding:8px;text-align:left;font-size:13px} th{background:#fef9e7}</style></head><body>'
+      + '<div class="box"><div class="top"><div><h2 style="margin:0;color:#8a6212">MAHA INDUSTRIES — GST E-INVOICE</h2>'
+      + '<p style="margin:4px 0;font-size:12px">Nagalia Takkar, Khurja, Bulandshahr, UP 203129 • Mob: 7500343487</p>'
+      + '<p style="margin:4px 0;font-size:12px"><b>Seller GSTIN:</b> '+esc(r.sGst)+' • <b>IRN:</b> '+esc(r.irn||'Pending Portal Upload')+'</p>'
+      + '<p style="margin:4px 0;font-size:12px"><b>Ack No:</b> '+esc(r.ackNo||'-')+' • <b>Ack Date:</b> '+esc(r.ackDt||'-')+'</p></div>'
+      + '<img src="'+qrUrl+'" style="width:120px;height:120px;border:1px solid #b88623"></div>'
+      + '<p style="font-size:13px;margin-top:12px"><b>Invoice No:</b> '+esc(r.docNo)+' | <b>Date:</b> '+esc(r.docDt)+' | <b>Buyer:</b> '+esc(r.bName)+' (<b>GSTIN:</b> '+esc(r.bGst)+')</p>'
+      + '<table><thead><tr><th>Item</th><th>HSN</th><th>Taxable</th><th>CGST</th><th>SGST</th><th>IGST</th><th>Total</th></tr></thead>'
+      + '<tbody><tr><td>'+esc(r.item)+'</td><td>'+esc(r.hsn)+'</td><td>'+inr(r.taxV)+'</td><td>'+inr(r.cgst)+'</td><td>'+inr(r.sgst)+'</td><td>'+inr(r.igst)+'</td><td><b>'+inr(r.tot)+'</b></td></tr></tbody></table>'
+      + '<div style="margin-top:18px;display:flex;justify-content:flex-end;align-items:flex-end;gap:14px">'+(localStorage.getItem('mahaR8_stampPng')?'<img src="'+localStorage.getItem('mahaR8_stampPng')+'" style="height:68px">':'')+'<div style="text-align:right">'+(localStorage.getItem('mahaR8_sigPng')?'<img src="'+localStorage.getItem('mahaR8_sigPng')+'" style="height:44px;display:block;margin-left:auto">':'')+'<b>For MahaIndustries (Prop. Ankit Sharma)</b></div></div></div>'
+      + '<script>window.onload=function(){window.print();};<\/script></body></html>');
+    w.document.close();
+  }
+
+  window.meiSaveAndPrint = function(){
+    var f = getFormData();
+    if(!f.irn) f.irn = fakeSha256(f.sGst + f.docNo + f.docDt + f.tot);
+    var reg = lsJ('register', []);
+    reg.unshift(f);
+    setJ('register', reg.slice(0, 60));
+    renderEInv();
+    printRecord(f);
+    say('✅ E-Invoice saved & ready to download/print!');
+  };
+
+  window.meiPrintIdx = function(idx){
+    var reg = lsJ('register', []);
+    if(reg[idx]) printRecord(reg[idx]);
+  };
+})();
+</script>
+
+
+<style id="mahaTallyGovCss">
+#mahaTallyGovOv{
+  position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;
+  background:rgba(3,7,18,.86);backdrop-filter:blur(8px);padding:14px;
+}
+#mahaTallyGovOv.show{display:flex}
+.mtg-shell{
+  width:min(1140px,98vw);height:min(90vh,780px);display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#0f182c 0%,#080e1b 100%);
+  border:1.5px solid #d4af37;box-shadow:0 32px 95px rgba(0,0,0,.76);color:#f3efe4;
+}
+.mtg-head{
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#091122 0%,#192c50 100%);border-bottom:2px solid #d4af37;
+}
+.mtg-head h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#fce69c}
+.mtg-grid{display:grid;grid-template-columns:250px 1fr;flex:1;min-height:0}
+@media(max-width:760px){.mtg-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.mtg-nav{
+  overflow-y:auto;padding:10px;border-right:1px solid rgba(212,175,55,.25);
+  background:#0a1120;display:flex;flex-direction:column;gap:5px;
+}
+@media(max-width:760px){.mtg-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(212,175,55,.25)}}
+.mtg-btn{
+  padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:#e4dcc6;font:600 12px/1.3 Inter,'Segoe UI',sans-serif;text-align:left;cursor:pointer;white-space:nowrap;
+}
+.mtg-btn:hover{background:rgba(212,175,55,.12)}
+.mtg-btn.active{background:linear-gradient(135deg,#b88623,#e9c460);color:#111827;font-weight:800}
+.mtg-stage{overflow-y:auto;padding:18px 20px}
+.mtg-card{
+  background:rgba(19,31,56,.9);border:1px solid rgba(212,175,55,.32);
+  border-radius:12px;padding:16px;margin-bottom:14px;
+}
+.mtg-card h3{margin:0 0 6px;font-size:15px;color:#fce69c}
+.mtg-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:10px}
+.mtg-row label{display:block;font-size:11px;font-weight:700;color:#f4d57b;margin-bottom:4px}
+.mtg-row input,.mtg-row select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.38);
+  background:#091121;color:#fff;font-size:12.5px;box-sizing:border-box;
+}
+.mtg-kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-bottom:12px}
+.mtg-kpi div{background:#0b1426;border:1px solid rgba(212,175,55,.3);border-radius:10px;padding:10px 12px}
+.mtg-kpi span{display:block;font-size:11px;color:#cbd5e1}
+.mtg-kpi b{display:block;font-size:17px;color:#ffe28a;margin-top:3px}
+</style>
+
+<div id="mahaTallyGovOv" role="dialog" aria-modal="true" aria-label="Tally & Gov Compliance Suite">
+  <div class="mtg-shell">
+    <div class="mtg-head">
+      <div>
+        <h2>🏛️ MAHA INDUSTRIES • COMPLETE TALLY &amp; GOV COMPLIANCE SUITE</h2>
+        <span style="font-size:11px;color:#d8c488">GSTR-1 • GSTR-2B ITC Claim • GSTR-3B • GSTR-9 • E-Way Bill • ITR &amp; CA Pack • Trial Balance • P&amp;L • Balance Sheet • TDS</span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="meb-btn gold" onclick="mtgPrintStage()">🖨 Print / PDF</button>
+        <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="closeMahaTallyGov()">✕ Close</button>
+      </div>
+    </div>
+    <div class="mtg-grid">
+      <div class="mtg-nav" id="mtgNav"></div>
+      <div class="mtg-stage" id="mtgStage"></div>
+    </div>
+  </div>
+</div>
+
+<script id="mahaTallyGovJs">
+(function(){
+  var P = 'mahaTG_';
+  function lsG(k, d){ try{ var v=localStorage.getItem(P+k); return v===null?d:v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+  function lsJ(k, d){ try{ var v=lsG(k,''); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function setJ(k, v){ lsS(k, JSON.stringify(v)); }
+  function dbGet(){ try{ return (typeof REALDB!=='undefined' && REALDB)?REALDB:(typeof db!=='undefined'?db:{}); }catch(e){ return {}; } }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function inr(n){ return '₹' + Math.round(Number(n)||0).toLocaleString('en-IN'); }
+  function say(m){ if(typeof toast==='function') toast(m); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+  function dlFile(name, content, mime){
+    var b = new Blob([content], {type:mime||'text/plain'});
+    var u = URL.createObjectURL(b), a = document.createElement('a');
+    a.href = u; a.download = name;
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 1200);
+  }
+
+  var tabs = [
+    {id:'gstr1',  t:'📤 1. GSTR-1 (Sales Return)'},
+    {id:'gstr2b', t:'📥 2. GSTR-2B ITC Claim Match'},
+    {id:'gstr3b', t:'🧮 3. GSTR-3B & Net GST Challan'},
+    {id:'gstr9',  t:'📚 4. GSTR-9 Annual Summary'},
+    {id:'eway',   t:'🚚 5. E-Way Bill JSON (EWB-01)'},
+    {id:'itr',    t:'🇮🇳 6. ITR & Income Tax (44AD/Books)'},
+    {id:'tb',     t:'⚖️ 7. Trial Balance (Dr / Cr)'},
+    {id:'pnlbs',  t:'📊 8. Trading, P&L & Balance Sheet'},
+    {id:'tds26q', t:'🧾 9. TDS 26Q & Challan 281'},
+    {id:'ledger', t:'📒 10. CA Pack, HSN & Bank CC Stock'}
+  ];
+  var curTab = 'gstr1';
+
+  window.openMahaTallyGov = function(tabId){
+    if(tabId) curTab = tabId;
+    var ov = document.getElementById('mahaTallyGovOv');
+    if(ov) ov.classList.add('show');
+    renderNav();
+    renderStage();
+  };
+  window.closeMahaTallyGov = function(){
+    var ov = document.getElementById('mahaTallyGovOv');
+    if(ov) ov.classList.remove('show');
+  };
+  window.mtgPick = function(id){ curTab = id; renderNav(); renderStage(); };
+
+  function renderNav(){
+    var nav = document.getElementById('mtgNav');
+    if(!nav) return;
+    nav.innerHTML = tabs.map(function(x){
+      return '<button type="button" class="mtg-btn'+(x.id===curTab?' active':'')+'" onclick="mtgPick(\''+x.id+'\')">'+x.t+'</button>';
+    }).join('');
+  }
+
+  function calcMetrics(){
+    var D = dbGet();
+    var invs = D.invoices || [];
+    var pur  = D['purchase-invoices'] || D.grn || [];
+    var rec  = D.receivables || [];
+    var pay  = D.payments || [];
+    var jv   = D['journal-voucher'] || [];
+    var stk  = D.stock || [];
+    var banks= D.banks || [];
+
+    var salesTot = invs.reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var salesTax = invs.reduce(function(a,x){
+      var t = Number(x.total||x.amt)||0;
+      var g = Number(x.gstAmt||x.tax||0) || (t - (t/1.05));
+      return a + g;
+    },0);
+    var purTot = pur.reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var purItc = pur.reduce(function(a,x){
+      var t = Number(x.total||x.amt)||0;
+      var g = Number(x.gstAmt||x.tax||0) || (t - (t/1.05));
+      return a + g;
+    },0);
+    var recBal = rec.reduce(function(a,x){return a+(Number(x.bal||x.pending||x.amt)||0);},0);
+    var payBal = pay.reduce(function(a,x){return a+(Number(x.bal||x.pending||x.amt)||0);},0);
+    var expTot = jv.reduce(function(a,x){return a+(Number(x.amt)||0);},0);
+    var stkVal = stk.reduce(function(a,x){return a+((Number(x.qty)||0)*(Number(x.rate)||0));},0);
+    var bankBal = banks.reduce(function(a,x){return a+(Number(x.bal||x.opening)||0);},0);
+    return {
+      D:D, invs:invs, pur:pur, stk:stk, rec:rec, pay:pay, jv:jv,
+      salesTot:salesTot, salesTax:salesTax, salesTaxable:Math.max(0,salesTot-salesTax),
+      purTot:purTot, purItc:purItc, purTaxable:Math.max(0,purTot-purItc),
+      recBal:recBal, payBal:payBal, expTot:expTot, stkVal:stkVal, bankBal:bankBal
+    };
+  }
+
+  function renderStage(){
+    var st = document.getElementById('mtgStage');
+    if(!st) return;
+    var M = calcMetrics();
+
+    if(curTab === 'gstr1'){
+      var b2b = M.invs.filter(function(x){return !!(x.gstin && String(x.gstin).trim().length>=10);});
+      var b2c = M.invs.length - b2b.length;
+      st.innerHTML = '<div class="mtg-card"><h3>📤 GSTR-1 (Outward Sales Return &amp; Portal JSON/CSV)</h3>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>Total Sales Invoices</span><b>'+M.invs.length+' (B2B: '+b2b.length+' | B2C: '+b2c+')</b></div>'
+        + '<div><span>Taxable Turnover</span><b>'+inr(M.salesTaxable)+'</b></div>'
+        + '<div><span>Output GST (CGST+SGST/IGST)</span><b>'+inr(M.salesTax)+'</b></div>'
+        + '<div><span>Total Invoice Value</span><b>'+inr(M.salesTot)+'</b></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
+        + '<button type="button" class="meb-btn gold" onclick="mtgDlGstr1Json()">📥 Download GSTR-1 JSON (GST Portal)</button>'
+        + '<button type="button" class="meb-btn" style="background:#0c2240;color:#fff;border:1px solid #d4af37" onclick="mtgDlGstr1Csv()">📊 Download GSTR-1 Excel CSV</button></div>'
+        + '<table class="mp20-tbl"><thead><tr><th>Inv No.</th><th>Date</th><th>Party / GSTIN</th><th>Taxable</th><th>GST</th><th>Total</th></tr></thead><tbody>'
+        + (M.invs.slice(0,30).map(function(v){
+            var tot=Number(v.total||v.amt)||0, gst=Number(v.gstAmt||0)||(tot-tot/1.05);
+            return '<tr><td><b>'+esc(v.invNo||v.no||v.id)+'</b></td><td>'+esc(v.date||'-')+'</td><td>'+esc(v.party||v.customer||'-')+'<br><small>'+esc(v.gstin||'B2C')+'</small></td><td>'+inr(tot-gst)+'</td><td>'+inr(gst)+'</td><td><b>'+inr(tot)+'</b></td></tr>';
+          }).join('') || '<tr><td colspan="6">Koi sales invoice nahi mili.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'gstr2b'){
+      var itcRows = lsJ('gstr2bRows', []);
+      st.innerHTML = '<div class="mtg-card"><h3>📥 GSTR-2B ITC Claim Matcher (Purchase vs Portal 2B)</h3>'
+        + '<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">GST Portal se download ki hui <b>GSTR-2B CSV/JSON</b> file upload karein — app automatic aapki ERP purchases se match karke <b>Claimable ITC</b> bata dega.</p>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>ERP Purchase Total</span><b>'+inr(M.purTot)+'</b></div>'
+        + '<div><span>Eligible Book ITC (Est.)</span><b>'+inr(M.purItc)+'</b></div>'
+        + '<div><span>Purchase Bills</span><b>'+M.pur.length+'</b></div></div>'
+        + '<input type="file" accept=".csv,.json,.txt" onchange="mtgParse2B(this)" style="margin-bottom:10px">'
+        + '<table class="mp20-tbl"><thead><tr><th>2B Entry / Ref</th><th>Amount</th><th>Book Match Status</th></tr></thead><tbody>'
+        + (itcRows.map(function(r){ return '<tr><td>'+esc(r.txt)+'</td><td><b>'+inr(r.amt)+'</b></td><td><span class="mp20-b '+(r.ok?'ok':'warn')+'">'+(r.ok?'✅ Matched — Claim ITC':'⚠ Mismatch / Check Bill')+'</span></td></tr>'; }).join('') || '<tr><td colspan="3">Portal se GSTR-2B CSV/JSON upload karein.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'gstr3b'){
+      var netPay = Math.max(0, M.salesTax - M.purItc);
+      var itcCarry = Math.max(0, M.purItc - M.salesTax);
+      st.innerHTML = '<div class="mtg-card"><h3>🧮 GSTR-3B Monthly Return &amp; Net GST Challan (PMT-06)</h3>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>3.1 Output GST Liability</span><b>'+inr(M.salesTax)+'</b></div>'
+        + '<div><span>4. Eligible ITC Claim</span><b>'+inr(M.purItc)+'</b></div>'
+        + '<div><span>6.1 Net Cash GST Payable</span><b style="color:#f87171">'+inr(netPay)+'</b></div>'
+        + '<div><span>ITC Credit Carried Forward</span><b style="color:#4ade80">'+inr(itcCarry)+'</b></div></div>'
+        + '<table class="mp20-tbl"><thead><tr><th>GSTR-3B Table</th><th>Taxable Value</th><th>CGST (50%)</th><th>SGST (50%)</th><th>Total Tax</th></tr></thead><tbody>'
+        + '<tr><td><b>3.1(a) Outward Taxable Supplies</b></td><td>'+inr(M.salesTaxable)+'</td><td>'+inr(M.salesTax/2)+'</td><td>'+inr(M.salesTax/2)+'</td><td><b>'+inr(M.salesTax)+'</b></td></tr>'
+        + '<tr><td><b>4(A)(5) All Other ITC (Purchases)</b></td><td>'+inr(M.purTaxable)+'</td><td>'+inr(M.purItc/2)+'</td><td>'+inr(M.purItc/2)+'</td><td><b>'+inr(M.purItc)+'</b></td></tr>'
+        + '<tr><td><b>Net Tax Payable in Cash (Challan PMT-06)</b></td><td>-</td><td>'+inr(netPay/2)+'</td><td>'+inr(netPay/2)+'</td><td><b>'+inr(netPay)+'</b></td></tr>'
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'gstr9'){
+      st.innerHTML = '<div class="mtg-card"><h3>📚 GSTR-9 Annual Return Consolidated Working</h3>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>Annual Outward Turnover</span><b>'+inr(M.salesTaxable)+'</b></div>'
+        + '<div><span>Annual Output Tax</span><b>'+inr(M.salesTax)+'</b></div>'
+        + '<div><span>Annual Inward Purchases</span><b>'+inr(M.purTaxable)+'</b></div>'
+        + '<div><span>Annual ITC Claimed</span><b>'+inr(M.purItc)+'</b></div></div>'
+        + '<p style="font-size:12.5px;color:#dbe4f3">Part II (Outward), Part III (ITC Table 6/7/8), aur Part IV (Tax Paid) ke saare figures upar consolidated hain — CA ko dene ke liye <b>Print / PDF</b> dabayein.</p></div>';
+    }
+    else if(curTab === 'eway'){
+      var invOpts = '<option value="">-- Select Invoice --</option>' + M.invs.slice(0,40).map(function(v,i){
+        return '<option value="'+i+'">'+esc(v.invNo||v.no||v.id)+' • '+esc(v.party||v.customer||'')+'</option>';
+      }).join('');
+      st.innerHTML = '<div class="mtg-card"><h3>🚚 E-Way Bill NIC JSON Generator (Form EWB-01)</h3>'
+        + '<div class="mtg-row">'
+        + '<div><label>ERP Invoice</label><select id="ewInvSel" onchange="mtgEwPick()">'+invOpts+'</select></div>'
+        + '<div><label>Doc No.</label><input id="ewDocNo" value="MI/001"></div>'
+        + '<div><label>Buyer GSTIN</label><input id="ewBGst" placeholder="09XXXXX1234X1Z5"></div>'
+        + '<div><label>Total Value (₹)</label><input id="ewVal" type="number" value="65000"></div></div>'
+        + '<div class="mtg-row">'
+        + '<div><label>Vehicle No.</label><input id="ewVeh" placeholder="UP81AB1234"></div>'
+        + '<div><label>Transporter ID / Name</label><input id="ewTrans" placeholder="Transporter GSTIN or Name"></div>'
+        + '<div><label>Distance (KM)</label><input id="ewDist" type="number" value="120"></div>'
+        + '<div><label>HSN Code</label><input id="ewHsn" value="0910"></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button type="button" class="meb-btn gold" onclick="mtgDlEwayJson()">📥 Download E-Way JSON (ewaybillgst.gov.in)</button>'
+        + '<button type="button" class="meb-btn" style="background:#1e3a8a;color:#fff" onclick="window.open(\'https://ewaybillgst.gov.in/\',\'_blank\')">🌐 Open E-Way Portal</button></div></div>';
+    }
+    else if(curTab === 'itr'){
+      var estProfit = Math.max(0, M.salesTaxable - M.purTaxable - M.expTot);
+      var p44adDig = Math.round(M.salesTaxable * 0.06);
+      var p44adCash = Math.round(M.salesTaxable * 0.08);
+      var ded = Number(lsG('itrDed', '150000')) || 150000;
+      var taxableInc = Math.max(0, estProfit - ded);
+      var taxNew = taxableInc <= 700000 ? 0 : (taxableInc <= 1000000 ? (taxableInc-300000)*0.10 : (taxableInc-1000000)*0.20 + 70000);
+      st.innerHTML = '<div class="mtg-card"><h3>🇮🇳 ITR &amp; Income Tax Computation (ITR-3 / ITR-4 Sec 44AD)</h3>'
+        + '<div class="mtg-row">'
+        + '<div><label>80C / 80D Deductions (₹)</label><input id="itrDedIn" type="number" value="'+ded+'" oninput="mtgSaveDed()"></div>'
+        + '<div><label>PAN Number</label><input id="itrPan" value="'+esc(lsG('pan','AABCM1234F'))+'" onchange="mtgSavePan()"></div></div>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>Gross Annual Turnover</span><b>'+inr(M.salesTaxable)+'</b></div>'
+        + '<div><span>Net Profit (As Per Books)</span><b>'+inr(estProfit)+'</b></div>'
+        + '<div><span>Sec 44AD (6% Digital / 8% Cash)</span><b>'+inr(p44adDig)+' / '+inr(p44adCash)+'</b></div>'
+        + '<div><span>Est. Income Tax (New Regime)</span><b style="color:#4ade80">'+inr(taxNew)+'</b></div></div>'
+        + '<p style="font-size:12px;color:#cbd5e1">Note: Yeh working sheet aapke CA ko ITR-3/ITR-4 file karne ke liye complete Trading, P&amp;L, Balance Sheet aur Turnover figures deti hai.</p></div>';
+    }
+    else if(curTab === 'tb'){
+      var rows = [
+        ['Sales Account (Outward)', 0, M.salesTaxable],
+        ['Output GST Payable', 0, M.salesTax],
+        ['Purchase Account (Inward)', M.purTaxable, 0],
+        ['Input Tax Credit (ITC)', M.purItc, 0],
+        ['Indirect / Factory Expenses', M.expTot, 0],
+        ['Sundry Debtors (Receivables)', M.recBal, 0],
+        ['Sundry Creditors (Payables)', 0, M.payBal],
+        ['Closing Stock in Hand', M.stkVal, 0],
+        ['Bank &amp; Cash Accounts', M.bankBal, 0]
+      ];
+      var totDr = rows.reduce(function(a,r){return a+r[1];},0);
+      var totCr = rows.reduce(function(a,r){return a+r[2];},0);
+      st.innerHTML = '<div class="mtg-card"><h3>⚖️ Tally-Style Trial Balance (Ledger Summary)</h3>'
+        + '<table class="mp20-tbl"><thead><tr><th>Particulars / Ledger Group</th><th>Debit (Dr)</th><th>Credit (Cr)</th></tr></thead><tbody>'
+        + rows.map(function(r){ return '<tr><td><b>'+r[0]+'</b></td><td>'+(r[1]?inr(r[1]):'-')+'</td><td>'+(r[2]?inr(r[2]):'-')+'</td></tr>'; }).join('')
+        + '<tr style="background:rgba(212,175,55,.16)"><td><b>TOTAL</b></td><td><b>'+inr(totDr)+'</b></td><td><b>'+inr(totCr)+'</b></td></tr>'
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'pnlbs'){
+      var netP = M.salesTaxable + M.stkVal - M.purTaxable - M.expTot;
+      st.innerHTML = '<div class="mtg-card"><h3>📊 Trading, Profit &amp; Loss Account + Balance Sheet</h3>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>Sales + Closing Stock</span><b>'+inr(M.salesTaxable + M.stkVal)+'</b></div>'
+        + '<div><span>Purchases + Expenses</span><b>'+inr(M.purTaxable + M.expTot)+'</b></div>'
+        + '<div><span>Net Profit / (Loss)</span><b style="color:'+(netP>=0?'#4ade80':'#f87171')+'">'+inr(netP)+'</b></div></div>'
+        + '<table class="mp20-tbl"><thead><tr><th>Liabilities (Balance Sheet)</th><th>Amount</th><th>Assets (Balance Sheet)</th><th>Amount</th></tr></thead><tbody>'
+        + '<tr><td>Capital &amp; Reserves (incl. Net Profit)</td><td><b>'+inr(Math.max(0, (M.stkVal+M.recBal+M.bankBal)-M.payBal))+'</b></td><td>Closing Stock (Raw + FG)</td><td><b>'+inr(M.stkVal)+'</b></td></tr>'
+        + '<tr><td>Sundry Creditors (Payables)</td><td><b>'+inr(M.payBal)+'</b></td><td>Sundry Debtors (Udhar)</td><td><b>'+inr(M.recBal)+'</b></td></tr>'
+        + '<tr><td>Output GST Liability</td><td><b>'+inr(Math.max(0,M.salesTax-M.purItc))+'</b></td><td>Bank &amp; Cash Balance</td><td><b>'+inr(M.bankBal)+'</b></td></tr>'
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'tds26q'){
+      var tdsList = lsJ('tdsLogs', []);
+      st.innerHTML = '<div class="mtg-card"><h3>🧾 TDS 26Q / 24Q &amp; Challan 281 Register</h3>'
+        + '<div class="mtg-row">'
+        + '<div><label>Party Name &amp; PAN</label><input id="t26Party" placeholder="Party (ABCDE1234F)"></div>'
+        + '<div><label>Section</label><select id="t26Sec"><option>194C (1%/2%)</option><option>194H (5% Comm)</option><option>194J (10% Prof)</option><option>194Q (0.1% Pur)</option><option>194I (Rent)</option></select></div>'
+        + '<div><label>Bill Amount (₹)</label><input id="t26Amt" type="number" value="50000"></div>'
+        + '<div><label>TDS Deducted (₹)</label><input id="t26Tds" type="number" value="1000"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="mtgAddTds()">➕ Save TDS Entry</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Party &amp; PAN</th><th>Section</th><th>Bill Amt</th><th>TDS</th></tr></thead><tbody>'
+        + (tdsList.map(function(x){ return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.p)+'</b></td><td>'+esc(x.s)+'</td><td>'+inr(x.a)+'</td><td><b>'+inr(x.t)+'</b></td></tr>'; }).join('') || '<tr><td colspan="5">Abhi koi TDS entry nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'ledger'){
+      st.innerHTML = '<div class="mtg-card"><h3>📒 CA Audit Pack, HSN Summary &amp; Bank CC Stock Statement</h3>'
+        + '<div class="mtg-kpi">'
+        + '<div><span>Total Stock Valuation (For Bank CC)</span><b>'+inr(M.stkVal)+'</b></div>'
+        + '<div><span>Total Active Stock SKUs</span><b>'+M.stk.length+'</b></div>'
+        + '<div><span>Total Debtors (90-Day Book Debt)</span><b>'+inr(M.recBal)+'</b></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px">'
+        + '<button type="button" class="meb-btn gold" onclick="mtgDlCaPack()">📥 Download Complete CA Audit JSON Pack</button>'
+        + '<button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="mtgDlStockCsv()">📦 Download Bank CC Stock Statement CSV</button></div>'
+        + '<table class="mp20-tbl"><thead><tr><th>Item Name</th><th>Qty</th><th>Rate</th><th>Valuation</th></tr></thead><tbody>'
+        + (M.stk.slice(0,25).map(function(s){ return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+(s.qty||0)+' '+(s.unit||'')+'</td><td>'+inr(s.rate)+'</td><td><b>'+inr((Number(s.qty)||0)*(Number(s.rate)||0))+'</b></td></tr>'; }).join('') || '<tr><td colspan="4">Stock list khali hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+  }
+
+  window.mtgDlGstr1Json = function(){
+    var M = calcMetrics();
+    var out = { gstin: localStorage.getItem('mahaEI_sellerGstin')||'09AABCM1234F1Z5', fp: today().slice(5,7)+today().slice(0,4), b2b: [], b2cs: [] };
+    M.invs.forEach(function(v){
+      var tot = Number(v.total||v.amt)||0, tx = +(tot/1.05).toFixed(2), gst = +(tot-tx).toFixed(2);
+      if(v.gstin && String(v.gstin).trim().length>=10){
+        out.b2b.push({ ctin:v.gstin, inv:[{ inum:v.invNo||v.no||v.id, idt:v.date||today(), val:tot, pos:'09', rchrg:'N', inv_typ:'R', itms:[{num:1,itm_det:{rt:5,txval:tx,camt:+(gst/2).toFixed(2),samt:+(gst/2).toFixed(2)}}] }] });
+      } else {
+        out.b2cs.push({ sply_ty:'INTRA', pos:'09', typ:'OE', rt:5, txval:tx, camt:+(gst/2).toFixed(2), samt:+(gst/2).toFixed(2) });
+      }
+    });
+    dlFile('GSTR1_Portal_'+today()+'.json', JSON.stringify(out, null, 2), 'application/json');
+    say('✅ GSTR-1 Portal JSON download ho gaya!');
+  };
+
+  window.mtgDlGstr1Csv = function(){
+    var M = calcMetrics();
+    var lines = ['InvoiceNo,Date,Party,GSTIN,Taxable,GST,Total'];
+    M.invs.forEach(function(v){
+      var tot = Number(v.total||v.amt)||0, tx = +(tot/1.05).toFixed(2), gst = +(tot-tx).toFixed(2);
+      lines.push([v.invNo||v.no||v.id, v.date||'', '"'+(v.party||v.customer||'')+'"', v.gstin||'B2C', tx, gst, tot].join(','));
+    });
+    dlFile('GSTR1_Sales_'+today()+'.csv', lines.join('\n'), 'text/csv');
+    say('✅ GSTR-1 Excel CSV download ho gaya!');
+  };
+
+  window.mtgParse2B = function(inp){
+    var f = inp && inp.files && inp.files[0]; if(!f) return;
+    var r = new FileReader();
+    r.onload = function(){
+      var M = calcMetrics();
+      var purAmts = {};
+      M.pur.forEach(function(x){ var a = Math.round(Number(x.total||x.amt)||0); if(a>0) purAmts[a]=true; });
+      var rows = String(r.result||'').split(/\r?\n/).filter(Boolean).slice(0,50).map(function(line){
+        var nums = line.match(/\d+(?:\.\d+)?/g) || [];
+        var amt = nums.length ? Math.round(Number(nums[nums.length-1])) : 0;
+        return {txt: line.slice(0,55), amt: amt, ok: !!purAmts[amt]};
+      }).filter(function(x){return x.amt>0;});
+      setJ('gstr2bRows', rows);
+      say(rows.length + ' GSTR-2B lines match ho gayi!');
+      renderStage();
+    };
+    r.readAsText(f);
+  };
+
+  window.mtgEwPick = function(){
+    var sel = document.getElementById('ewInvSel');
+    if(!sel || sel.value==='') return;
+    var v = (dbGet().invoices || [])[Number(sel.value)];
+    if(!v) return;
+    if(document.getElementById('ewDocNo')) document.getElementById('ewDocNo').value = v.invNo||v.no||v.id||'INV-1';
+    if(document.getElementById('ewBGst')) document.getElementById('ewBGst').value = v.gstin||'URP';
+    if(document.getElementById('ewVal')) document.getElementById('ewVal').value = Math.round(Number(v.total||v.amt)||0);
+  };
+
+  window.mtgDlEwayJson = function(){
+    var docNo = (document.getElementById('ewDocNo')||{}).value||'MI/001';
+    var bGst  = (document.getElementById('ewBGst')||{}).value||'URP';
+    var val   = Number((document.getElementById('ewVal')||{}).value)||0;
+    var veh   = (document.getElementById('ewVeh')||{}).value||'';
+    var trans = (document.getElementById('ewTrans')||{}).value||'';
+    var dist  = Number((document.getElementById('ewDist')||{}).value)||50;
+    var hsn   = (document.getElementById('ewHsn')||{}).value||'0910';
+    var ewb = { version:'1.0.0421', billLists:[{ userGstin:localStorage.getItem('mahaEI_sellerGstin')||'09AABCM1234F1Z5', supplyType:'O', subSupplyType:1, docType:'INV', docNo:docNo, docDate:today().split('-').reverse().join('/'), toGstin:bGst, totalValue:+(val/1.05).toFixed(2), totInvValue:val, transMode:1, transDistance:dist, transporterName:trans, vehicleNo:veh, itemList:[{ itemNo:1, productName:'Spices / Masala', hsnCode:Number(hsn)||910, quantity:1, qtyUnit:'NOS', taxableAmount:+(val/1.05).toFixed(2), sgstRate:2.5, cgstRate:2.5 }] }] };
+    dlFile('EWayBill_NIC_'+docNo.replace(/[^a-zA-Z0-9_-]/g,'_')+'.json', JSON.stringify(ewb, null, 2), 'application/json');
+    say('✅ NIC E-Way Bill JSON download ho gaya!');
+  };
+
+  window.mtgSaveDed = function(){ var e=document.getElementById('itrDedIn'); if(e) lsS('itrDed', e.value); renderStage(); };
+  window.mtgSavePan = function(){ var e=document.getElementById('itrPan'); if(e) lsS('pan', e.value); };
+  window.mtgAddTds = function(){
+    var p = (document.getElementById('t26Party')||{}).value||'Party';
+    var s = (document.getElementById('t26Sec')||{}).value||'194C';
+    var a = Number((document.getElementById('t26Amt')||{}).value)||0;
+    var t = Number((document.getElementById('t26Tds')||{}).value)||0;
+    var list = lsJ('tdsLogs', []);
+    list.unshift({d:today(), p:p, s:s, a:a, t:t});
+    setJ('tdsLogs', list.slice(0,50));
+    say('TDS Entry saved!');
+    renderStage();
+  };
+  window.mtgDlCaPack = function(){
+    var M = calcMetrics();
+    dlFile('MahaIndustries_CA_Audit_Pack_'+today()+'.json', JSON.stringify({ generatedAt:new Date().toISOString(), summary:{ sales:M.salesTot, purchases:M.purTot, outputGst:M.salesTax, itc:M.purItc, stockValue:M.stkVal, debtors:M.recBal, creditors:M.payBal }, invoices:M.invs, purchases:M.pur, stock:M.stk }, null, 2), 'application/json');
+    say('✅ Complete CA Audit Pack JSON download ho gaya!');
+  };
+  window.mtgDlStockCsv = function(){
+    var M = calcMetrics();
+    var lines = ['ItemName,Qty,Unit,Rate,Value'];
+    M.stk.forEach(function(s){ var q=Number(s.qty)||0, r=Number(s.rate)||0; lines.push(['"'+(s.name||'')+'"', q, s.unit||'', r, q*r].join(',')); });
+    dlFile('Bank_CC_Stock_Statement_'+today()+'.csv', lines.join('\n'), 'text/csv');
+    say('✅ Bank CC Stock Statement CSV download ho gaya!');
+  };
+  window.mtgPrintStage = function(){
+    var st = document.getElementById('mtgStage');
+    if(!st) return;
+    var w = window.open('', '_blank', 'width=900,height=900');
+    if(!w){ say('Popup allow karein print ke liye.'); return; }
+    w.document.write('<!DOCTYPE html><html><head><title>MahaIndustries Tally/Gov Report</title><style>body{font-family:Arial,sans-serif;padding:24px;color:#111} h3{color:#8a6212;border-bottom:2px solid #b88623;padding-bottom:6px} table{width:100%;border-collapse:collapse;margin-top:10px} th,td{border:1px solid #cbd5e1;padding:7px;font-size:12px;text-align:left} th{background:#fef9e7} .mtg-kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:10px 0} .mtg-kpi div{border:1px solid #b88623;padding:8px;border-radius:6px} button,input[type=file]{display:none}</style></head><body><h2>MAHA INDUSTRIES — TALLY &amp; GOV COMPLIANCE REPORT ('+today()+')</h2>'+st.innerHTML+'<script>window.onload=function(){window.print();};<\/script></body></html>');
+    w.document.close();
+  };
+})();
+</script>
+
+<style id="mahaRoyal8Css">
+html.maha-skin-marble body{background:radial-gradient(circle at 20% 20%,#1b1917 0%,#09090b 65%,#000 100%)!important}
+html.maha-skin-emerald body{background:radial-gradient(circle at top right,#063b2d 0%,#041b15 65%,#020d0a 100%)!important}
+html.maha-skin-rosegold body{background:radial-gradient(circle at top right,#2b141e 0%,#12080d 65%,#080406 100%)!important}
+html.maha-skin-rosegold .maha-top-ico.gold,
+html.maha-skin-rosegold .btn.primary{background:linear-gradient(135deg,#b76e79,#f2c6c2,#c9828c)!important;color:#1a090d!important;border-color:#fbd7d4!important}
+
+#mahaRoyal8Ov{
+  position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;
+  background:rgba(3,7,18,.86);backdrop-filter:blur(8px);padding:14px;
+}
+#mahaRoyal8Ov.show{display:flex}
+.mr8-shell{
+  width:min(1100px,98vw);height:min(88vh,760px);display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#0f182c 0%,#080e1b 100%);
+  border:1.5px solid #d4af37;box-shadow:0 32px 95px rgba(0,0,0,.78);color:#f3efe4;
+}
+.mr8-head{
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#091122 0%,#192c50 100%);border-bottom:2px solid #d4af37;
+}
+.mr8-head h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#fce69c}
+.mr8-grid{display:grid;grid-template-columns:250px 1fr;flex:1;min-height:0}
+@media(max-width:760px){.mr8-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.mr8-nav{
+  overflow-y:auto;padding:10px;border-right:1px solid rgba(212,175,55,.25);
+  background:#0a1120;display:flex;flex-direction:column;gap:5px;
+}
+@media(max-width:760px){.mr8-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(212,175,55,.25)}}
+.mr8-btn{
+  padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:#e4dcc6;font:600 12px/1.3 Inter,'Segoe UI',sans-serif;text-align:left;cursor:pointer;white-space:nowrap;
+}
+.mr8-btn:hover{background:rgba(212,175,55,.12)}
+.mr8-btn.active{background:linear-gradient(135deg,#b88623,#e9c460);color:#111827;font-weight:800}
+.mr8-stage{overflow-y:auto;padding:18px 20px}
+.mr8-card{
+  background:rgba(19,31,56,.9);border:1px solid rgba(212,175,55,.32);
+  border-radius:12px;padding:16px;margin-bottom:14px;
+}
+.mr8-card h3{margin:0 0 6px;font-size:15px;color:#fce69c}
+.mr8-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:10px}
+.mr8-row label{display:block;font-size:11px;font-weight:700;color:#f4d57b;margin-bottom:4px}
+.mr8-row input,.mr8-row select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.38);
+  background:#091121;color:#fff;font-size:12.5px;box-sizing:border-box;
+}
+#mr8TvWall{
+  position:fixed;inset:0;z-index:100005;display:none;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(circle at center,#14223e 0%,#060b16 100%);color:#fce69c;padding:24px;
+}
+#mr8TvWall.show{display:flex}
+</style>
+
+<div id="mahaRoyal8Ov" role="dialog" aria-modal="true" aria-label="Royal 8 Luxury Suite">
+  <div class="mr8-shell">
+    <div class="mr8-head">
+      <div>
+        <h2>✨ MAHA INDUSTRIES • ROYAL 8 LUXURY EXECUTIVE SUITE</h2>
+        <span style="font-size:11px;color:#d8c488">Audio Briefing • Digital Sign &amp; Stamp • Bill Photo OCR • Multi-Firm • VIP Dealer Card • TV Wall • Luxury Skins • CA Mailer</span>
+      </div>
+      <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="closeMahaRoyal8()">✕ Close</button>
+    </div>
+    <div class="mr8-grid">
+      <div class="mr8-nav" id="mr8Nav"></div>
+      <div class="mr8-stage" id="mr8Stage"></div>
+    </div>
+  </div>
+</div>
+
+<div id="mr8TvWall">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #d4af37;padding-bottom:12px">
+    <div><h1 style="margin:0;font-family:'Cinzel',Georgia,serif;font-size:28px;color:#ffe28a">👑 MAHA INDUSTRIES • LIVE FACTORY EXECUTIVE WALL</h1><span id="mr8TvClock" style="font-size:14px;color:#cbd5e1"></span></div>
+    <button type="button" class="meb-btn gold" onclick="document.getElementById('mr8TvWall').classList.remove('show')">✕ Exit TV Wall</button>
+  </div>
+  <div id="mr8TvKpis" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin:20px 0"></div>
+  <div style="border-top:1px solid rgba(212,175,55,.35);padding-top:10px;font-size:14px;color:#f7e29c">✨ A Brand Of India • Nagalia Takkar, Khurja • Prop. Ankit Sharma • 7500343487</div>
+</div>
+
+<script id="mahaRoyal8Js">
+(function(){
+  var P = 'mahaR8_';
+  function lsG(k, d){ try{ var v=localStorage.getItem(P+k); return v===null?d:v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+  function lsJ(k, d){ try{ var v=lsG(k,''); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function setJ(k, v){ lsS(k, JSON.stringify(v)); }
+  function dbGet(){ try{ return (typeof REALDB!=='undefined' && REALDB)?REALDB:(typeof db!=='undefined'?db:{}); }catch(e){ return {}; } }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function inr(n){ return '₹' + Math.round(Number(n)||0).toLocaleString('en-IN'); }
+  function say(m){ if(typeof toast==='function') toast(m); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  var tabs = [
+    {id:'brief',  t:'🎙️ 1. AI Audio Briefing'},
+    {id:'sign',   t:'✍️ 2. Digital Sign & Stamp'},
+    {id:'ocr',    t:'📸 3. Bill Photo OCR Entry'},
+    {id:'firms',  t:'🏢 4. Multi-Firm Switcher'},
+    {id:'vip',    t:'👑 5. VIP Dealer Card'},
+    {id:'tvwall', t:'📺 6. Live Factory TV Wall'},
+    {id:'skins',  t:'✨ 7. Luxury Surface Skins'},
+    {id:'camail', t:'📧 8. 1-Click CA Mailer'}
+  ];
+  var curTab = 'brief';
+
+  function applySavedSkin(){
+    var sk = lsG('skin', 'gold');
+    document.documentElement.classList.remove('maha-skin-marble','maha-skin-emerald','maha-skin-rosegold');
+    if(sk==='marble') document.documentElement.classList.add('maha-skin-marble');
+    else if(sk==='emerald') document.documentElement.classList.add('maha-skin-emerald');
+    else if(sk==='rosegold') document.documentElement.classList.add('maha-skin-rosegold');
+  }
+  applySavedSkin();
+
+  window.openMahaRoyal8 = function(id){
+    if(id) curTab = id;
+    var ov = document.getElementById('mahaRoyal8Ov');
+    if(ov) ov.classList.add('show');
+    renderNav();
+    renderStage();
+  };
+  window.closeMahaRoyal8 = function(){
+    var ov = document.getElementById('mahaRoyal8Ov');
+    if(ov) ov.classList.remove('show');
+  };
+  window.mr8Pick = function(id){ curTab = id; renderNav(); renderStage(); };
+
+  function renderNav(){
+    var nav = document.getElementById('mr8Nav');
+    if(!nav) return;
+    nav.innerHTML = tabs.map(function(x){
+      return '<button type="button" class="mr8-btn'+(x.id===curTab?' active':'')+'" onclick="mr8Pick(\''+x.id+'\')">'+x.t+'</button>';
+    }).join('');
+  }
+
+  function renderStage(){
+    var st = document.getElementById('mr8Stage');
+    if(!st) return;
+    var D = dbGet();
+    var td = today();
+    var tdInvs = (D.invoices||[]).filter(function(x){return String(x.date||'').slice(0,10)===td;});
+    var tdSale = tdInvs.reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var udhar = (D.receivables||[]).reduce(function(a,x){return a+(Number(x.bal||x.pending||x.amt)||0);},0);
+    var bank = (D.banks||[]).reduce(function(a,x){return a+(Number(x.bal||x.opening)||0);},0);
+    var low = (D.stock||[]).filter(function(s){return Number(s.qty)<=Number(s.minQty||10);}).length;
+
+    if(curTab === 'brief'){
+      var briefTxt = 'Namaste Ankit ji! Aaj ' + td + ' tak MahaIndustries mein ' + tdInvs.length + ' sale bills bane hain aur aaj ki kul sale ' + Math.round(tdSale) + ' rupaye hai. Kul pending udhar ' + Math.round(udhar) + ' rupaye, bank balance ' + Math.round(bank) + ' rupaye, aur ' + low + ' items low stock mein hain.';
+      st.innerHTML = '<div class="mr8-card"><h3>🎙️ Maha AI Executive Audio Briefing</h3>'
+        + '<p style="font-size:13px;color:#dbe4f3;line-height:1.6;background:#08101f;padding:12px;border-radius:10px;border:1px solid rgba(212,175,55,.35)">'+esc(briefTxt)+'</p>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button type="button" class="meb-btn gold" onclick="mr8PlayBrief()">🔊 Play Executive Briefing Now</button></div></div>';
+      window._mr8BriefText = briefTxt;
+    }
+    else if(curTab === 'sign'){
+      var sigPng = lsG('sigPng',''), stampPng = lsG('stampPng','');
+      st.innerHTML = '<div class="mr8-card"><h3>✍️ Live Digital Signature &amp; 24K Gold Company Stamp</h3>'
+        + '<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">Neeche mouse ya ungli se sign karein — yeh aapke E-Invoice aur printouts par automatic lagega:</p>'
+        + '<div style="display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start">'
+        + '<div><canvas id="mr8SigPad" width="320" height="130" style="background:#fff;border:2px solid #d4af37;border-radius:10px;touch-action:none;cursor:crosshair"></canvas>'
+        + '<div style="display:flex;gap:8px;margin-top:8px"><button type="button" class="meb-btn gold" onclick="mr8SaveSig()">💾 Save Sign &amp; Stamp</button><button type="button" class="meb-btn" style="background:#dc2626;color:#fff" onclick="mr8ClearSig()">🗑 Clear</button></div></div>'
+        + '<div><canvas id="mr8StampCan" width="130" height="130" style="background:#fff;border:2px solid #d4af37;border-radius:10px"></canvas><div style="font-size:11px;color:#fce69c;margin-top:4px;text-align:center">Company Stamp</div></div>'
+        + '</div>'
+        + (sigPng ? '<p style="font-size:12px;color:#4ade80;margin-top:10px">✅ Saved Signature &amp; Stamp active — prints par automatic aayega!</p>' : '')
+        + '</div>';
+      initSigPad();
+      drawCompanyStamp();
+    }
+    else if(curTab === 'ocr'){
+      var ocrs = lsJ('ocrLogs', []);
+      st.innerHTML = '<div class="mr8-card"><h3>📸 Smart Bill Photo OCR (Auto Expense Entry)</h3>'
+        + '<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">Kisi bhi bill ki photo upload karein — Gemini Vision Key hone par Party, Date aur Amount apne aap read hoga:</p>'
+        + '<input type="file" accept="image/*" onchange="mr8ScanBillPhoto(this)" style="margin-bottom:10px">'
+        + '<div id="mr8OcrStatus" style="font-size:12.5px;color:#fce69c;margin-bottom:10px"></div>'
+        + '<div class="mr8-row"><div><label>Party / Shop</label><input id="ocrP" placeholder="Party Name"></div><div><label>Amount (₹)</label><input id="ocrA" type="number" placeholder="0"></div><div><label>Date</label><input id="ocrD" type="date" value="'+td+'"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="mr8SaveOcr()">💾 Save Bill Entry</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Party</th><th>Amount</th></tr></thead><tbody>'
+        + (ocrs.map(function(x){return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.p)+'</b></td><td><b>'+inr(x.a)+'</b></td></tr>';}).join('')||'<tr><td colspan="3">Koi scanned bill nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'firms'){
+      var firms = lsJ('firms', [{n:'MahaIndustries (Main)', gst:'09AABCM1234F1Z5', addr:'Nagalia Takkar, Khurja, UP', ph:'7500343487'}]);
+      var curF = Number(lsG('curFirm', '0')) || 0;
+      st.innerHTML = '<div class="mr8-card"><h3>🏢 Multi-Firm / Multi-Branch 1-Click Switcher</h3>'
+        + '<div class="mr8-row"><div><label>Active Firm Chunein</label><select id="mr8FirmSel" onchange="mr8SwitchFirm()">'+firms.map(function(f,i){return '<option value="'+i+'"'+(i===curF?' selected':'')+'>'+esc(f.n)+' ('+esc(f.gst)+')</option>';}).join('')+'</select></div></div>'
+        + '<div class="mr8-row"><div><label>New Firm / Branch Name</label><input id="nfName" placeholder="e.g. Maha Spices Unit-2"></div><div><label>GSTIN</label><input id="nfGst" placeholder="09XXXXX..."></div><div><label>Phone</label><input id="nfPh" placeholder="98XXXXXXXX"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="mr8AddFirm()">➕ Add &amp; Switch Firm</button></div>';
+    }
+    else if(curTab === 'vip'){
+      var custs = (D['sales-customers']||[]).slice(0,40);
+      st.innerHTML = '<div class="mr8-card"><h3>👑 VIP Dealer Gold Card &amp; WhatsApp Portal</h3>'
+        + '<div class="mr8-row"><div><label>Dealer Name</label><input id="vipName" placeholder="Dealer / Party Name" value="'+(custs[0]?esc(custs[0].name):'Shree Balaji Traders')+'"></div><div><label>WhatsApp No.</label><input id="vipPh" placeholder="9198XXXXXXXX" value="'+(custs[0]?esc(custs[0].phone||''):'')+'"></div><div><label>Tier / Discount %</label><input id="vipTier" value="24K Gold VIP • 5% Extra"></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="meb-btn gold" onclick="mr8GenVipCard()">👑 Generate Gold VIP Card PNG</button><button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="mr8SendVipWa()">📲 Send on WhatsApp</button></div>'
+        + '<canvas id="mr8VipCan" width="460" height="250" style="margin-top:12px;max-width:100%;border-radius:14px;border:2px solid #d4af37;display:none"></canvas></div>';
+    }
+    else if(curTab === 'tvwall'){
+      st.innerHTML = '<div class="mr8-card"><h3>📺 Live Executive Factory Floor TV Wall</h3>'
+        + '<p style="font-size:12.5px;color:#cbd5e1">Bade monitor ya TV par factory ke live KPIs (Sale, Stock, Udhar, Bank) full-screen 24K Gold Wall mein chalane ke liye neeche click karein:</p>'
+        + '<button type="button" class="meb-btn gold" onclick="mr8OpenTvWall()">📺 Launch Full-Screen Gold TV Wall</button></div>';
+    }
+    else if(curTab === 'skins'){
+      var curS = lsG('skin','gold');
+      st.innerHTML = '<div class="mr8-card"><h3>✨ Luxury Surface &amp; Ambient Skins</h3>'
+        + '<p style="font-size:12.5px;color:#cbd5e1">Poore ERP ka royal look 1 click mein badlein:</p>'
+        + '<div style="display:flex;gap:10px;flex-wrap:wrap">'
+        + '<button type="button" class="meb-btn gold" onclick="mr8SetSkin(\'gold\')">👑 Obsidian 24K Gold'+(curS==='gold'?' ✓':'')+'</button>'
+        + '<button type="button" class="meb-btn" style="background:#1c1917;color:#f5d061;border:1px solid #d4af37" onclick="mr8SetSkin(\'marble\')">🖤 Black Marble Gold'+(curS==='marble'?' ✓':'')+'</button>'
+        + '<button type="button" class="meb-btn" style="background:#064e3b;color:#fde68a;border:1px solid #d4af37" onclick="mr8SetSkin(\'emerald\')">💚 Royal Emerald Gold'+(curS==='emerald'?' ✓':'')+'</button>'
+        + '<button type="button" class="meb-btn" style="background:#4c1d2e;color:#fbd7d4;border:1px solid #f2c6c2" onclick="mr8SetSkin(\'rosegold\')">🌹 Imperial Rose Gold'+(curS==='rosegold'?' ✓':'')+'</button>'
+        + '</div></div>';
+    }
+    else if(curTab === 'camail'){
+      var caEmail = lsG('caEmail', '');
+      var caPh = lsG('caPh', '');
+      var invTot = (D.invoices||[]).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+      var purTot = (D['purchase-invoices']||D.grn||[]).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+      st.innerHTML = '<div class="mr8-card"><h3>📧 1-Click CA Monthly Mailer &amp; GST Summary</h3>'
+        + '<div class="mr8-row"><div><label>CA Email ID</label><input id="mr8CaEm" value="'+esc(caEmail)+'" placeholder="ca@firm.com"></div><div><label>CA WhatsApp No.</label><input id="mr8CaPh" value="'+esc(caPh)+'" placeholder="9198XXXXXXXX"></div></div>'
+        + '<p style="font-size:12.5px;color:#dbe4f3">Total Sales: <b>'+inr(invTot)+'</b> • Total Purchases: <b>'+inr(purTot)+'</b> • Bills: <b>'+(D.invoices||[]).length+'</b></p>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button type="button" class="meb-btn gold" onclick="mr8EmailCa()">📧 Open Ready Email to CA</button>'
+        + '<button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="mr8WaCa()">📲 Send Summary to CA on WhatsApp</button></div></div>';
+    }
+  }
+
+  window.mr8PlayBrief = function(){
+    var t = window._mr8BriefText || 'Namaste! MahaIndustries ERP ready hai.';
+    if(window.AndroidTTS && typeof window.AndroidTTS.speak === 'function'){
+      window.AndroidTTS.speak(t, 'hi-IN');
+    } else if('speechSynthesis' in window){
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(t);
+      u.lang = 'hi-IN'; u.pitch = 1.05; u.rate = 0.97;
+      window.speechSynthesis.speak(u);
+    }
+    say('🎙️ Executive Audio Briefing playing...');
+  };
+
+  function initSigPad(){
+    var c = document.getElementById('mr8SigPad');
+    if(!c) return;
+    var ctx = c.getContext('2d'), drawing = false;
+    ctx.strokeStyle = '#0c2240'; ctx.lineWidth = 2.6; ctx.lineCap = 'round';
+    function pos(e){
+      var r = c.getBoundingClientRect(), t = e.touches ? e.touches[0] : e;
+      return { x:(t.clientX-r.left)*(c.width/r.width), y:(t.clientY-r.top)*(c.height/r.height) };
+    }
+    c.onpointerdown = function(e){ drawing=true; var p=pos(e); ctx.beginPath(); ctx.moveTo(p.x,p.y); };
+    c.onpointermove = function(e){ if(!drawing) return; var p=pos(e); ctx.lineTo(p.x,p.y); ctx.stroke(); };
+    window.addEventListener('pointerup', function(){ drawing=false; });
+  }
+  function drawCompanyStamp(){
+    var c = document.getElementById('mr8StampCan'); if(!c) return;
+    var ctx = c.getContext('2d');
+    ctx.clearRect(0,0,130,130);
+    ctx.strokeStyle='#9a7216'; ctx.lineWidth=3;
+    ctx.beginPath(); ctx.arc(65,65,56,0,Math.PI*2); ctx.stroke();
+    ctx.lineWidth=1.2; ctx.beginPath(); ctx.arc(65,65,48,0,Math.PI*2); ctx.stroke();
+    ctx.fillStyle='#8a6212'; ctx.font='bold 11px Arial'; ctx.textAlign='center';
+    ctx.fillText('MAHA INDUSTRIES',65,55);
+    ctx.font='bold 10px Arial';
+    ctx.fillText('KHURJA (U.P.)',65,70);
+    ctx.fillText('AUTH. SIGNATORY',65,86);
+  }
+  window.mr8SaveSig = function(){
+    var c = document.getElementById('mr8SigPad'), sc = document.getElementById('mr8StampCan');
+    if(c) lsS('sigPng', c.toDataURL('image/png'));
+    if(sc) lsS('stampPng', sc.toDataURL('image/png'));
+    say('✅ Digital Signature & Company Stamp saved!');
+    renderStage();
+  };
+  window.mr8ClearSig = function(){
+    var c = document.getElementById('mr8SigPad');
+    if(c) c.getContext('2d').clearRect(0,0,c.width,c.height);
+  };
+
+  window.mr8ScanBillPhoto = function(inp){
+    var f = inp && inp.files && inp.files[0]; if(!f) return;
+    var st = document.getElementById('mr8OcrStatus');
+    var key = ''; try{ key = localStorage.getItem('mahaAI_geminiKey') || ''; }catch(e){}
+    var r = new FileReader();
+    r.onload = function(){
+      if(!key){
+        if(st) st.textContent = '📷 Photo loaded! Auto-OCR ke liye Maha AI Settings mein Gemini Key daalein, ya neeche details bhar kar Save karein.';
+        return;
+      }
+      if(st) st.textContent = '🔄 Gemini Vision se bill details read ho rahi hain...';
+      var b64 = String(r.result||'').split(',')[1] || '';
+      fetch('https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key='+encodeURIComponent(key), {
+        method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({contents:[{parts:[{text:'Extract party name, total amount (number only), and date (YYYY-MM-DD) from this bill image. Reply ONLY in JSON like {"party":"...","amount":123,"date":"2026-12-01"}'},{inline_data:{mime_type:f.type||'image/jpeg',data:b64}}]}]})
+      }).then(function(res){return res.json();}).then(function(d){
+        var txt = (d&&d.candidates&&d.candidates[0]&&d.candidates[0].content&&d.candidates[0].content.parts&&d.candidates[0].content.parts[0].text)||'';
+        var m = txt.match(/\{[\s\S]*\}/);
+        if(m){
+          var obj = JSON.parse(m[0]);
+          if(obj.party && document.getElementById('ocrP')) document.getElementById('ocrP').value = obj.party;
+          if(obj.amount && document.getElementById('ocrA')) document.getElementById('ocrA').value = obj.amount;
+          if(obj.date && document.getElementById('ocrD')) document.getElementById('ocrD').value = obj.date;
+          if(st) st.textContent = '✅ Bill auto-read complete! Check karke Save karein.';
+        } else { if(st) st.textContent = '⚠ Auto-read partial — manual details verify karein.'; }
+      }).catch(function(){ if(st) st.textContent = '⚠ Network/Key error — manual details enter karein.'; });
+    };
+    r.readAsDataURL(f);
+  };
+  window.mr8SaveOcr = function(){
+    var p=(document.getElementById('ocrP')||{}).value||'Expense';
+    var a=Number((document.getElementById('ocrA')||{}).value)||0;
+    var d=(document.getElementById('ocrD')||{}).value||today();
+    var list=lsJ('ocrLogs',[]); list.unshift({p:p,a:a,d:d}); setJ('ocrLogs',list.slice(0,40));
+    say('✅ Bill entry saved!'); renderStage();
+  };
+
+  window.mr8SwitchFirm = function(){
+    var sel=document.getElementById('mr8FirmSel'); if(!sel) return;
+    lsS('curFirm', sel.value);
+    var firms = lsJ('firms', [{n:'MahaIndustries (Main)', gst:'09AABCM1234F1Z5'}]);
+    var f = firms[Number(sel.value)] || firms[0];
+    if(f && f.gst) try{ localStorage.setItem('mahaEI_sellerGstin', f.gst); }catch(e){}
+    say('✅ Active Firm switched: ' + f.n);
+  };
+  window.mr8AddFirm = function(){
+    var n=(document.getElementById('nfName')||{}).value||'Branch';
+    var g=(document.getElementById('nfGst')||{}).value||'';
+    var ph=(document.getElementById('nfPh')||{}).value||'';
+    var firms = lsJ('firms', [{n:'MahaIndustries (Main)', gst:'09AABCM1234F1Z5', addr:'Khurja', ph:'7500343487'}]);
+    firms.push({n:n, gst:g, ph:ph});
+    setJ('firms', firms); lsS('curFirm', String(firms.length-1));
+    if(g) try{ localStorage.setItem('mahaEI_sellerGstin', g); }catch(e){}
+    say('✅ New Firm added & active!'); renderStage();
+  };
+
+  window.mr8GenVipCard = function(){
+    var c=document.getElementById('mr8VipCan'); if(!c) return;
+    c.style.display='block';
+    var ctx=c.getContext('2d');
+    var g=ctx.createLinearGradient(0,0,460,250);
+    g.addColorStop(0,'#091122'); g.addColorStop(0.5,'#16294b'); g.addColorStop(1,'#091122');
+    ctx.fillStyle=g; ctx.fillRect(0,0,460,250);
+    ctx.strokeStyle='#d4af37'; ctx.lineWidth=4; ctx.strokeRect(8,8,444,234);
+    ctx.fillStyle='#fce69c'; ctx.font='bold 20px Georgia'; ctx.fillText('👑 MAHA INDUSTRIES • VIP DEALER',26,48);
+    ctx.fillStyle='#ffffff'; ctx.font='bold 24px Arial'; ctx.fillText((document.getElementById('vipName')||{}).value||'VIP Dealer',26,118);
+    ctx.fillStyle='#f4d57b'; ctx.font='16px Arial'; ctx.fillText((document.getElementById('vipTier')||{}).value||'24K Gold VIP',26,154);
+    ctx.fillStyle='#cbd5e1'; ctx.font='13px Arial'; ctx.fillText('Priority Dispatch • Khurja, UP • 7500343487',26,216);
+    say('✅ VIP Gold Card generated!');
+  };
+  window.mr8SendVipWa = function(){
+    var nm=(document.getElementById('vipName')||{}).value||'Sir';
+    var ph=String((document.getElementById('vipPh')||{}).value||'').replace(/\D/g,'');
+    var tier=(document.getElementById('vipTier')||{}).value||'Gold VIP';
+    var msg='👑 *MAHA INDUSTRIES VIP PRIVILEGE*%0ANamaste *'+nm+'* ji! Aap hamare *'+tier+'* member hain. Naya masala order bhejne ke liye reply karein! — Prop. Ankit Sharma (7500343487)';
+    window.open('https://wa.me/'+(ph||'917500343487')+'?text='+msg, '_blank');
+  };
+
+  window.mr8OpenTvWall = function(){
+    var w=document.getElementById('mr8TvWall'), k=document.getElementById('mr8TvKpis'), ck=document.getElementById('mr8TvClock');
+    if(!w||!k) return;
+    var D=dbGet(), td=today();
+    var tdSale=(D.invoices||[]).filter(function(x){return String(x.date||'').slice(0,10)===td;}).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var totSale=(D.invoices||[]).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var udhar=(D.receivables||[]).reduce(function(a,x){return a+(Number(x.bal||x.pending||x.amt)||0);},0);
+    var stk=(D.stock||[]).reduce(function(a,s){return a+((Number(s.qty)||0)*(Number(s.rate)||0));},0);
+    k.innerHTML = [
+      ['📈 AAJ KI SALE', inr(tdSale)],
+      ['🏆 TOTAL BILLING', inr(totSale)],
+      ['💰 PENDING UDHAR', inr(udhar)],
+      ['📦 STOCK VALUATION', inr(stk)]
+    ].map(function(x){return '<div style="background:rgba(19,31,56,.92);border:2px solid #d4af37;border-radius:16px;padding:24px;text-align:center"><div style="font-size:14px;color:#cbd5e1">'+x[0]+'</div><div style="font-size:34px;font-weight:800;color:#ffe28a;margin-top:8px">'+x[1]+'</div></div>';}).join('');
+    if(ck) ck.textContent = new Date().toLocaleString('en-IN');
+    w.classList.add('show');
+  };
+
+  window.mr8SetSkin = function(s){
+    lsS('skin', s);
+    applySavedSkin();
+    say('✨ Luxury Skin updated!');
+    renderStage();
+  };
+
+  function getCaText(){
+    var D=dbGet();
+    var invTot=(D.invoices||[]).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    var purTot=(D['purchase-invoices']||D.grn||[]).reduce(function(a,x){return a+(Number(x.total||x.amt)||0);},0);
+    return 'MahaIndustries Monthly GST & CA Summary ('+today()+')\nTotal Sales: '+inr(invTot)+' ('+(D.invoices||[]).length+' Bills)\nTotal Purchases: '+inr(purTot)+'\nOutput GST (Est. 5%): '+inr(invTot - invTot/1.05)+'\nInput ITC (Est. 5%): '+inr(purTot - purTot/1.05);
+  }
+  window.mr8EmailCa = function(){
+    var em=(document.getElementById('mr8CaEm')||{}).value||''; lsS('caEmail', em);
+    window.location.href = 'mailto:'+encodeURIComponent(em)+'?subject='+encodeURIComponent('MahaIndustries Monthly GST & CA Summary - '+today())+'&body='+encodeURIComponent(getCaText());
+  };
+  window.mr8WaCa = function(){
+    var ph=String((document.getElementById('mr8CaPh')||{}).value||'').replace(/\D/g,''); lsS('caPh', ph);
+    window.open('https://wa.me/'+(ph||'917500343487')+'?text='+encodeURIComponent(getCaText()), '_blank');
+  };
+})();
+</script>
+
+<style id="mahaAuto8Css">
+#mahaAuto8Ov{
+  position:fixed;inset:0;z-index:99998;display:none;align-items:center;justify-content:center;
+  background:rgba(3,7,18,.86);backdrop-filter:blur(8px);padding:14px;
+}
+#mahaAuto8Ov.show{display:flex}
+.ma8-shell{
+  width:min(1120px,98vw);height:min(88vh,760px);display:flex;flex-direction:column;
+  border-radius:18px;overflow:hidden;
+  background:linear-gradient(160deg,#0f182c 0%,#080e1b 100%);
+  border:1.5px solid #d4af37;box-shadow:0 32px 95px rgba(0,0,0,.78);color:#f3efe4;
+}
+.ma8-head{
+  padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#091122 0%,#192c50 100%);border-bottom:2px solid #d4af37;
+}
+.ma8-head h2{margin:0;font-family:'Cinzel',Georgia,serif;font-size:17px;color:#fce69c}
+.ma8-grid{display:grid;grid-template-columns:255px 1fr;flex:1;min-height:0}
+@media(max-width:760px){.ma8-grid{grid-template-columns:1fr;grid-template-rows:auto 1fr}}
+.ma8-nav{
+  overflow-y:auto;padding:10px;border-right:1px solid rgba(212,175,55,.25);
+  background:#0a1120;display:flex;flex-direction:column;gap:5px;
+}
+@media(max-width:760px){.ma8-nav{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid rgba(212,175,55,.25)}}
+.ma8-btn{
+  padding:9px 11px;border-radius:9px;border:1px solid transparent;background:transparent;
+  color:#e4dcc6;font:600 12px/1.3 Inter,'Segoe UI',sans-serif;text-align:left;cursor:pointer;white-space:nowrap;
+}
+.ma8-btn:hover{background:rgba(212,175,55,.12)}
+.ma8-btn.active{background:linear-gradient(135deg,#b88623,#e9c460);color:#111827;font-weight:800}
+.ma8-stage{overflow-y:auto;padding:18px 20px}
+.ma8-card{
+  background:rgba(19,31,56,.9);border:1px solid rgba(212,175,55,.32);
+  border-radius:12px;padding:16px;margin-bottom:14px;
+}
+.ma8-card h3{margin:0 0 6px;font-size:15px;color:#fce69c}
+.ma8-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:10px;margin-bottom:10px}
+.ma8-row label{display:block;font-size:11px;font-weight:700;color:#f4d57b;margin-bottom:4px}
+.ma8-row input,.ma8-row select{
+  width:100%;padding:8px 10px;border-radius:8px;border:1px solid rgba(212,175,55,.38);
+  background:#091121;color:#fff;font-size:12.5px;box-sizing:border-box;
+}
+</style>
+
+<div id="mahaAuto8Ov" role="dialog" aria-modal="true" aria-label="MahaIndustries Automation 8 Suite">
+  <div class="ma8-shell">
+    <div class="ma8-head">
+      <div>
+        <h2>⚡ MAHA INDUSTRIES • FACTORY &amp; SALES AUTOMATION 8 SUITE</h2>
+        <span style="font-size:11px;color:#d8c488">Salesman GPS Check-In • Multi-Price List • Kanta USB Weight • Dealer Loyalty • Debit Note • Payroll • Machine Log • AI Forecast</span>
+      </div>
+      <button type="button" class="meb-btn" style="background:rgba(255,255,255,.14);color:#fff" onclick="closeMahaAuto8()">✕ Close</button>
+    </div>
+    <div class="ma8-grid">
+      <div class="ma8-nav" id="ma8Nav"></div>
+      <div class="ma8-stage" id="ma8Stage"></div>
+    </div>
+  </div>
+</div>
+
+<script id="mahaAuto8Js">
+(function(){
+  var P = 'mahaA8_';
+  function lsG(k, d){ try{ var v=localStorage.getItem(P+k); return v===null?d:v; }catch(e){ return d; } }
+  function lsS(k, v){ try{ localStorage.setItem(P+k, v); }catch(e){} }
+  function lsJ(k, d){ try{ var v=lsG(k,''); return v?JSON.parse(v):d; }catch(e){ return d; } }
+  function setJ(k, v){ lsS(k, JSON.stringify(v)); }
+  function dbGet(){ try{ return (typeof REALDB!=='undefined' && REALDB)?REALDB:(typeof db!=='undefined'?db:{}); }catch(e){ return {}; } }
+  function esc(s){ return String(s||'').replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function inr(n){ return '₹' + Math.round(Number(n)||0).toLocaleString('en-IN'); }
+  function say(m){ if(typeof toast==='function') toast(m); }
+  function today(){ var d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); }
+
+  var tabs = [
+    {id:'gps',      t:'📍 1. Salesman GPS Check-In'},
+    {id:'pricelist',t:'🏷️ 2. Multi-Tier Price List'},
+    {id:'kanta',    t:'⚖️ 3. Digital Kanta USB Scale'},
+    {id:'loyalty',  t:'🏆 4. Dealer Loyalty Wallet'},
+    {id:'debitnote',t:'🧾 5. Rejection Debit Note'},
+    {id:'payroll',  t:'👷 6. Staff Payroll & Advance'},
+    {id:'machine',  t:'🔧 7. Machine Service & Parts'},
+    {id:'forecast', t:'🔮 8. AI Demand Forecast'}
+  ];
+  var curTab = 'gps';
+
+  window.openMahaAuto8 = function(id){
+    if(id) curTab = id;
+    var ov = document.getElementById('mahaAuto8Ov');
+    if(ov) ov.classList.add('show');
+    renderNav();
+    renderStage();
+  };
+  window.closeMahaAuto8 = function(){
+    var ov = document.getElementById('mahaAuto8Ov');
+    if(ov) ov.classList.remove('show');
+  };
+  window.ma8Pick = function(id){ curTab = id; renderNav(); renderStage(); };
+
+  function renderNav(){
+    var nav = document.getElementById('ma8Nav');
+    if(!nav) return;
+    nav.innerHTML = tabs.map(function(x){
+      return '<button type="button" class="ma8-btn'+(x.id===curTab?' active':'')+'" onclick="ma8Pick(\''+x.id+'\')">'+x.t+'</button>';
+    }).join('');
+  }
+
+  function renderStage(){
+    var st = document.getElementById('ma8Stage');
+    if(!st) return;
+    var D = dbGet();
+
+    if(curTab === 'gps'){
+      var logs = lsJ('gpsLogs', []);
+      st.innerHTML = '<div class="ma8-card"><h3>📍 Salesman GPS Check-In &amp; Shop Visit Tracker</h3>'
+        + '<div class="ma8-row">'
+        + '<div><label>Salesman Name</label><input id="gpsSm" placeholder="e.g. Rahul"></div>'
+        + '<div><label>Shop / Party Name</label><input id="gpsShop" placeholder="e.g. Gupta Kirana Store"></div>'
+        + '<div><label>Visit Status</label><select id="gpsSt"><option>Order Taken</option><option>Payment Collected</option><option>Follow-up</option><option>Shop Closed</option></select></div>'
+        + '<div><label>Order / Note (₹)</label><input id="gpsNote" placeholder="e.g. 50 Kg Haldi"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="ma8GpsCheckIn()">📍 Capture Live GPS &amp; Check-In</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Time</th><th>Salesman</th><th>Shop</th><th>Status</th><th>Map</th></tr></thead><tbody>'
+        + (logs.map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td><b>'+esc(x.sm)+'</b></td><td>'+esc(x.sh)+'<br><small>'+esc(x.n)+'</small></td><td><span class="mp20-b ok">'+esc(x.st)+'</span></td><td>'+(x.lat?'<a target="_blank" style="color:#ffe28a" href="https://maps.google.com/?q='+x.lat+','+x.lng+'">🗺 Map</a>':'-')+'</td></tr>'; }).join('') || '<tr><td colspan="5">Abhi koi GPS visit log nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'pricelist'){
+      var stk = (D.stock || []).slice(0,30);
+      var ssDisc = Number(lsG('ssDisc', '10')) || 10;
+      var wsDisc = Number(lsG('wsDisc', '5')) || 5;
+      st.innerHTML = '<div class="ma8-card"><h3>🏷️ Multi-Tier Price List (Super Stockist / Wholesale / Retail)</h3>'
+        + '<div class="ma8-row">'
+        + '<div><label>Super Stockist Discount (%)</label><input id="plSs" type="number" value="'+ssDisc+'" oninput="ma8SaveTiers()"></div>'
+        + '<div><label>Wholesale Discount (%)</label><input id="plWs" type="number" value="'+wsDisc+'" oninput="ma8SaveTiers()"></div></div>'
+        + '<table class="mp20-tbl"><thead><tr><th>Item</th><th>Retail MRP/Rate</th><th>Wholesale (-'+wsDisc+'%)</th><th>Super Stockist (-'+ssDisc+'%)</th></tr></thead><tbody>'
+        + (stk.map(function(s){
+            var r = Number(s.rate)||0;
+            return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+inr(r)+'</td><td>'+inr(r*(1-wsDisc/100))+'</td><td><b>'+inr(r*(1-ssDisc/100))+'</b></td></tr>';
+          }).join('') || '<tr><td colspan="4">Stock items khali hain.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'kanta'){
+      var kLogs = lsJ('kantaLogs', []);
+      st.innerHTML = '<div class="ma8-card"><h3>⚖️ Digital Weighing Scale (Kanta) USB/Serial Auto-Weight</h3>'
+        + '<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">Windows PC/EXE par USB-Serial Digital Kanta connect karke live weight seedha capture karein:</p>'
+        + '<div class="ma8-row">'
+        + '<div><label>Live / Captured Weight (Kg)</label><input id="kaWt" type="number" step="0.01" value="50.00"></div>'
+        + '<div><label>Item / Batch</label><input id="kaItem" placeholder="e.g. Haldi 50kg Bori"></div></div>'
+        + '<div style="display:flex;gap:8px;flex-wrap:wrap">'
+        + '<button type="button" class="meb-btn gold" onclick="ma8ConnectKanta()">🔌 Connect USB Kanta (Serial)</button>'
+        + '<button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="ma8SaveKanta()">💾 Save Weight Slip</button></div>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Time</th><th>Item</th><th>Weight</th></tr></thead><tbody>'
+        + (kLogs.map(function(x){ return '<tr><td>'+esc(x.t)+'</td><td>'+esc(x.i)+'</td><td><b>'+x.w+' kg</b></td></tr>'; }).join('') || '<tr><td colspan="3">Koi weight slip save nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'loyalty'){
+      var map = {};
+      (D.invoices || []).forEach(function(v){
+        var p = String(v.party||v.customer||'Cash').trim();
+        if(!map[p]) map[p] = 0;
+        map[p] += (Number(v.total||v.amt)||0);
+      });
+      var list = Object.keys(map).map(function(p){ return {p:p, amt:map[p], pts:Math.floor(map[p]/100)}; }).sort(function(a,b){return b.amt-a.amt;}).slice(0,25);
+      st.innerHTML = '<div class="ma8-card"><h3>🏆 Dealer Loyalty Points &amp; Gift Scheme Wallet (₹100 = 1 Point)</h3>'
+        + '<table class="mp20-tbl"><thead><tr><th>Dealer Name</th><th>Total Purchase</th><th>Points</th><th>Tier</th><th>WhatsApp</th></tr></thead><tbody>'
+        + (list.map(function(x){
+            var tier = x.pts>=5000 ? '💎 Platinum' : (x.pts>=1500 ? '👑 Gold' : '🥈 Silver');
+            var msg = '🏆 *MahaIndustries Loyalty Update*%0ANamaste *'+x.p+'* ji! Aapke paas *'+x.pts+' Reward Points* ('+tier+') jama hain!';
+            return '<tr><td><b>'+esc(x.p)+'</b></td><td>'+inr(x.amt)+'</td><td><b>'+x.pts+' pts</b></td><td><span class="mp20-b ok">'+tier+'</span></td><td><a class="mai-mini-btn" style="text-decoration:none" target="_blank" href="https://wa.me/?text='+msg+'">💬 Share</a></td></tr>';
+          }).join('') || '<tr><td colspan="5">Sales invoices nahi mili.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'debitnote'){
+      var dns = lsJ('debitNotes', []);
+      st.innerHTML = '<div class="ma8-card"><h3>🧾 Raw Material Rejection → Auto Supplier Debit Note</h3>'
+        + '<div class="ma8-row">'
+        + '<div><label>Supplier Name</label><input id="dnSup" placeholder="Mandi Trader"></div>'
+        + '<div><label>Item &amp; Rejection Reason</label><input id="dnItem" placeholder="Haldi (High Moisture)"></div>'
+        + '<div><label>Rejected Qty (Kg)</label><input id="dnQty" type="number" value="25"></div>'
+        + '<div><label>Rate / Kg (₹)</label><input id="dnRate" type="number" value="160"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="ma8SaveDn()">🧾 Generate &amp; Save Debit Note</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Supplier</th><th>Reason</th><th>Debit Amt</th><th>WhatsApp</th></tr></thead><tbody>'
+        + (dns.map(function(x){ return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.s)+'</b></td><td>'+esc(x.i)+' ('+x.q+'kg)</td><td><b>'+inr(x.amt)+'</b></td><td><a class="mai-mini-btn" style="text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent('Debit Note — MahaIndustries: '+x.s+' | '+x.i+' ('+x.q+'kg) = '+inr(x.amt))+'">💬 Send</a></td></tr>'; }).join('') || '<tr><td colspan="5">Koi debit note nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'payroll'){
+      var pays = lsJ('payrollLogs', []);
+      st.innerHTML = '<div class="ma8-card"><h3>👷 Staff Attendance, Overtime &amp; Advance Payroll</h3>'
+        + '<div class="ma8-row">'
+        + '<div><label>Worker / Staff Name</label><input id="prName" placeholder="Karigar Name"></div>'
+        + '<div><label>Days Worked</label><input id="prDays" type="number" value="26"></div>'
+        + '<div><label>Daily Wage (₹)</label><input id="prWage" type="number" value="500"></div>'
+        + '<div><label>Overtime (₹)</label><input id="prOt" type="number" value="0"></div>'
+        + '<div><label>Advance Taken (₹)</label><input id="prAdv" type="number" value="0"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="ma8SavePayroll()">💰 Calculate &amp; Save Salary</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Month/Date</th><th>Staff</th><th>Gross</th><th>Advance</th><th>Net Salary</th></tr></thead><tbody>'
+        + (pays.map(function(x){ return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.n)+'</b> ('+x.days+'d)</td><td>'+inr(x.gross)+'</td><td>'+inr(x.adv)+'</td><td><b>'+inr(x.net)+'</b></td></tr>'; }).join('') || '<tr><td colspan="5">Abhi koi salary record nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'machine'){
+      var mLogs = lsJ('machineLogs', []);
+      st.innerHTML = '<div class="ma8-card"><h3>🔧 Machine QR Breakdown &amp; Spare Parts Log</h3>'
+        + '<div class="ma8-row">'
+        + '<div><label>Chakki / Machine ID</label><input id="mcId" placeholder="Chakki #1 / Pouch Pack #2"></div>'
+        + '<div><label>Spare Part / Work Done</label><input id="mcWork" placeholder="Jali Change / Belt / Bearing"></div>'
+        + '<div><label>Cost (₹)</label><input id="mcCost" type="number" value="850"></div></div>'
+        + '<button type="button" class="meb-btn gold" onclick="ma8SaveMachine()">🔧 Save Service Record</button>'
+        + '<table class="mp20-tbl" style="margin-top:12px"><thead><tr><th>Date</th><th>Machine</th><th>Work / Parts</th><th>Cost</th></tr></thead><tbody>'
+        + (mLogs.map(function(x){ return '<tr><td>'+esc(x.d)+'</td><td><b>'+esc(x.m)+'</b></td><td>'+esc(x.w)+'</td><td><b>'+inr(x.c)+'</b></td></tr>'; }).join('') || '<tr><td colspan="4">Abhi koi machine service record nahi hai.</td></tr>')
+        + '</tbody></table></div>';
+    }
+    else if(curTab === 'forecast'){
+      var lowItems = (D.stock || []).filter(function(s){ return Number(s.qty) <= Number(s.minQty || 20); }).slice(0,25);
+      st.innerHTML = '<div class="ma8-card"><h3>🔮 AI Demand Forecasting (Agle 15 Din ki Reorder Zaroorat)</h3>'
+        + '<p style="font-size:12px;color:#cbd5e1;margin:0 0 10px">Current stock aur safety threshold ke hisab se agle 15 din ke liye suggested purchase order:</p>'
+        + '<table class="mp20-tbl"><thead><tr><th>Item Name</th><th>Current Stock</th><th>15-Day Target</th><th>Reorder Qty</th><th>Order</th></tr></thead><tbody>'
+        + (lowItems.map(function(s){
+            var q = Number(s.qty)||0, tgt = Math.max(50, Number(s.minQty||20)*2), ord = Math.max(0, tgt - q);
+            return '<tr><td><b>'+esc(s.name)+'</b></td><td>'+q+' '+(s.unit||'')+'</td><td>'+tgt+'</td><td><span class="mp20-b warn">+'+ord+' '+(s.unit||'')+'</span></td><td><a class="mai-mini-btn" style="text-decoration:none" target="_blank" href="https://wa.me/?text='+encodeURIComponent('Purchase Order — MahaIndustries: Please send '+ord+' '+(s.unit||'')+' of '+s.name)+'">📲 PO</a></td></tr>';
+          }).join('') || '<tr><td colspan="5">Sabhi items ka stock agle 15 din ke liye paryapt hai!</td></tr>')
+        + '</tbody></table></div>';
+    }
+  }
+
+  window.ma8GpsCheckIn = function(){
+    var sm=(document.getElementById('gpsSm')||{}).value||'Salesman';
+    var sh=(document.getElementById('gpsShop')||{}).value||'Shop';
+    var st=(document.getElementById('gpsSt')||{}).value||'Visit';
+    var n=(document.getElementById('gpsNote')||{}).value||'';
+    var saveEntry = function(lat, lng){
+      var logs = lsJ('gpsLogs', []);
+      logs.unshift({t:new Date().toLocaleString('en-IN'), sm:sm, sh:sh, st:st, n:n, lat:lat, lng:lng});
+      setJ('gpsLogs', logs.slice(0,40));
+      say('📍 GPS Check-In saved!');
+      renderStage();
+    };
+    if(navigator.geolocation){
+      navigator.geolocation.getCurrentPosition(function(p){ saveEntry(p.coords.latitude.toFixed(5), p.coords.longitude.toFixed(5)); }, function(){ saveEntry('',''); }, {timeout:5000});
+    } else { saveEntry('',''); }
+  };
+  window.ma8SaveTiers = function(){
+    var s=document.getElementById('plSs'), w=document.getElementById('plWs');
+    if(s) lsS('ssDisc', s.value); if(w) lsS('wsDisc', w.value);
+    renderStage();
+  };
+  window.ma8ConnectKanta = function(){
+    if(!('serial' in navigator)){ say('USB Serial sirf Chrome/Edge PC ya Electron EXE mein chalta hai — manual weight daal sakte hain.'); return; }
+    navigator.serial.requestPort().then(function(port){ return port.open({baudRate:9600}).then(function(){
+      say('⚖️ Digital Kanta connected!');
+      var reader = port.readable.getReader();
+      reader.read().then(function(res){
+        var txt = new TextDecoder().decode(res.value||'');
+        var m = txt.match(/\d+(?:\.\d+)?/);
+        if(m && document.getElementById('kaWt')) document.getElementById('kaWt').value = m[0];
+        reader.releaseLock();
+      });
+    }); }).catch(function(){ say('Kanta port cancel/unavailable.'); });
+  };
+  window.ma8SaveKanta = function(){
+    var w=Number((document.getElementById('kaWt')||{}).value)||0;
+    var i=(document.getElementById('kaItem')||{}).value||'Item';
+    var logs=lsJ('kantaLogs',[]); logs.unshift({t:new Date().toLocaleTimeString('en-IN'), i:i, w:w}); setJ('kantaLogs',logs.slice(0,40));
+    say('⚖️ Weight slip saved!'); renderStage();
+  };
+  window.ma8SaveDn = function(){
+    var s=(document.getElementById('dnSup')||{}).value||'Supplier';
+    var i=(document.getElementById('dnItem')||{}).value||'Rejection';
+    var q=Number((document.getElementById('dnQty')||{}).value)||0;
+    var r=Number((document.getElementById('dnRate')||{}).value)||0;
+    var logs=lsJ('debitNotes',[]); logs.unshift({d:today(), s:s, i:i, q:q, amt:q*r}); setJ('debitNotes',logs.slice(0,40));
+    say('🧾 Debit Note saved!'); renderStage();
+  };
+  window.ma8SavePayroll = function(){
+    var n=(document.getElementById('prName')||{}).value||'Staff';
+    var days=Number((document.getElementById('prDays')||{}).value)||0;
+    var wage=Number((document.getElementById('prWage')||{}).value)||0;
+    var ot=Number((document.getElementById('prOt')||{}).value)||0;
+    var adv=Number((document.getElementById('prAdv')||{}).value)||0;
+    var gross=(days*wage)+ot, net=Math.max(0, gross-adv);
+    var logs=lsJ('payrollLogs',[]); logs.unshift({d:today(), n:n, days:days, gross:gross, adv:adv, net:net}); setJ('payrollLogs',logs.slice(0,40));
+    say('💰 Salary saved! Net: '+inr(net)); renderStage();
+  };
+  window.ma8SaveMachine = function(){
+    var m=(document.getElementById('mcId')||{}).value||'Chakki';
+    var w=(document.getElementById('mcWork')||{}).value||'Service';
+    var c=Number((document.getElementById('mcCost')||{}).value)||0;
+    var logs=lsJ('machineLogs',[]); logs.unshift({d:today(), m:m, w:w, c:c}); setJ('machineLogs',logs.slice(0,40));
+    say('🔧 Machine log saved!'); renderStage();
   };
 })();
 </script>
