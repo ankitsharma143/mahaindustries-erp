@@ -31376,8 +31376,8 @@ function galExportPdf() {
           <span>1-click app install — bina browser bar ke full app window</span>
         </button>
         <button type="button" class="mah-act" onclick="mahaDownloadExe()">
-          <b>💻 Download Windows EXE</b>
-          <span>Windows Desktop (.exe) installer download karein</span>
+          <b>💻 PC / Laptop App (Vercel Link)</b>
+          <span>PC par seedha MahaIndustries Live App kholein ya Install karein</span>
         </button>
         <button type="button" class="mah-act" onclick="mahaDownloadOfflineHtml()">
           <b>📦 Save Offline App (.html)</b>
@@ -31399,12 +31399,12 @@ function galExportPdf() {
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px">
             <div>
               <label>📤 Upload .APK File (Is Device par Store &amp; Download)</label>
-              <input id="mahaApkFileIn" type="file" accept=".apk,application/vnd.android.package-archive" onchange="mahaUploadInstaller('apk', this)" style="font-size:11px">
+              <input id="mahaApkFileIn" type="file" accept=".apk,application/vnd.android.package-archive,*/*" onchange="mahaUploadInstaller('apk', this)" style="font-size:11px">
               <small id="mahaApkFileSt" style="display:block;font-size:10.5px;color:#0b7a4b;margin-top:2px"></small>
             </div>
             <div>
               <label>📤 Upload .EXE File (Is Device par Store &amp; Download)</label>
-              <input id="mahaExeFileIn" type="file" accept=".exe,application/x-msdownload" onchange="mahaUploadInstaller('exe', this)" style="font-size:11px">
+              <input id="mahaExeFileIn" type="file" accept=".exe,.msi,application/octet-stream,application/x-msdownload,application/x-ms-dos-executable,*/*" onchange="mahaUploadInstaller('exe', this)" style="font-size:11px">
               <small id="mahaExeFileSt" style="display:block;font-size:10.5px;color:#0b7a4b;margin-top:2px"></small>
             </div>
           </div>
@@ -31564,6 +31564,8 @@ function galExportPdf() {
     });
   };
 
+  var VERCEL_LIVE_URL = 'https://mahaindustries-erp.vercel.app/';
+
   window.mahaDownloadExe = function(){
     var custom = lsGet(EXE_KEY);
     if(custom){
@@ -31576,18 +31578,14 @@ function galExportPdf() {
         var u = URL.createObjectURL(rec.blob);
         triggerDownload(u, rec.name || 'MahaIndustriesERP.exe');
         setTimeout(function(){ URL.revokeObjectURL(u); }, 5000);
-        notify('⬇ ' + (rec.name || 'MahaIndustriesERP.exe') + ' download ho rahi hai — run karke install karein!');
+        notify('⬇ ' + (rec.name || 'MahaIndustriesERP.exe') + ' download ho rahi hai!');
         return;
       }
-      if(/^https?:/.test(location.protocol)){
-        var autoUrl = new URL('downloads/MahaIndustriesERP.exe', location.href).href;
-        triggerDownload(autoUrl, 'MahaIndustriesERP.exe');
-        notify('⬇ MahaIndustriesERP.exe download request bhej di gayi hai (GitHub downloads/ folder ya niche upload/URL use karein).');
-        return;
+      window.open(VERCEL_LIVE_URL, '_blank', 'noopener');
+      if(deferredPwaPrompt){
+        setTimeout(function(){ mahaInstallPwa(); }, 400);
       }
-      var cfg = document.getElementById('mahaAppCfgBox');
-      if(cfg) cfg.open = true;
-      notify('Neeche "Upload .EXE File" se apni .exe upload karein ya Direct Download URL save karein.');
+      notify('💻 PC ke liye Vercel Live App khul gaya hai: ' + VERCEL_LIVE_URL + ' (Chrome/Edge mein ⊕ Install par click karke Desktop App bana sakte hain!)');
     });
   };
 
@@ -31618,19 +31616,24 @@ function galExportPdf() {
   };
 
   function getSharePayload(){
-    var apk = lsGet(APK_KEY);
-    var url = apk || (/^https?:/.test(location.protocol) ? location.href : 'https://mahaindustries-erp.vercel.app/');
+    var pcUrl = VERCEL_LIVE_URL;
+    var apkUrl = lsGet(APK_KEY) || (VERCEL_LIVE_URL + 'downloads/MahaIndustriesERP.apk');
+    var fullText = '👑 *MahaIndustries ERP — A Brand Of India*\n'
+      + '📱 *Android App (.apk) Download:* ' + apkUrl + '\n'
+      + '💻 *PC / Laptop Live App (Vercel):* ' + pcUrl;
     return {
       title: 'MahaIndustries ERP — A Brand Of India',
-      text: 'Welcome to MahaIndustries — A Brand Of India! MahaIndustries ERP App yahan se download/open karein:',
-      url: url
+      text: fullText,
+      url: pcUrl,
+      apkUrl: apkUrl,
+      pcUrl: pcUrl
     };
   }
 
   window.mahaShareApp = function(){
     var p = getSharePayload();
     if(navigator.share){
-      navigator.share(p).catch(function(){});
+      navigator.share({ title: p.title, text: p.text, url: p.pcUrl }).catch(function(){});
       return;
     }
     mahaCopyAppLink();
@@ -31638,20 +31641,20 @@ function galExportPdf() {
 
   window.mahaShareWhatsApp = function(){
     var p = getSharePayload();
-    var wa = 'https://wa.me/?text=' + encodeURIComponent(p.text + ' ' + p.url);
+    var wa = 'https://wa.me/?text=' + encodeURIComponent(p.text);
     window.open(wa, '_blank', 'noopener');
   };
 
   window.mahaCopyAppLink = function(){
     var p = getSharePayload();
     if(navigator.clipboard && navigator.clipboard.writeText){
-      navigator.clipboard.writeText(p.url).then(function(){
-        notify('App link copy ho gaya: ' + p.url);
+      navigator.clipboard.writeText(p.text).then(function(){
+        notify('✅ Dono links (APK + PC Vercel) copy ho gaye!');
       }).catch(function(){
-        notify('App link: ' + p.url);
+        notify(p.text);
       });
     } else {
-      notify('App link: ' + p.url);
+      notify(p.text);
     }
   };
 })();
