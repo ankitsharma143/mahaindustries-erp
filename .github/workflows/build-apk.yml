@@ -4,11 +4,11 @@ on:
   push:
     branches: [ main, master ]
     paths:
-      - 'www/index.html'
-      - 'www/**'
+      - 'index.html'
+      - 'MahaIndustriesERP-GitHub-APK-EXE.zip'
       - 'android/**'
       - 'electron/**'
-      - '.github/workflows/build.yml'
+      - '.github/workflows/build-apk.yml'
   workflow_dispatch:
 
 permissions:
@@ -22,10 +22,21 @@ jobs:
       - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Sync www/index.html into Android Assets
+      - name: Prepare Android Project & Sync Root index.html
         run: |
+          if [ ! -d android ] && [ -f MahaIndustriesERP-GitHub-APK-EXE.zip ]; then
+            echo "Extracting android/ from MahaIndustriesERP-GitHub-APK-EXE.zip..."
+            unzip -qo MahaIndustriesERP-GitHub-APK-EXE.zip "android/*"
+          fi
           mkdir -p android/app/src/main/assets/www
-          cp -r www/* android/app/src/main/assets/www/
+          if [ -f index.html ]; then
+            cp -f index.html android/app/src/main/assets/www/index.html
+          elif [ -f www/index.html ]; then
+            cp -f www/index.html android/app/src/main/assets/www/index.html
+          else
+            echo "::error::index.html not found in repository root!"
+            exit 1
+          fi
           ls -lh android/app/src/main/assets/www/index.html
 
       - name: Set up JDK 17
@@ -121,11 +132,24 @@ jobs:
         with:
           node-version: "20"
 
-      - name: Sync www/index.html & Configure Auto-Update Repo
+      - name: Prepare Electron Project & Sync Root index.html
         shell: pwsh
         run: |
+          if (!(Test-Path "electron") -and (Test-Path "MahaIndustriesERP-GitHub-APK-EXE.zip")) {
+            Write-Host "Extracting electron/ from MahaIndustriesERP-GitHub-APK-EXE.zip..."
+            Expand-Archive -Path "MahaIndustriesERP-GitHub-APK-EXE.zip" -DestinationPath "_zip_tmp" -Force
+            Copy-Item -Path "_zip_tmp/electron" -Destination "electron" -Recurse -Force
+            Remove-Item -Path "_zip_tmp" -Recurse -Force
+          }
           New-Item -ItemType Directory -Force -Path electron/www | Out-Null
-          Copy-Item -Path www/* -Destination electron/www/ -Recurse -Force
+          if (Test-Path "index.html") {
+            Copy-Item -Path "index.html" -Destination "electron/www/index.html" -Force
+          } elseif (Test-Path "www/index.html") {
+            Copy-Item -Path "www/index.html" -Destination "electron/www/index.html" -Force
+          } else {
+            Write-Error "index.html not found in repository root!"
+            exit 1
+          }
           $repoFull = "${{ github.repository }}"
           $parts = $repoFull.Split("/")
           $owner = $parts[0]
@@ -185,7 +209,7 @@ jobs:
           tag_name: v1.0.${{ github.run_number }}
           name: MahaIndustries ERP v1.0.${{ github.run_number }} (Signed APK + Windows EXE)
           body: |
-            Automatic build triggered from `www/index.html` update.
-            - **Android Signed Release APK:** `MahaIndustriesERP-signed-release.apk` (Installed APK will auto-notify and update!)
-            - **Windows Installer EXE:** `MahaIndustriesERP-Setup-1.0.${{ github.run_number }}.exe` (Installed PC EXE will auto-update via `latest.yml`!)
+            Automatic build triggered from root `index.html` update.
+            - **Android Signed Release APK:** `MahaIndustriesERP-signed-release.apk`
+            - **Windows Installer EXE:** `MahaIndustriesERP-Setup-1.0.${{ github.run_number }}.exe`
           files: release-files/*
