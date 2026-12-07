@@ -28,6 +28,10 @@ jobs:
             echo "Extracting android/ from MahaIndustriesERP-GitHub-APK-EXE.zip..."
             unzip -qo MahaIndustriesERP-GitHub-APK-EXE.zip "android/*"
           fi
+          if ! grep -q "kotlin-bom" android/app/build.gradle; then
+            sed -i 's/dependencies {/dependencies {\n    implementation(platform("org.jetbrains.kotlin:kotlin-bom:1.8.22"))/' android/app/build.gradle
+          fi
+          sed -i '/android.enableJetifier=true/d' android/gradle.properties || true
           mkdir -p android/app/src/main/assets/www
           if [ -f index.html ]; then
             cp -f index.html android/app/src/main/assets/www/index.html
