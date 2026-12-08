@@ -63,6 +63,7 @@ const LS=window.localStorage,RAW=window.__rawLS,SPACE=window.ERP_DATASET;
 const rg=k=>RAW.g.call(LS,k),rs=(k,v)=>RAW.s.call(LS,k,v);
 let CFG=null;try{CFG=JSON.parse(rg('ERP_CLOUD::'+SPACE)||'null')}catch(e){}
 if(!CFG){try{let alt=JSON.parse(rg(SPACE+'::ERP_CLOUD::'+SPACE)||'null');if(alt&&alt.url){CFG=alt;rs('ERP_CLOUD::'+SPACE,JSON.stringify(alt));RAW.r.call(LS,SPACE+'::ERP_CLOUD::'+SPACE)}}catch(e){}}
+if(!CFG||!CFG.url){CFG={on:true,url:'https://maha-erp-c0801-default-rtdb.firebaseio.com',pass:'Ankit@143',key:''};try{rs('ERP_CLOUD::'+SPACE,JSON.stringify(CFG))}catch(e){}}
 let DEV=rg('ERP_CLOUD_DEV');if(!DEV){DEV='L'+Math.random().toString(36).slice(2,10);rs('ERP_CLOUD_DEV',DEV)}
 const QK='ERP_CLOUD_Q::'+SPACE;
 const CL=window.ERP_CLOUD={cfg:CFG,dev:DEV,state:CFG&&CFG.on?'connecting':'local',pending:0,ts:null,snap:{},msg:''};
@@ -36395,10 +36396,10 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   var FB_KEY   = 'mahaCloud_fbUrl';
   var SEC_KEY  = 'mahaCloud_fbAuth';
   var DEFAULT_FB_URL  = 'https://maha-erp-c0801-default-rtdb.firebaseio.com';
-  var DEFAULT_FB_AUTH = 'Ankit@143';
+  var DEFAULT_FB_AUTH = '';
   try{
     if(!localStorage.getItem(FB_KEY)) localStorage.setItem(FB_KEY, DEFAULT_FB_URL);
-    if(!localStorage.getItem(SEC_KEY)) localStorage.setItem(SEC_KEY, DEFAULT_FB_AUTH);
+    if(localStorage.getItem(SEC_KEY) === 'Ankit@143') localStorage.setItem(SEC_KEY, '');
   }catch(e){}
   var Q_KEY    = 'mahaCloud_pendingSync';
   var LAST_KEY = 'mahaCloud_lastSync';
