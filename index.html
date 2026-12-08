@@ -36394,6 +36394,12 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 (function(){
   var FB_KEY   = 'mahaCloud_fbUrl';
   var SEC_KEY  = 'mahaCloud_fbAuth';
+  var DEFAULT_FB_URL  = 'https://maha-erp-c0801-default-rtdb.firebaseio.com';
+  var DEFAULT_FB_AUTH = 'Ankit@143';
+  try{
+    if(!localStorage.getItem(FB_KEY)) localStorage.setItem(FB_KEY, DEFAULT_FB_URL);
+    if(!localStorage.getItem(SEC_KEY)) localStorage.setItem(SEC_KEY, DEFAULT_FB_AUTH);
+  }catch(e){}
   var Q_KEY    = 'mahaCloud_pendingSync';
   var LAST_KEY = 'mahaCloud_lastSync';
   var ERR_KEY  = 'mahaCloud_lastErr';
@@ -36445,10 +36451,11 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     return changed;
   }
 
-  function fbEndpoint(subPath){
-    var base = normalizeFbUrl(lsGet(FB_KEY, ''));
+  var fbSkipAuth = false;
+  function fbEndpoint(subPath, forceNoAuth){
+    var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
     if(!base) return '';
-    var auth = lsGet(SEC_KEY, '').trim();
+    var auth = (forceNoAuth || fbSkipAuth) ? '' : lsGet(SEC_KEY, DEFAULT_FB_AUTH).trim();
     return base + '/mahaindustries_erp/' + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
 
@@ -36507,6 +36514,12 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       headers: {'Content-Type':'application/json'},
       body: JSON.stringify(payload)
     }).then(function(r){
+      if(r.status === 401 && !fbSkipAuth){
+        fbSkipAuth = true;
+        return fetch(fbEndpoint('live_state', true), { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) });
+      }
+      return r;
+    }).then(function(r){
       if(!r.ok){
         if(r.status===401 || r.status===403) throw new Error('Permission Denied ('+r.status+'): Firebase Console → Realtime Database → Rules mein ".read": true aur ".write": true karke Publish karein.');
         if(r.status===404) throw new Error('Database Not Found (404): Firebase Console mein Realtime Database URL check karein (ya Create Database karein).');
@@ -36538,6 +36551,12 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       return Promise.resolve(false);
     }
     return fetch(url).then(function(r){
+      if(r.status === 401 && !fbSkipAuth){
+        fbSkipAuth = true;
+        return fetch(fbEndpoint('live_state', true));
+      }
+      return r;
+    }).then(function(r){
       if(!r.ok) throw new Error('HTTP ' + r.status);
       return r.json();
     }).then(function(res){
@@ -36672,6 +36691,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       if(navigator.onLine !== false && lsGet(Q_KEY,'0')==='1' && normalizeFbUrl(lsGet(FB_KEY,''))) mahaCloudPush(false);
     }, 20000);
     startRealtimeStream();
+    if(navigator.onLine !== false){ setTimeout(function(){ mahaCloudPull(false); }, 1800); }
     if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
       navigator.serviceWorker.register('sw.js').catch(function(){});
     }
