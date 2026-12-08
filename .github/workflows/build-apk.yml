@@ -190,15 +190,18 @@ jobs:
   publish-release:
     name: Publish GitHub Release (Triggers Auto-Update on Installed APK & EXE)
     needs: [ build-signed-apk, build-windows-exe ]
+    if: always() && (needs.build-signed-apk.result == 'success' || needs.build-windows-exe.result == 'success')
     runs-on: ubuntu-latest
     steps:
       - name: Download APK Artifact
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: signed-apk-dist
           path: release-files
 
       - name: Download Windows EXE Artifact
+        continue-on-error: true
         uses: actions/download-artifact@v4
         with:
           name: windows-exe-dist
