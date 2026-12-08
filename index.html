@@ -39309,7 +39309,10 @@ html.maha-skin-rosegold .btn.primary{background:linear-gradient(135deg,#b76e79,#
         var apkAsset = (rel.assets || []).find(function(a){ return /\.apk$/i.test(a.name || ''); });
         var dlUrl = apkAsset ? apkAsset.browser_download_url : (rel.html_url || '');
         lsS('lastUpdCheck', nowStr() + ' (' + tag + ')');
-        if(tag && tag !== APP_VERSION && dlUrl){
+        var isApk = !!(window.AndroidDownloader || window.AndroidPdfViewer);
+        var seenTag = lsG('seenUpdTag', '');
+        if(tag && tag !== APP_VERSION && dlUrl && (!silent || (!isApk && tag !== seenTag))){
+          lsS('seenUpdTag', tag);
           var b = document.getElementById('mahaUpdBanner');
           var t = document.getElementById('mahaUpdTxt');
           var l = document.getElementById('mahaUpdLink');
