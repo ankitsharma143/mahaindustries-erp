@@ -5,6 +5,7 @@ on:
     branches: [ main, master ]
     paths:
       - 'index.html'
+      - 'Index.html'
       - 'MahaIndustriesERP-GitHub-APK-EXE.zip'
       - 'android/**'
       - 'electron/**'
@@ -33,8 +34,16 @@ jobs:
           fi
           sed -i '/android.enableJetifier=true/d' android/gradle.properties || true
           mkdir -p android/app/src/main/assets/www
-          if [ -f index.html ]; then
+          if [ -f Index.html ] && [ -f index.html ]; then
+            if [ Index.html -nt index.html ]; then
+              cp -f Index.html android/app/src/main/assets/www/index.html
+            else
+              cp -f index.html android/app/src/main/assets/www/index.html
+            fi
+          elif [ -f index.html ]; then
             cp -f index.html android/app/src/main/assets/www/index.html
+          elif [ -f Index.html ]; then
+            cp -f Index.html android/app/src/main/assets/www/index.html
           elif [ -f www/index.html ]; then
             cp -f www/index.html android/app/src/main/assets/www/index.html
           else
@@ -146,8 +155,16 @@ jobs:
             Remove-Item -Path "_zip_tmp" -Recurse -Force
           }
           New-Item -ItemType Directory -Force -Path electron/www | Out-Null
-          if (Test-Path "index.html") {
+          if ((Test-Path "Index.html") -and (Test-Path "index.html")) {
+            if ((Get-Item "Index.html").LastWriteTime -gt (Get-Item "index.html").LastWriteTime) {
+              Copy-Item -Path "Index.html" -Destination "electron/www/index.html" -Force
+            } else {
+              Copy-Item -Path "index.html" -Destination "electron/www/index.html" -Force
+            }
+          } elseif (Test-Path "index.html") {
             Copy-Item -Path "index.html" -Destination "electron/www/index.html" -Force
+          } elseif (Test-Path "Index.html") {
+            Copy-Item -Path "Index.html" -Destination "electron/www/index.html" -Force
           } elseif (Test-Path "www/index.html") {
             Copy-Item -Path "www/index.html" -Destination "electron/www/index.html" -Force
           } else {
