@@ -356,7 +356,7 @@ function load(){let D=CL.rpcSync('erp_pull',{p_secret:CFG.pass,p_space:SPACE}),m
  Object.keys(rec).forEach(k=>{let a=rec[k].sort((p,q)=>(Number(p.p)||0)-(Number(q.p)||0));map.set(k,{v:JSON.stringify(a.map(x=>x.d)),rows:a})});
  return {map,ts:D.ts}}
 const HK='ERP_CLOUD_PREP::'+SPACE,CRm=CL.g.call(LS,'erpMode')==='CR',BK=(CRm?'CR::':'')+'erpC5__blankDone';
-const isPrepFlag=k=>/^(CR::)?erpC5__(blankDone|crBlank|crDemo\d*|hrInCR|hrNavFix\d*|replSvcMig|hsnCleared|stockRecon\d*|pbomOwn\d*)$/.test(String(k));
+const isPrepFlag=k=>/^(CR::)?(erpC5__|erpC5_demo|erpC5_lvEmpDemo|erpC5_tallyDemo|erpC5_diesDemo|erpC5_gstDemo|erpC5_stockRecon|erpC5_hsnCleared|erpC5_cnMig|erpC5_gstlMig|erpC5_mstMig|erpC5_rrApplied|erpC5_storeDiff|erpC5_tdsSvc)/.test(String(k));
 CL.side=k=>!CL.isLocal(k)&&(CRm?/^CR::/.test(k):!/^CR::/.test(k));
 const held=k=>CL.hold&&CL.side(k)&&!isPrepFlag(k);
 try{
@@ -377,6 +377,16 @@ try{
 }catch(e){CL.state=e&&e.net?'offline':'error';CL.err=e&&e.message||String(e);
  if(CL.g.call(LS,BK)==null){CL.hold=1;rs(HK,'1')}
  CL.snap={};CL.offlineBoot=1;setTimeout(flush,5000)}
+/* Guarantee demo seeders NEVER fire after ERP_CLOUD sync on any fresh or reset company */
+try{
+ CL.quiet(()=>{
+  var _dFlags=['erpC5__blankDone','erpC5__crBlank','erpC5__crDemo1','erpC5__crDemo2','erpC5__crDemo3','erpC5__crDemo4','erpC5__crEbDemo1','erpC5__crNavCopy','erpC5__hrNavFix1','erpC5__hrInCR','erpC5_lvEmpDemo1','erpC5__lvGallaDemo1','erpC5__ownBank1','erpC5__lvAttDemo1','erpC5_tallyDemo1','erpC5_diesDemo1','erpC5_demoTds1','erpC5_demoTds2','erpC5_demoDS1','erpC5_gstDemo1','erpC5_stockRecon2','erpC5_hsnCleared','erpC5__pbomOwn1','erpC5__replSvcMig','erpC5__vModeFix1','erpC5__alSeed1','erpC5__attClear214','erpC5__badItems1','erpC5__badItems2','erpC5__clrPurge1','erpC5__crGstDel1','erpC5__jvCashRef1','erpC5__lvEditEmp','erpC5__piGrnAuto1','erpC5__sbomGone1','erpC5__siLink1','erpC5__ti142fix216','erpC5__tiFix2','erpC5__vehFix1','erpC5_cnMig1','erpC5_demoBrand1','erpC5_demoBrand2','erpC5_demoCN1','erpC5_demoCash1','erpC5_demoCons1','erpC5_demoCons2','erpC5_demoFill1','erpC5_demoFill2','erpC5_demoFill3','erpC5_demoGE2','erpC5_demoGuard1','erpC5_demoPB1','erpC5_demoPE1','erpC5_demoPI','erpC5_demoPI2','erpC5_demoPP3','erpC5_demoPP4','erpC5_demoPP5','erpC5_demoPR1','erpC5_demoPR3','erpC5_demoPR5','erpC5_demoPR5_x','erpC5_demoPlastic1','erpC5_demoPlastic2','erpC5_demoPlastic3','erpC5_demoRawShort','erpC5_demoRawShort2','erpC5_demoRecon','erpC5_demoSOpp1','erpC5_demoSfg1','erpC5_demoTypes1','erpC5_gstlMig1','erpC5_mstMig1','erpC5_rrApplied','erpC5_rrApplied2','erpC5_storeDiff1','erpC5_tdsSvc1'];
+  _dFlags.forEach(function(fk){
+   if(!CL.g.call(LS,fk))CL.s.call(LS,fk,'1');
+   if(!CL.g.call(LS,'CR::'+fk))CL.s.call(LS,'CR::'+fk,'1');
+  });
+ });
+}catch(e){}
 })();
 </script>
 <script id="mahaIdbAndDialogBoot">
@@ -42308,6 +42318,8 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
       if(bs && c.phone) bs.textContent = 'ERP • Ph: ' + c.phone;
       var sn = document.querySelector('.side-name b');
       if(sn && c.name) sn.textContent = c.name;
+      var ecSub = document.querySelector('.maha-exec-hd small');
+      if(ecSub && c.name) ecSub.textContent = c.name + ' • Live Business Snapshot';
       if(c.name) document.title = c.name + ' — Complete ERP System';
       updateTopbarPill();
     }catch(e){}
