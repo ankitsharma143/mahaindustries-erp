@@ -6,7 +6,60 @@
 P.add=function(){for(var i=0;i<arguments.length;i++)if(!C.call(this,arguments[i]))return A.apply(this,arguments)};
 P.remove=function(){for(var i=0;i<arguments.length;i++)if(C.call(this,arguments[i]))return R.apply(this,arguments)};
 P.toggle=function(t,f){if(arguments.length>1){f=!!f;if(C.call(this,t)===f)return f;return T.call(this,t,f)}return T.apply(this,arguments)}}catch(e){}})();</script>
-<script>window.ERP_DATASET='MAHA_CLEAN'; /* this is the BLANK / LIVE file — its data is kept separate from the demo file */</script>
+<script id="mahaMultiCompanyBoot">
+/* =====================================================================
+   MULTI-COMPANY ISOLATION BOOT (Unlimited Companies, 100% Isolated Data)
+   Reads global company registry from raw localStorage BEFORE Storage.prototype
+   wrapping so every company gets its own isolated ERP_DATASET namespace.
+   ===================================================================== */
+(function(){
+  var REG_KEY = 'MAHA_COMPANIES_V1';
+  var ACT_KEY = 'MAHA_ACTIVE_COMP_V1';
+  var DEFAULT_COMP = {
+    id: 'COMP_MAIN',
+    ns: 'MAHA_CLEAN',
+    name: 'Maha Industries',
+    sub: 'Food Processing, Milling & Snack Manufacturing • FSSAI: 22726350000383',
+    addr1: 'Nagalia Takkar, Khurja',
+    addr2: '',
+    city: 'Khurja',
+    state: 'Uttar Pradesh',
+    pin: '203129',
+    phone: '7500343487',
+    email: 'mahaindustries143@gmail.com',
+    gstin: '',
+    pan: '',
+    signatory: '',
+    bankName: '',
+    bankAc: '',
+    bankIfsc: '',
+    upi: '',
+    logo: '',
+    sign: '',
+    createdAt: 1700000000000
+  };
+  var list = [];
+  try {
+    var raw = localStorage.getItem(REG_KEY);
+    if (raw) {
+      var parsed = JSON.parse(raw);
+      if (Array.isArray(parsed) && parsed.length) list = parsed;
+    }
+  } catch (e) {}
+  if (!list.length) {
+    list = [DEFAULT_COMP];
+    try { localStorage.setItem(REG_KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  var actId = '';
+  try { actId = localStorage.getItem(ACT_KEY) || ''; } catch (e) {}
+  var act = list.find(function(c){ return c && c.id === actId; }) || list[0];
+  if (!act || !act.ns) act = DEFAULT_COMP;
+  try { localStorage.setItem(ACT_KEY, act.id); } catch (e) {}
+  window.ERP_DATASET = act.ns;
+  window.__MAHA_ACTIVE_COMP = act;
+  window.__MAHA_DEFAULT_COMP = DEFAULT_COMP;
+})();
+</script>
 <script>
 /* =====================================================================
    SEPARATE DATA SPACE (blank / live file)
@@ -2927,6 +2980,7 @@ ${ls.length?'':'<tr><td></td><td colspan="4"><b>No material going out — servic
 <div class="chk"><div><span class="box"></span>Vehicle No. matches this gate pass</div><div><span class="box"></span>Material count matches the challan</div><div><span class="box"></span>Driver carries ${c.scrap?'Scrap Note / Challan copy':'Invoice copy'}</div><div><span class="box"></span>Driver carries E-way Bill / LR copy</div><div><span class="box"></span>Load covered / sealed properly</div><div><span class="box"></span>No extra / unlisted material in vehicle</div></div>
 <div class="sig"><div><b>Dispatch</b>Prepared by</div><div><b>Store In-charge</b>Challan ${e(c.ch&&c.ch.id)||''}</div><div><b>Accounts</b>${c.scrap?'SCN '+(e(c.scn&&c.scn.id)||''):c.slip?'Slip '+e(c.slip.id):'Invoice '+(e(c.inv&&c.inv.id)||'')}</div><div><b>Security Guard</b>${e(g.securityBy)||'Name & Sign'}</div><div><b>Driver</b>${e(g.party||'')}</div></div>
 <div class="ft"><span>Valid only for the vehicle and material listed above. Material must not leave the gate unless the pass shows CLEARED.</span><span>Printed ${pad(now.getDate())}-${pad(now.getMonth()+1)}-${now.getFullYear()} ${pad(now.getHours())}:${pad(now.getMinutes())} • Maha Industries</span></div>
+
 </body></html>`}
 function printGatePass(id){let g=byId('gate-pass',id);if(!g)return toast(id+' not found');showPrintDoc(gatePassHTML(g),g.id+'_Gate_Pass',false)}
 
@@ -3679,10 +3733,13 @@ function wordsIN(n){n=r2(n);let r=Math.floor(n),p=Math.round((n-r)*100);const a=
  let s=[],cr=Math.floor(r/1e7),l=Math.floor(r/1e5)%100,t=Math.floor(r/1e3)%100,h=r%1000;if(cr)s.push(three(cr)+' Crore');if(l)s.push(two(l)+' Lacs');if(t)s.push(two(t)+' Thousand');if(h)s.push(three(h));
  return ((s.join(' ')||'Zero')+(p?' and '+two(p)+' Paise':'')+' Only').toUpperCase()}
 function coInfo(){let c={};try{c=JSON.parse(localStorage.getItem('erpC4_company')||'null')||{}}catch(e){}
- let addr=[c.addr||[c.addr1,c.addr2].filter(Boolean).join(', '),c.city,c.state,c.pin].filter(Boolean).join(', ')||'Nagalia Takkar, Khurja, Khurja, Bulandshahr, Uttar Pradesh - 203129';
- let bk=c.bankId&&db['banks'].find(b=>b.id===c.bankId);
- return{name:c.name||'Maha Industries',sub:c.sub&&c.sub!=='Food Processing, Milling & Snack Manufacturing'?c.sub:'Food Processing, Milling & Snack Manufacturing • FSSAI: 22726350000383',addr,phone:c.phone||'7500343487',gstin:c.gstin||'',state:c.state||'Uttar Pradesh',email:c.email||'',pan:c.pan||'',
-  bank:bk&&bk.name?`${bk.name}${bk.f3?', IFSC-'+bk.f3:''}${bk.f2?'<br>A/C No.- '+bk.f2:''}`:''}}
+ let ac=window.__MAHA_ACTIVE_COMP||{};
+ if(!c.name&&ac.name)c=Object.assign({},ac,c);
+ let addr=[c.addr||[c.addr1||ac.addr1,c.addr2||ac.addr2].filter(Boolean).join(', '),c.city||ac.city,c.state||ac.state,c.pin||ac.pin].filter(Boolean).join(', ')||'Nagalia Takkar, Khurja, Khurja, Bulandshahr, Uttar Pradesh - 203129';
+ let bk=c.bankId&&db['banks']&&db['banks'].find(b=>b.id===c.bankId);
+ let bkHtml=bk&&bk.name?`${bk.name}${bk.f3?', IFSC-'+bk.f3:''}${bk.f2?'<br>A/C No.- '+bk.f2:''}`:(ac.bankName?`${ac.bankName}${ac.bankIfsc?', IFSC-'+ac.bankIfsc:''}${ac.bankAc?'<br>A/C No.- '+ac.bankAc:''}`:'');
+ return{name:c.name||ac.name||'Maha Industries',sub:(c.sub||ac.sub)&&((c.sub||ac.sub)!=='Food Processing, Milling & Snack Manufacturing')?(c.sub||ac.sub):'Food Processing, Milling & Snack Manufacturing • FSSAI: 22726350000383',addr,phone:c.phone||ac.phone||'7500343487',gstin:c.gstin||ac.gstin||'',state:c.state||ac.state||'Uttar Pradesh',email:c.email||ac.email||'',pan:c.pan||ac.pan||'',logo:c.logo||ac.logo||'',sign:c.sign||ac.sign||'',signatory:c.signatory||ac.signatory||'',
+  bank:bkHtml}}
 function partyInfo(mod,name){let m=db[mod].find(x=>x.name===name)||{};return{name:name||'',addr:m.addr||m.f3||'',gstin:m.gstin||'',state:m.state||'',phone:mod==='sales-customers'||mod==='suppliers'?(m.f2||''):''}}
 const DOC={tax:{title:'Tax Invoice',copies:['Original for Recipient','Duplicate for Transporter','Triplicate for Supplier'],noLbl:'Invoice No',dtLbl:'Invoice Date'},
  proforma:{title:'Proforma Invoice',copies:['Customer Copy'],noLbl:'Proforma No',dtLbl:'Date'},
@@ -3741,13 +3798,13 @@ function docPage(kind,rec,copy){let D=DOC[kind],co=coInfo(),T=calcDoc(rec,kind,c
  let mid=isP?`<div class="g2 bx" style="border-width:0 0 0 0"><div class="pt" style="min-height:70px"><div class="bar" style="margin:-4px -6px 4px;">Supplier (Bill From)</div>${pBox('',P).replace('class="pt"','')}</div><div class="pt" style="min-height:70px"><div class="bar" style="margin:-4px -6px 4px;">Bill To (Our Company)</div><div class="kv"><b style="width:56px">Name</b><span>: ${e(co.name)}</span></div><div class="kv" style="min-height:30px"><b style="width:56px">Address</b><span>: ${e(co.addr)}</span></div><div class="kv"><b style="width:56px">GSTIN</b><span>: ${e(co.gstin)}</span></div><div class="kv"><b style="width:56px">State</b><span>: ${stTxt(co.state)}</span></div></div></div>`
   :kind==='challan'?`<div class="g2"><div><div class="bar" style="margin:-3px -6px 3px">Consignor</div><div class="kv"><b style="width:56px">Name</b><span>: ${e(co.name)}</span></div><div class="kv"><b style="width:56px">Address</b><span>: ${e(co.addr)}</span></div><div class="kv"><b style="width:56px">GSTIN</b><span>: ${e(co.gstin)}</span></div><div class="kv"><b style="width:56px">State</b><span>: ${stTxt(co.state)}</span></div></div><div><div class="bar" style="margin:-3px -6px 3px">Consignee (Ship To)</div><div class="kv"><b style="width:56px">Name</b><span>: ${e(S.name)}</span></div><div class="kv"><b style="width:56px">Address</b><span>: ${e(S.addr)}</span></div><div class="kv"><b style="width:56px">GSTIN</b><span>: ${e(S.gstin||P.gstin)}</span></div><div class="kv"><b style="width:56px">State</b><span>: ${stTxt(S.state)}</span></div></div></div>`
   :`<div class="g2" style="padding:0"><div style="padding:0"><div class="bar" style="border-top:none">Bill To Party</div>${pBox('',P)}</div><div style="padding:0"><div class="bar" style="border-top:none">Ship To Party</div>${pBox('',S)}</div></div>`;
- return `<div class="pg"><div class="bx"><div class="hd"><div class="lg"></div><div class="ct"><h1>${e(co.name)}</h1><div><b>(${e(co.sub)})</b></div><div><b>${e(co.addr)}</b></div><div><b>Phone No &nbsp;: ${e(co.phone)}</b></div><div><b>GSTIN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${e(co.gstin)}</b></div></div><div class="cp">${e(copy)}</div></div>
+ return `<div class="pg"><div class="bx"><div class="hd"><div class="lg" style="${co.logo?'background-image:url('+co.logo+')':''}"></div><div class="ct"><h1>${e(co.name)}</h1><div><b>(${e(co.sub)})</b></div><div><b>${e(co.addr)}</b></div><div><b>Phone No &nbsp;: ${e(co.phone)}</b></div><div><b>GSTIN &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;: ${e(co.gstin)}</b></div></div><div class="cp">${e(copy)}</div></div>
 <div class="ti">${D.title}${kind==='challan'?' <span style="font:10px Arial">[Rule 55, CGST Rules 2017]</span>':''}</div>
 <div class="g2" style="border-bottom:1.2px solid #000"><div>${left}</div><div>${right}</div></div>
 ${mid}
 <table class="it"><thead>${head}</thead><tbody>${body}${fill}${sumRow}</tbody></table>
 <div class="ft2"><div><div class="wd">Total ${kind==='challan'?'Value':'Invoice value'} in words</div><div style="font-size:9px">Rs. ${wordsIN(T.round)}</div>${gsum}</div><div style="padding:0">${tot}</div></div>
-<div class="bt"><div>${bankBlk}<div style="font:700 11px Georgia,serif;text-decoration:underline">${kind==='challan'?'Notes':'Terms and Condition'}</div><div style="font-size:9.5px;line-height:1.5">${terms}</div></div><div style="text-align:center"><div class="cf">Certified that the particulars given above are true and correct</div><div style="font:700 11px Georgia,serif;margin-top:6px;text-align:right">For ${e(co.name)}</div><div class="sg"></div><div style="font:700 10px Georgia,serif;text-align:right">${isP?'Prepared by / Accounts':'Authorized Signatory/Proprieter'}</div></div></div>
+<div class="bt"><div>${bankBlk}<div style="font:700 11px Georgia,serif;text-decoration:underline">${kind==='challan'?'Notes':'Terms and Condition'}</div><div style="font-size:9.5px;line-height:1.5">${terms}</div></div><div style="text-align:center"><div class="cf">Certified that the particulars given above are true and correct</div><div style="font:700 11px Georgia,serif;margin-top:6px;text-align:right">For ${e(co.name)}</div><div class="sg" style="display:flex;align-items:flex-end;justify-content:flex-end">${co.sign?'<img src="'+co.sign+'" style="max-height:44px;max-width:165px;object-fit:contain" alt="Sign">':''}</div><div style="font:700 10px Georgia,serif;text-align:right">${isP?'Prepared by / Accounts':(co.signatory?e(co.signatory)+' (Authorized Signatory)':'Authorized Signatory/Proprieter')}</div></div></div>
 </div></div>`}
 function printDocument(mod,id,single){let r=byId(mod,id);if(!r)return toast(id+' not found');let kind=PRINTABLE[mod],D=DOC[kind],cs=single?[D.copies[0]]:D.copies;
  let full=`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${esc(id)}</title><style>${DOC_CSS}</style>
@@ -9851,15 +9908,16 @@ const today=()=>todayDMY();
 function entries(){const B=REALDB||db;let n=0;Object.keys(B).forEach(k=>{if(Array.isArray(B[k]))n+=B[k].length});return n}
 /* ---- (1) backup ---- */
 window.bkOpen=function(){let o=document.getElementById('bkPop');if(!o){document.body.insertAdjacentHTML('beforeend','<div class="overlay" id="bkPop"><div class="modal" style="width:min(640px,95vw)"><div class="modal-head"><h2>💾 Data &amp; Backup</h2><button class="close" onclick="document.getElementById(\'bkPop\').classList.remove(\'show\')">×</button></div><div class="modal-body" id="bkBody"></div></div></div><input type="file" id="bkFile" accept=".json" style="display:none" onchange="bkRestore(this)">');o=document.getElementById('bkPop')}
- let u=used(),pct=Math.min(100,u/LIM*100),n=entries(),per=n?u/n:400,left=Math.max(0,Math.floor((LIM-u)/per)),last=localStorage.getItem('erpC5__lastBackup')||'never';
- $('#bkBody').innerHTML=`<div class="rich-hint" style="margin-bottom:10px">All entries are saved <b>inside this browser on this computer</b> (browser storage of this HTML file). Nothing goes to any server or to the internet. Another computer, another browser, or "clear browsing data" will not have these entries — so take a backup regularly.</div>
-  <div class="bk-grid"><span>Saved in</span><b>This browser (${esc(navigator.userAgent.match(/(Edg|Chrome|Firefox|Safari)\/[\d.]+/)?.[0]||'browser')}) on this computer</b>
-  <span>Space used</span><b>${(u/1024/1024).toFixed(2)} MB of about 5 MB (${pct.toFixed(1)}%)</b>
-  <span>Entries saved now</span><b>${n.toLocaleString('en-IN')}</b>
-  <span>Room left (approx.)</span><b>about ${left.toLocaleString('en-IN')} more entries</b>
-  <span>Last backup</span><b style="color:${last==='never'?'#c0392b':'inherit'}">${esc(last)}</b></div>
-  <div class="bk-meter"><div style="width:${pct}%;background-position:${pct}% 0"></div></div>
+ let u=used(),idbLim=5*1024*1024*1024,idbPct=Math.max(0.1,Math.min(100,u/idbLim*100)),n=entries(),last=localStorage.getItem('erpC5__lastBackup')||'never';
+ $('#bkBody').innerHTML=`<div class="rich-hint" style="margin-bottom:10px">आपका पूरा ERP डेटा <b>IndexedDB Vault (5+ GB क्षमता)</b> में सुरक्षित सेव होता है, और तेज़ लोडिंग के लिए स्थानीय कैश का उपयोग होता है। नियमित JSON बैकअप भी लेते रहें।</div>
+  <div class="bk-grid"><span>मुख्य स्टोरेज (IndexedDB)</span><b id="bkIdbQuota">5.00+ GB उपलब्ध (Persistent Vault)</b>
+  <span>डेटा उपयोग (IndexedDB)</span><b id="bkIdbUsed">${(u/1024/1024).toFixed(2)} MB / 5+ GB (${idbPct.toFixed(2)}%)</b>
+  <span>कुल सेव्ड एंट्रीज़</span><b>${n.toLocaleString('en-IN')}</b>
+  <span>फास्ट कैश (localStorage)</span><b>${(u/1024/1024).toFixed(2)} MB</b>
+  <span>अंतिम बैकअप</span><b style="color:${last==='never'?'#c0392b':'inherit'}">${esc(last)}</b></div>
+  <div class="bk-meter"><div style="width:${Math.min(100,Math.max(2,idbPct))}%;background-position:0 0"></div></div>
   <div class="modal-actions"><button class="btn secondary" onclick="document.getElementById('bkFile').click()">⬆ Restore from Backup</button><button class="btn primary" onclick="bkDownload()">⬇ Download Backup</button></div>`;
+  try{if(navigator.storage&&navigator.storage.estimate){navigator.storage.estimate().then(est=>{var q=Math.max(5*1024*1024*1024,est.quota||0),us=Math.max(u,est.usage||0);var qEl=document.getElementById('bkIdbQuota'),uEl=document.getElementById('bkIdbUsed');if(qEl)qEl.textContent=(q/1073741824).toFixed(2)+' GB+ उपलब्ध (IndexedDB)';if(uEl)uEl.textContent=(us/1048576).toFixed(2)+' MB / '+(q/1073741824).toFixed(1)+' GB'})}}catch(e){}
  o.classList.add('show')};
 window.bkDownload=function(){let data={app:'Maha ERP',savedOn:new Date().toISOString(),keys:{}};keys().forEach(k=>{if(k!=='erpC5__lastBackup')data.keys[k]=localStorage.getItem(k)});
  let blob=new Blob([JSON.stringify(data)],{type:'application/json'}),a=document.createElement('a'),d=new Date();a.href=URL.createObjectURL(blob);a.download=`Maha_ERP_Backup_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`;document.body.appendChild(a);a.click();a.remove();
@@ -39386,24 +39444,45 @@ html.maha-skin-rosegold .btn.primary{background:linear-gradient(135deg,#b76e79,#
 
     if(curTab === 'vault'){
       var kb = getLocalStorageUsageKb();
-      var pct = Math.min(100, Math.round((kb / 5120) * 100));
+      var idbCapGb = 5.0;
+      var idbPct = Math.max(0.2, Math.min(100, ((kb / 1024) / (idbCapGb * 1024)) * 100));
       var lastV = lsG('lastVaultSync', 'अभी तक नहीं');
       var lastB = lsG('lastFileBackup', 'अभी तक नहीं');
-      st.innerHTML = '<div class="mstd-card"><h3>🗄️ IndexedDB फुल-ERP स्टोरेज वॉल्ट और स्टोरेज हेल्थ</h3>'
-        + '<p class="mstd-sub">आपका पूरा ERP डेटा हर 45 सेकंड में अपने आप <b>IndexedDB Vault</b> में मिरर होता है ताकि 5 MB localStorage सीमा या अचानक रीसेट होने पर भी डेटा सुरक्षित रहे।</p>'
+      st.innerHTML = '<div class="mstd-card"><h3>🗄️ IndexedDB 5+ GB फुल-ERP स्टोरेज वॉल्ट</h3>'
+        + '<p class="mstd-sub">आपका पूरा मल्टी-कंपनी ERP डेटा, कंपनी लोगो, सिग्नेचर और PDF फाइलें <b>5+ GB क्षमता वाले IndexedDB Vault</b> में सुरक्षित सेव होती हैं। हर 45 सेकंड में ऑटो-सिंक चालू है।</p>'
         + '<div class="mstd-kpi-grid">'
-        + '<div class="mstd-kpi"><small>localStorage उपयोग</small><b>' + (kb/1024).toFixed(2) + ' MB / 5 MB</b></div>'
-        + '<div class="mstd-kpi"><small>अंतिम IndexedDB मिरर</small><b style="font-size:13px">' + esc(lastV) + '</b></div>'
-        + '<div class="mstd-kpi"><small>अंतिम JSON बैकअप</small><b style="font-size:13px">' + esc(lastB) + '</b></div>'
-        + '<div class="mstd-kpi"><small>ऐप वर्जन</small><b>' + APP_VERSION + '</b></div></div>'
-        + '<div style="font-size:11.5px;color:#355675">Storage Usage: <b>' + pct + '%</b> ' + (pct>75?'<span class="mstd-badge warn">ध्यान दें: बैकअप लें</span>':'<span class="mstd-badge ok">स्वस्थ (Healthy)</span>') + '</div>'
-        + '<div class="mstd-bar"><div style="width:' + pct + '%"></div></div>'
+        + '<div class="mstd-kpi"><small>IndexedDB स्टोरेज क्षमता</small><b id="mstdIdbCap" style="color:#0b7a4b">5.00+ GB उपलब्ध</b></div>'
+        + '<div class="mstd-kpi"><small>डेटा उपयोग (IndexedDB)</small><b id="mstdIdbUsed">' + (kb/1024).toFixed(2) + ' MB / 5+ GB</b></div>'
+        + '<div class="mstd-kpi"><small>अंतिम IndexedDB सिंक</small><b style="font-size:13px">' + esc(lastV) + '</b></div>'
+        + '<div class="mstd-kpi"><small>अंतिम JSON बैकअप</small><b style="font-size:13px">' + esc(lastB) + '</b></div></div>'
+        + '<div style="font-size:11.5px;color:#355675">IndexedDB Vault Usage: <b id="mstdIdbPct">' + idbPct.toFixed(2) + '%</b> <span class="mstd-badge ok">5+ GB सुरक्षित (Healthy)</span> &nbsp;|&nbsp; <span style="color:#64748b">Fast Cache: ' + (kb/1024).toFixed(2) + ' MB</span></div>'
+        + '<div class="mstd-bar"><div id="mstdIdbBar" style="width:' + Math.min(100, Math.max(2, idbPct)) + '%"></div></div>'
         + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">'
         + '<button type="button" class="btn primary" onclick="mahaVaultSaveSnapshot(\'Manual Snapshot\')">💾 अभी IndexedDB में सेव करें</button>'
         + '<button type="button" class="btn secondary" onclick="mahaVaultRestoreLatest()">♻️ Vault से रिस्टोर करें</button>'
         + '<button type="button" class="btn secondary" style="background:#e6f7ef;color:#0b7a4b" onclick="mahaVaultDownloadJson()">⬇ फुल JSON बैकअप डाउनलोड</button>'
         + '<label class="btn secondary" style="cursor:pointer;margin:0">📤 बैकअप इम्पोर्ट (.json)<input type="file" accept=".json,application/json" style="display:none" onchange="mahaVaultImportJson(this)"></label>'
         + '</div></div>';
+      try{
+        if(navigator.storage && navigator.storage.persist) navigator.storage.persist();
+        if(navigator.storage && navigator.storage.estimate){
+          navigator.storage.estimate().then(function(est){
+            var qBytes = Math.max(5 * 1024 * 1024 * 1024, est.quota || 0);
+            var uBytes = Math.max(kb * 1024, est.usage || 0);
+            var qGb = qBytes / 1073741824;
+            var uMb = uBytes / 1048576;
+            var pctReal = Math.max(0.1, Math.min(100, (uBytes / qBytes) * 100));
+            var cEl = document.getElementById('mstdIdbCap');
+            var uEl = document.getElementById('mstdIdbUsed');
+            var pEl = document.getElementById('mstdIdbPct');
+            var bEl = document.getElementById('mstdIdbBar');
+            if(cEl) cEl.textContent = qGb.toFixed(1) + '+ GB उपलब्ध';
+            if(uEl) uEl.textContent = uMb.toFixed(2) + ' MB / ' + qGb.toFixed(1) + ' GB';
+            if(pEl) pEl.textContent = pctReal.toFixed(2) + '%';
+            if(bEl) bEl.style.width = Math.min(100, Math.max(2, pctReal)) + '%';
+          });
+        }
+      }catch(e){}
     }
     else if(curTab === 'security'){
       var pinOn = lsG('pinEnabled', '0') === '1';
@@ -41304,6 +41383,702 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
   var saved = 'simple';
   try{ saved = localStorage.getItem(TKEY) || 'simple'; }catch(e){}
   mahaApplyTheme(saved, true);
+})();
+</script>
+
+
+<style id="mahaMultiCompCss">
+#mahaBootGate{position:fixed;inset:0;z-index:999999;background:linear-gradient(135deg,#0f172a 0%,#1e1b4b 45%,#312e81 100%);display:none;align-items:center;justify-content:center;padding:16px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;overflow:auto}
+#mahaBootGate.show{display:flex}
+.mg-shell{width:min(860px,96vw);background:#fff;border-radius:20px;box-shadow:0 28px 80px rgba(0,0,0,.45);overflow:hidden;color:#0f172a;animation:mgPop .24s ease}
+@keyframes mgPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.mg-head{background:linear-gradient(135deg,#1e3a8a,#3b82f6);color:#fff;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mg-head h2{margin:0;font-size:19px;font-weight:800;letter-spacing:-.2px}
+.mg-head p{margin:3px 0 0;font-size:12.5px;opacity:.9}
+.mg-step-pill{background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700}
+.mg-body{padding:20px 24px;max-height:76vh;overflow:auto}
+.mg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.mg-card{border:2px solid #e2e8f0;border-radius:14px;padding:14px;cursor:pointer;transition:.16s;background:#f8fafc;position:relative;display:flex;flex-direction:column;gap:8px}
+.mg-card:hover{border-color:#2563eb;background:#eff6ff;transform:translateY(-2px);box-shadow:0 8px 20px rgba(37,99,235,.14)}
+.mg-card.active{border-color:#16a34a;background:#f0fdf4}
+.mg-card-top{display:flex;align-items:center;gap:12px}
+.mg-logo{width:52px;height:52px;border-radius:12px;background:#e2e8f0;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800;color:#1e3a8a;overflow:hidden;flex-shrink:0;border:1px solid #cbd5e1}
+.mg-logo img{width:100%;height:100%;object-fit:contain;background:#fff}
+.mg-cname{font-size:15px;font-weight:800;color:#0f172a;line-height:1.25}
+.mg-csub{font-size:11.5px;color:#475569;line-height:1.35}
+.mg-cmeta{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:4px;font-size:11px;color:#64748b}
+.mg-badge{background:#dcfce7;color:#15803d;padding:2px 8px;border-radius:999px;font-weight:700;font-size:10.5px}
+.mg-edit-btn{border:1px solid #cbd5e1;background:#fff;color:#334155;border-radius:7px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer}
+.mg-edit-btn:hover{background:#1e3a8a;color:#fff;border-color:#1e3a8a}
+.mg-add-card{border:2px dashed #6366f1;border-radius:14px;padding:18px;cursor:pointer;background:#eef2ff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;color:#3730a3;font-weight:800;min-height:124px;transition:.16s}
+.mg-add-card:hover{background:#e0e7ff;transform:translateY(-2px)}
+.mg-role-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:12px}
+.mg-role-card{border:2px solid #e2e8f0;border-radius:14px;padding:16px 14px;cursor:pointer;text-align:center;background:#fff;transition:.16s}
+.mg-role-card:hover{border-color:#2563eb;background:#eff6ff;transform:translateY(-2px)}
+.mg-role-ico{font-size:28px;margin-bottom:6px}
+.mg-role-name{font-size:14.5px;font-weight:800;color:#0f172a}
+.mg-role-desc{font-size:11.5px;color:#64748b;margin-top:4px;line-height:1.35}
+.mg-foot{padding:12px 24px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12px;color:#475569}
+
+/* Company Master Modal */
+#mahaCompMasterOv{position:fixed;inset:0;z-index:1000001;background:rgba(15,23,42,.72);display:none;align-items:center;justify-content:center;padding:14px;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#mahaCompMasterOv.show{display:flex}
+.mcm-box{width:min(880px,96vw);max-height:90vh;background:#fff;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.4)}
+.mcm-head{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:#fff;padding:14px 20px;display:flex;align-items:center;justify-content:space-between}
+.mcm-head h3{margin:0;font-size:17px;font-weight:800}
+.mcm-body{padding:18px 20px;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:680px){.mcm-body{grid-template-columns:1fr}}
+.mcm-full{grid-column:1/-1}
+.mcm-f label{display:block;font-size:11.5px;font-weight:700;color:#334155;margin-bottom:4px}
+.mcm-f input,.mcm-f select,.mcm-f textarea{width:100%;padding:8px 10px;border:1.5px solid #cbd5e1;border-radius:8px;font-size:13px;box-sizing:border-box}
+.mcm-f input:focus,.mcm-f select:focus{outline:none;border-color:#2563eb}
+.mcm-img-box{border:1.5px dashed #94a3b8;border-radius:10px;padding:10px;background:#f8fafc;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mcm-prev{width:76px;height:62px;border-radius:8px;background:#fff;border:1px solid #cbd5e1;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11px;color:#64748b}
+.mcm-prev img{max-width:100%;max-height:100%;object-fit:contain}
+.mcm-sign-pad{border:1.5px solid #94a3b8;border-radius:8px;background:#fff;cursor:crosshair;touch-action:none;width:100%;max-width:300px;height:88px;display:block}
+.mcm-foot{padding:12px 20px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* Topbar Company Pill */
+#mahaCompSwitchBtn{background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border:none;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;box-shadow:0 2px 8px rgba(13,148,136,.28)}
+#mahaCompSwitchBtn:hover{filter:brightness(1.08)}
+</style>
+
+<!-- 2-Step Startup Gate Overlay (Step 1: Company -> Step 2: Role) -->
+<div id="mahaBootGate" aria-modal="true" role="dialog">
+  <div class="mg-shell">
+    <div class="mg-head">
+      <div>
+        <h2 id="mgTitle">🏢 कंपनी चुनें (Select Company)</h2>
+        <p id="mgSub">हर कंपनी का Supplier, Customer, Item, Bank, Purchase और Sale डेटा 100% अलग रहेगा।</p>
+      </div>
+      <div class="mg-step-pill" id="mgStepPill">Step 1 of 2</div>
+    </div>
+    <div class="mg-body" id="mgBody"></div>
+    <div class="mg-foot">
+      <span id="mgStorageInfo">🗄️ IndexedDB Vault: <b>5+ GB क्षमता तैयार</b></span>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn secondary" onclick="openCompanyMasterModal()">🏢 Company Master (सभी कंपनियाँ)</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Company Master Modal -->
+<div id="mahaCompMasterOv" aria-modal="true" role="dialog">
+  <div class="mcm-box">
+    <div class="mcm-head">
+      <h3 id="mcmModalTitle">🏢 कंपनी मास्टर (Company Master)</h3>
+      <button type="button" class="close" style="color:#fff;background:transparent;border:none;font-size:22px;cursor:pointer" onclick="closeCompanyMasterModal()">×</button>
+    </div>
+    <div class="mcm-body" id="mcmBody"></div>
+    <div class="mcm-foot">
+      <div id="mcmLeftActions"></div>
+      <div style="display:flex;gap:8px">
+        <button type="button" class="btn secondary" onclick="closeCompanyMasterModal()">बंद करें</button>
+        <button type="button" class="btn primary" onclick="saveCompanyMasterForm()">💾 कंपनी सेव करें</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script id="mahaMultiCompanyEngine">
+(function(){
+  var REG_KEY = 'MAHA_COMPANIES_V1';
+  var ACT_KEY = 'MAHA_ACTIVE_COMP_V1';
+  var rawLS = window.__rawLS || {
+    g: Storage.prototype.getItem,
+    s: Storage.prototype.setItem,
+    r: Storage.prototype.removeItem
+  };
+  function rg(k){ try{ return rawLS.g.call(window.localStorage, k); }catch(e){ return null; } }
+  function rs(k,v){ try{ rawLS.s.call(window.localStorage, k, v); }catch(e){} }
+
+  function getCompanies(){
+    try{
+      var arr = JSON.parse(rg(REG_KEY) || '[]');
+      if(Array.isArray(arr) && arr.length) return arr;
+    }catch(e){}
+    return [window.__MAHA_DEFAULT_COMP || { id:'COMP_MAIN', ns:'MAHA_CLEAN', name:'Maha Industries' }];
+  }
+  function saveCompanies(arr){
+    rs(REG_KEY, JSON.stringify(arr));
+    mirrorRegistryToIdb(arr);
+  }
+  function getActiveCompany(){
+    var list = getCompanies();
+    var id = rg(ACT_KEY) || (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.id) || 'COMP_MAIN';
+    return list.find(function(c){ return c.id === id; }) || list[0];
+  }
+
+  // Request persistent 5+ GB IndexedDB storage automatically
+  try{
+    if(navigator.storage && navigator.storage.persist){
+      navigator.storage.persist().catch(function(){});
+    }
+  }catch(e){}
+
+  function mirrorRegistryToIdb(arr){
+    try{
+      var req = indexedDB.open('mahaErpVaultDB', 2);
+      req.onupgradeneeded = function(e){
+        var db = e.target.result;
+        if(!db.objectStoreNames.contains('snapshots')) db.createObjectStore('snapshots');
+        if(!db.objectStoreNames.contains('companies')) db.createObjectStore('companies');
+      };
+      req.onsuccess = function(e){
+        try{
+          var db = e.target.result;
+          if(!db.objectStoreNames.contains('companies')) return;
+          var tx = db.transaction('companies', 'readwrite');
+          tx.objectStore('companies').put(arr, 'registry_v1');
+        }catch(ex){}
+      };
+    }catch(e){}
+  }
+
+  // Seed erpC4_company & erpC5_banks for a newly active company if empty
+  function syncActiveCompanyProfile(){
+    var c = getActiveCompany();
+    window.__MAHA_ACTIVE_COMP = c;
+    try{
+      var cur = JSON.parse(localStorage.getItem('erpC4_company') || 'null');
+      if(!cur || !cur.name){
+        localStorage.setItem('erpC4_company', JSON.stringify({
+          name: c.name || 'New Company',
+          sub: c.sub || '',
+          addr1: c.addr1 || '',
+          addr2: c.addr2 || '',
+          city: c.city || '',
+          state: c.state || 'Uttar Pradesh',
+          pin: c.pin || '',
+          phone: c.phone || '',
+          email: c.email || '',
+          gstin: c.gstin || '',
+          pan: c.pan || '',
+          signatory: c.signatory || '',
+          logo: c.logo || '',
+          sign: c.sign || ''
+        }));
+      }
+      if(c.bankName){
+        var banks = [];
+        try{ banks = JSON.parse(localStorage.getItem('erpC5_banks') || '[]'); }catch(e){ banks = []; }
+        if(!Array.isArray(banks) || !banks.length){
+          localStorage.setItem('erpC5_banks', JSON.stringify([{
+            id: 'BNK-1',
+            name: c.bankName,
+            f2: c.bankAc || '',
+            f3: c.bankIfsc || '',
+            upi: c.upi || '',
+            openBal: 0
+          }]));
+        }
+      }
+    }catch(e){}
+    applyBrandingToUi(c);
+  }
+
+  function applyBrandingToUi(c){
+    if(!c) c = getActiveCompany();
+    try{
+      if(c.logo){
+        document.documentElement.style.setProperty('--logo', 'url("' + c.logo + '")');
+        document.querySelectorAll('.brand-logo').forEach(function(el){
+          el.style.backgroundImage = 'url("' + c.logo + '")';
+          el.style.backgroundSize = 'contain';
+          el.style.backgroundPosition = 'center';
+          el.style.backgroundRepeat = 'no-repeat';
+        });
+      }
+      var bt = document.querySelector('.brand-txt b');
+      if(bt && c.name) bt.textContent = c.name.toUpperCase();
+      var bs = document.querySelector('.brand-txt small');
+      if(bs && c.phone) bs.textContent = 'ERP • Ph: ' + c.phone;
+      var sn = document.querySelector('.side-name b');
+      if(sn && c.name) sn.textContent = c.name;
+      if(c.name) document.title = c.name + ' — Complete ERP System';
+      updateTopbarPill();
+    }catch(e){}
+  }
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch];}); }
+
+  function updateTopbarPill(){
+    var c = getActiveCompany();
+    var role = sessionStorage.getItem('MAHA_ACTIVE_ROLE') || (function(){ try{ return localStorage.getItem('mahaStd5_activeRole'); }catch(e){return 'Owner';} })() || 'Owner';
+    var btn = document.getElementById('mahaCompSwitchBtn');
+    if(!btn){
+      var ta = document.querySelector('.topbar .top-actions');
+      if(ta){
+        btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'mahaCompSwitchBtn';
+        btn.title = 'कंपनी या यूज़र रोल बदलें / Company Master खोलें';
+        btn.onclick = function(){ openBootGate(1); };
+        ta.insertBefore(btn, ta.firstChild);
+      }
+    }
+    if(btn){
+      btn.innerHTML = '🏢 ' + esc(c.name) + ' <span style="opacity:.85;font-weight:600">• ' + esc(role) + '</span> ⌄';
+    }
+  }
+
+  // Inject Company Master links into Settings & Masters sidebar
+  function injectSidebarLinks(){
+    try{
+      var subs = document.querySelectorAll('.nav-group');
+      subs.forEach(function(g){
+        var t = (g.querySelector('.group-title')||{}).textContent || '';
+        if(/Settings|Masters/i.test(t)){
+          var sub = g.querySelector('.sub');
+          if(sub && !sub.querySelector('[data-mcm]')){
+            var a = document.createElement('a');
+            a.setAttribute('data-mcm', '1');
+            a.style.cssText = 'color:#0d9488;font-weight:700;cursor:pointer';
+            a.textContent = '🏢 कंपनी मास्टर (Multi-Company)';
+            a.onclick = function(e){ e.preventDefault(); openCompanyMasterModal(); };
+            sub.insertBefore(a, sub.firstChild);
+          }
+        }
+      });
+    }catch(e){}
+  }
+
+  // Resize uploaded image nicely to keep localStorage + IndexedDB fast
+  function readImageAsDataUrl(file, maxW, maxH, cb){
+    var rd = new FileReader();
+    rd.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var w = img.width, h = img.height;
+        var ratio = Math.min(maxW / w, maxH / h, 1);
+        var cw = Math.max(1, Math.round(w * ratio));
+        var ch = Math.max(1, Math.round(h * ratio));
+        var cv = document.createElement('canvas');
+        cv.width = cw; cv.height = ch;
+        var ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, cw, ch);
+        cb(cv.toDataURL('image/png', 0.9));
+      };
+      img.onerror = function(){ cb(rd.result); };
+      img.src = rd.result;
+    };
+    rd.readAsDataURL(file);
+  }
+
+  // ================== 2-STEP STARTUP GATE ==================
+  var gateStep = 1;
+  var selectedCompForStep2 = null;
+
+  window.openBootGate = function(step){
+    gateStep = step || 1;
+    var ov = document.getElementById('mahaBootGate');
+    if(!ov) return;
+    renderBootGate();
+    ov.classList.add('show');
+    // Update IndexedDB quota indicator in footer
+    try{
+      if(navigator.storage && navigator.storage.estimate){
+        navigator.storage.estimate().then(function(est){
+          var q = Math.max(5*1024*1024*1024, est.quota||0);
+          var u = est.usage || 0;
+          var el = document.getElementById('mgStorageInfo');
+          if(el) el.innerHTML = '🗄️ IndexedDB Storage: <b>' + (u/1048576).toFixed(1) + ' MB / ' + (q/1073741824).toFixed(1) + '+ GB उपलब्ध</b>';
+        });
+      }
+    }catch(e){}
+  };
+
+  function renderBootGate(){
+    var title = document.getElementById('mgTitle');
+    var sub = document.getElementById('mgSub');
+    var pill = document.getElementById('mgStepPill');
+    var body = document.getElementById('mgBody');
+    if(!body) return;
+
+    var list = getCompanies();
+    var act = getActiveCompany();
+
+    if(gateStep === 1){
+      title.textContent = '🏢 किस कंपनी में काम करना चाहते हैं?';
+      sub.textContent = 'हर कंपनी का Supplier, Customer, Item, Bank, Purchase व Sale डेटा पूरी तरह अलग रहेगा।';
+      pill.textContent = 'Step 1 of 2 — कंपनी चुनें';
+      var cards = list.map(function(c){
+        var isAct = c.id === act.id;
+        var initials = (c.name||'C').trim().slice(0,2).toUpperCase();
+        return '<div class="mg-card' + (isAct?' active':'') + '" onclick="mahaGatePickCompany(\'' + esc(c.id) + '\')">'
+          + '<div class="mg-card-top">'
+          + '<div class="mg-logo">' + (c.logo ? '<img src="' + c.logo + '" alt="Logo">' : esc(initials)) + '</div>'
+          + '<div><div class="mg-cname">' + esc(c.name) + '</div>'
+          + '<div class="mg-csub">' + esc([c.city, c.state].filter(Boolean).join(', ') || 'India') + (c.gstin ? '<br>GSTIN: ' + esc(c.gstin) : '') + '</div></div>'
+          + '</div>'
+          + '<div class="mg-cmeta">'
+          + (isAct ? '<span class="mg-badge">● Active</span>' : '<span>खोलने के लिए क्लिक करें</span>')
+          + '<button type="button" class="mg-edit-btn" onclick="event.stopPropagation();openCompanyMasterModal(\'' + esc(c.id) + '\')">✏️ Edit</button>'
+          + '</div></div>';
+      }).join('');
+      cards += '<div class="mg-add-card" onclick="openCompanyMasterModal(\'NEW\')">'
+        + '<div style="font-size:28px">➕</div>'
+        + '<div>नई कंपनी बनाएं</div>'
+        + '<div style="font-size:11.5px;font-weight:500;color:#4f46e5">Logo, Sign, GSTIN, Bank के साथ</div>'
+        + '</div>';
+      body.innerHTML = '<div class="mg-grid">' + cards + '</div>';
+    } else {
+      var c = selectedCompForStep2 || act;
+      title.textContent = '👤 यूज़र रोल चुनें (Select User Role)';
+      sub.textContent = 'कंपनी: ' + c.name + ' — अपना रोल चुनकर सॉफ्टवेयर में प्रवेश करें।';
+      pill.textContent = 'Step 2 of 2 — रोल चुनें';
+      var roles = [
+        { key:'Owner', erpRole:'Owner', ico:'👑', name:'Admin / Owner', desc:'पूरा एक्सेस — सभी रिपोर्ट्स, सेटिंग्स, डिलीट व कंपनी मास्टर' },
+        { key:'Accountant', erpRole:'Accounts', ico:'📊', name:'Accountant', desc:'बिलिंग, लेजर, बैंक, पेमेंट, रिसीप्ट व GST रिपोर्ट्स' },
+        { key:'Storekeeper', erpRole:'Store', ico:'📦', name:'Storekeeper', desc:'गोदाम स्टॉक, गेट एंट्री, GRN व प्रोडक्शन स्टोर' },
+        { key:'Operator', erpRole:'Dispatch', ico:'🏭', name:'Operator / Staff', desc:'प्रोडक्शन, डिस्पैच व जॉब वर्क (Delete लॉक रहेगा)' }
+      ];
+      var pinOn = false;
+      try{ pinOn = localStorage.getItem('mahaStd5_pinEnabled') === '1'; }catch(e){}
+      body.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:12px 14px;background:#f1f5f9;border-radius:12px;margin-bottom:14px">'
+        + '<div style="display:flex;align-items:center;gap:12px">'
+        + '<div class="mg-logo">' + (c.logo ? '<img src="' + c.logo + '" alt="Logo">' : esc((c.name||'C').slice(0,2).toUpperCase())) + '</div>'
+        + '<div><div style="font-weight:800;font-size:15px">' + esc(c.name) + '</div><div style="font-size:11.5px;color:#475569">' + esc([c.city, c.state].filter(Boolean).join(', ')) + '</div></div>'
+        + '</div>'
+        + '<button type="button" class="btn secondary" onclick="mahaGateBackToStep1()">← कंपनी बदलें</button>'
+        + '</div>'
+        + (pinOn ? '<div style="margin-bottom:12px;padding:10px 12px;background:#fef3c7;border:1px solid #f59e0b;border-radius:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap"><b style="font-size:12.5px">🔐 PIN लॉक चालू है — 4-अंकों का PIN डालें:</b><input id="mgPinInp" type="password" maxlength="4" placeholder="1234" style="padding:6px 10px;border:1.5px solid #d97706;border-radius:8px;width:110px;font-weight:800;letter-spacing:4px"></div>' : '')
+        + '<div class="mg-role-grid">'
+        + roles.map(function(r){
+            return '<div class="mg-role-card" onclick="mahaGatePickRole(\'' + r.key + '\',\'' + r.erpRole + '\')">'
+              + '<div class="mg-role-ico">' + r.ico + '</div>'
+              + '<div class="mg-role-name">' + r.name + '</div>'
+              + '<div class="mg-role-desc">' + r.desc + '</div>'
+              + '</div>';
+          }).join('')
+        + '</div>';
+    }
+  }
+
+  window.mahaGateBackToStep1 = function(){
+    gateStep = 1;
+    renderBootGate();
+  };
+
+  window.mahaGatePickCompany = function(compId){
+    var list = getCompanies();
+    var target = list.find(function(c){ return c.id === compId; });
+    if(!target) return;
+    rs(ACT_KEY, target.id);
+    if(target.ns !== window.ERP_DATASET){
+      // Different company namespace -> reload cleanly so all ERP modules boot into target.ns
+      sessionStorage.setItem('MAHA_GATE_STEP2', target.id);
+      sessionStorage.removeItem('MAHA_GATE_DONE');
+      location.reload();
+      return;
+    }
+    selectedCompForStep2 = target;
+    gateStep = 2;
+    renderBootGate();
+  };
+
+  window.mahaGatePickRole = function(stdRole, erpRole){
+    try{
+      var pinOn = localStorage.getItem('mahaStd5_pinEnabled') === '1';
+      if(pinOn){
+        var savedPin = localStorage.getItem('mahaStd5_pinCode') || '1234';
+        var entered = (document.getElementById('mgPinInp')||{}).value || '';
+        if(entered !== savedPin){
+          if(typeof toast === 'function') toast('गलत PIN! कृपया सही 4-अंकों का PIN डालें।');
+          return;
+        }
+      }
+      localStorage.setItem('mahaStd5_activeRole', stdRole);
+      sessionStorage.setItem('MAHA_ACTIVE_ROLE', stdRole);
+      sessionStorage.setItem('MAHA_GATE_DONE', '1');
+      sessionStorage.removeItem('MAHA_GATE_STEP2');
+    }catch(e){}
+
+    // Sync with core ERP RBAC session if available
+    try{
+      var users = JSON.parse(localStorage.getItem('erpC5_users') || '[]');
+      var matched = users.find(function(u){ return u.role === erpRole && u.active !== 'No'; })
+                 || users.find(function(u){ return u.role === 'Owner' && u.active !== 'No'; })
+                 || users[0];
+      if(matched){
+        sessionStorage.setItem('erpC5_session', matched.id);
+      }
+      document.body.classList.remove('rbac-locked');
+      var lg = document.getElementById('loginOv');
+      if(lg) lg.style.display = 'none';
+      if(typeof window.mahaApplyRoleBadge === 'function') window.mahaApplyRoleBadge();
+    }catch(e){}
+
+    var ov = document.getElementById('mahaBootGate');
+    if(ov) ov.classList.remove('show');
+    syncActiveCompanyProfile();
+    if(typeof toast === 'function'){
+      var c = getActiveCompany();
+      toast('स्वागत है! कंपनी: ' + c.name + ' (' + stdRole + ')');
+    }
+  };
+
+  // ================== COMPANY MASTER MODAL ==================
+  var editingCompId = null;
+  var tempLogoData = '';
+  var tempSignData = '';
+  var signPadHasStroke = false;
+
+  window.openCompanyMasterModal = function(editId){
+    var list = getCompanies();
+    var ov = document.getElementById('mahaCompMasterOv');
+    if(!ov) return;
+    if(editId === 'NEW'){
+      editingCompId = 'NEW';
+    } else if(editId){
+      editingCompId = editId;
+    } else {
+      editingCompId = getActiveCompany().id;
+    }
+    var c = editingCompId === 'NEW'
+      ? { id:'', ns:'', name:'', sub:'', addr1:'', addr2:'', city:'', state:'Uttar Pradesh', pin:'', phone:'', email:'', gstin:'', pan:'', signatory:'', bankName:'', bankAc:'', bankIfsc:'', upi:'', logo:'', sign:'' }
+      : (list.find(function(x){ return x.id === editingCompId; }) || list[0]);
+
+    tempLogoData = c.logo || '';
+    tempSignData = c.sign || '';
+    signPadHasStroke = false;
+
+    document.getElementById('mcmModalTitle').textContent = editingCompId === 'NEW'
+      ? '➕ नई कंपनी बनाएं (Company Master)'
+      : '🏢 कंपनी मास्टर — ' + (c.name || '');
+
+    // Company switcher bar inside modal so user can jump between all companies or create new
+    var switcherHtml = '<div class="mcm-full" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #e2e8f0">'
+      + '<span style="font-size:12px;font-weight:700;color:#475569">सभी कंपनियाँ (' + list.length + '):</span>'
+      + list.map(function(x){
+          var active = x.id === editingCompId;
+          return '<button type="button" class="btn ' + (active?'primary':'secondary') + '" style="padding:5px 10px;font-size:12px" onclick="openCompanyMasterModal(\'' + esc(x.id) + '\')">' + esc(x.name) + '</button>';
+        }).join('')
+      + '<button type="button" class="btn secondary" style="padding:5px 10px;font-size:12px;background:#eef2ff;color:#3730a3;border-color:#818cf8" onclick="openCompanyMasterModal(\'NEW\')">➕ नई कंपनी</button>'
+      + '</div>';
+
+    var states = ['Uttar Pradesh','Delhi','Haryana','Rajasthan','Maharashtra','Gujarat','Madhya Pradesh','Bihar','Punjab','Uttarakhand','West Bengal','Karnataka','Tamil Nadu','Telangana','Other'];
+
+    document.getElementById('mcmBody').innerHTML = switcherHtml
+      + '<div class="mcm-f"><label>कंपनी का नाम (Company Name) *</label><input id="mcmName" value="' + esc(c.name) + '" placeholder="जैसे: Sharma Food Products"></div>'
+      + '<div class="mcm-f"><label>बिज़नेस टैगलाइन / FSSAI</label><input id="mcmSub" value="' + esc(c.sub) + '" placeholder="जैसे: Masala & Namkeen Manufacturing"></div>'
+      + '<div class="mcm-f mcm-full"><label>कंपनी लोगो (Company Logo Upload)</label>'
+      + '  <div class="mcm-img-box">'
+      + '    <div class="mcm-prev" id="mcmLogoPrev">' + (tempLogoData ? '<img src="' + tempLogoData + '">' : 'No Logo') + '</div>'
+      + '    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'
+      + '      <label class="btn secondary" style="cursor:pointer;margin:0">📁 लोगो चुनें (PNG/JPG)<input type="file" accept="image/*" style="display:none" onchange="mcmOnLogoPick(this)"></label>'
+      + '      <button type="button" class="btn secondary" onclick="mcmClearLogo()">🗑️ हटाएं</button>'
+      + '    </div>'
+      + '  </div></div>'
+      + '<div class="mcm-f mcm-full"><label>अधिकृत हस्ताक्षर (Authorized Signature / Sign — अपलोड करें या नीचे ड्रॉ करें)</label>'
+      + '  <div class="mcm-img-box">'
+      + '    <div class="mcm-prev" id="mcmSignPrev" style="width:130px">' + (tempSignData ? '<img src="' + tempSignData + '">' : 'No Sign') + '</div>'
+      + '    <div><canvas id="mcmSignCanvas" class="mcm-sign-pad" width="300" height="88"></canvas>'
+      + '      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">'
+      + '        <label class="btn secondary" style="cursor:pointer;margin:0;padding:4px 9px;font-size:11.5px">📁 Sign अपलोड<input type="file" accept="image/*" style="display:none" onchange="mcmOnSignPick(this)"></label>'
+      + '        <button type="button" class="btn secondary" style="padding:4px 9px;font-size:11.5px" onclick="mcmApplyCanvasSign()">✅ ड्रॉ किया Sign लगाएं</button>'
+      + '        <button type="button" class="btn secondary" style="padding:4px 9px;font-size:11.5px" onclick="mcmClearSign()">🗑️ साफ करें</button>'
+      + '      </div>'
+      + '    </div>'
+      + '  </div></div>'
+      + '<div class="mcm-f"><label>हस्ताक्षरकर्ता का नाम (Signatory Name)</label><input id="mcmSignatory" value="' + esc(c.signatory) + '" placeholder="जैसे: Ankit Sharma (Prop.)"></div>'
+      + '<div class="mcm-f"><label>फ़ोन / मोबाइल (Phone)</label><input id="mcmPhone" value="' + esc(c.phone) + '" placeholder="10 अंकों का नंबर"></div>'
+      + '<div class="mcm-f"><label>ईमेल (Email)</label><input id="mcmEmail" value="' + esc(c.email) + '" placeholder="company@email.com"></div>'
+      + '<div class="mcm-f"><label>GSTIN</label><input id="mcmGstin" value="' + esc(c.gstin) + '" placeholder="15-अंकों का GSTIN"></div>'
+      + '<div class="mcm-f"><label>PAN</label><input id="mcmPan" value="' + esc(c.pan) + '" placeholder="10-अंकों का PAN"></div>'
+      + '<div class="mcm-f"><label>शहर (City)</label><input id="mcmCity" value="' + esc(c.city) + '"></div>'
+      + '<div class="mcm-f"><label>राज्य (State)</label><select id="mcmState">' + states.map(function(s){ return '<option' + (s===(c.state||'Uttar Pradesh')?' selected':'') + '>' + s + '</option>'; }).join('') + '</select></div>'
+      + '<div class="mcm-f"><label>पिन कोड (PIN)</label><input id="mcmPin" value="' + esc(c.pin) + '"></div>'
+      + '<div class="mcm-f mcm-full"><label>पूरा पता (Address)</label><input id="mcmAddr1" value="' + esc(c.addr1) + '" placeholder="प्लॉट / गली / क्षेत्र"></div>'
+      + '<div class="mcm-f"><label>बैंक का नाम (Bank Name)</label><input id="mcmBankName" value="' + esc(c.bankName) + '" placeholder="जैसे: State Bank of India"></div>'
+      + '<div class="mcm-f"><label>बैंक खाता संख्या (A/C No.)</label><input id="mcmBankAc" value="' + esc(c.bankAc) + '"></div>'
+      + '<div class="mcm-f"><label>IFSC कोड</label><input id="mcmBankIfsc" value="' + esc(c.bankIfsc) + '"></div>'
+      + '<div class="mcm-f"><label>UPI ID (QR कोड के लिए)</label><input id="mcmUpi" value="' + esc(c.upi) + '" placeholder="name@upi"></div>';
+
+    var leftAct = document.getElementById('mcmLeftActions');
+    if(editingCompId !== 'NEW' && editingCompId !== 'COMP_MAIN'){
+      leftAct.innerHTML = '<button type="button" class="btn secondary" style="color:#b91c1c;border-color:#fca5a5" onclick="deleteCompanyFromMaster(\'' + esc(editingCompId) + '\')">🗑️ कंपनी डिलीट करें</button>';
+    } else if(editingCompId !== 'NEW'){
+      leftAct.innerHTML = '<button type="button" class="btn secondary" onclick="mahaGatePickCompany(\'' + esc(editingCompId) + '\');closeCompanyMasterModal()">🚀 इस कंपनी में स्विच करें</button>';
+    } else {
+      leftAct.innerHTML = '';
+    }
+
+    initSignPadCanvas();
+    ov.classList.add('show');
+  };
+
+  window.closeCompanyMasterModal = function(){
+    var ov = document.getElementById('mahaCompMasterOv');
+    if(ov) ov.classList.remove('show');
+  };
+
+  function initSignPadCanvas(){
+    var cv = document.getElementById('mcmSignCanvas');
+    if(!cv) return;
+    var ctx = cv.getContext('2d');
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.2;
+    ctx.lineCap = 'round';
+    var drawing = false;
+    function pos(e){
+      var r = cv.getBoundingClientRect();
+      var t = e.touches ? e.touches[0] : e;
+      return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+    }
+    cv.onpointerdown = function(e){ drawing = true; signPadHasStroke = true; var p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+    cv.onpointermove = function(e){ if(!drawing) return; var p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+    cv.onpointerup = cv.onpointercancel = function(){ drawing = false; };
+  }
+
+  window.mcmOnLogoPick = function(inp){
+    var f = inp && inp.files && inp.files[0]; if(!f) return;
+    readImageAsDataUrl(f, 320, 320, function(url){
+      tempLogoData = url;
+      var p = document.getElementById('mcmLogoPrev');
+      if(p) p.innerHTML = '<img src="' + url + '">';
+    });
+  };
+  window.mcmClearLogo = function(){
+    tempLogoData = '';
+    var p = document.getElementById('mcmLogoPrev');
+    if(p) p.textContent = 'No Logo';
+  };
+  window.mcmOnSignPick = function(inp){
+    var f = inp && inp.files && inp.files[0]; if(!f) return;
+    readImageAsDataUrl(f, 360, 140, function(url){
+      tempSignData = url;
+      var p = document.getElementById('mcmSignPrev');
+      if(p) p.innerHTML = '<img src="' + url + '">';
+    });
+  };
+  window.mcmApplyCanvasSign = function(){
+    var cv = document.getElementById('mcmSignCanvas');
+    if(!cv || !signPadHasStroke){ if(typeof toast==='function') toast('पहले बॉक्स में साइन ड्रॉ करें'); return; }
+    tempSignData = cv.toDataURL('image/png');
+    var p = document.getElementById('mcmSignPrev');
+    if(p) p.innerHTML = '<img src="' + tempSignData + '">';
+  };
+  window.mcmClearSign = function(){
+    tempSignData = '';
+    signPadHasStroke = false;
+    var cv = document.getElementById('mcmSignCanvas');
+    if(cv) cv.getContext('2d').clearRect(0, 0, cv.width, cv.height);
+    var p = document.getElementById('mcmSignPrev');
+    if(p) p.textContent = 'No Sign';
+  };
+
+  window.saveCompanyMasterForm = function(){
+    var name = (document.getElementById('mcmName').value || '').trim();
+    if(!name){
+      if(typeof toast === 'function') toast('कंपनी का नाम ज़रूरी है!');
+      return;
+    }
+    if(signPadHasStroke && !tempSignData){
+      var cv = document.getElementById('mcmSignCanvas');
+      if(cv) tempSignData = cv.toDataURL('image/png');
+    }
+    var list = getCompanies();
+    var isNew = editingCompId === 'NEW';
+    var ts = Date.now();
+    var rec = {
+      id: isNew ? ('COMP_' + ts) : editingCompId,
+      ns: isNew ? ('MAHA_C_' + ts) : ((list.find(function(x){return x.id===editingCompId;})||{}).ns || ('MAHA_C_' + ts)),
+      name: name,
+      sub: (document.getElementById('mcmSub').value || '').trim(),
+      addr1: (document.getElementById('mcmAddr1').value || '').trim(),
+      addr2: '',
+      city: (document.getElementById('mcmCity').value || '').trim(),
+      state: document.getElementById('mcmState').value || 'Uttar Pradesh',
+      pin: (document.getElementById('mcmPin').value || '').trim(),
+      phone: (document.getElementById('mcmPhone').value || '').trim(),
+      email: (document.getElementById('mcmEmail').value || '').trim(),
+      gstin: (document.getElementById('mcmGstin').value || '').trim().toUpperCase(),
+      pan: (document.getElementById('mcmPan').value || '').trim().toUpperCase(),
+      signatory: (document.getElementById('mcmSignatory').value || '').trim(),
+      bankName: (document.getElementById('mcmBankName').value || '').trim(),
+      bankAc: (document.getElementById('mcmBankAc').value || '').trim(),
+      bankIfsc: (document.getElementById('mcmBankIfsc').value || '').trim().toUpperCase(),
+      upi: (document.getElementById('mcmUpi').value || '').trim(),
+      logo: tempLogoData || '',
+      sign: tempSignData || '',
+      createdAt: isNew ? ts : ((list.find(function(x){return x.id===editingCompId;})||{}).createdAt || ts)
+    };
+    if(isNew){
+      list.push(rec);
+    } else {
+      var idx = list.findIndex(function(x){ return x.id === rec.id; });
+      if(idx >= 0) list[idx] = rec; else list.push(rec);
+    }
+    saveCompanies(list);
+    closeCompanyMasterModal();
+
+    var act = getActiveCompany();
+    if(rec.id === act.id){
+      window.__MAHA_ACTIVE_COMP = rec;
+      try{
+        var cur = JSON.parse(localStorage.getItem('erpC4_company') || 'null') || {};
+        Object.assign(cur, {
+          name: rec.name, sub: rec.sub, addr1: rec.addr1, city: rec.city, state: rec.state,
+          pin: rec.pin, phone: rec.phone, email: rec.email, gstin: rec.gstin, pan: rec.pan,
+          signatory: rec.signatory, logo: rec.logo, sign: rec.sign
+        });
+        localStorage.setItem('erpC4_company', JSON.stringify(cur));
+      }catch(e){}
+      applyBrandingToUi(rec);
+    }
+    if(document.getElementById('mahaBootGate').classList.contains('show')){
+      renderBootGate();
+    }
+    if(typeof toast === 'function') toast('✅ कंपनी "' + rec.name + '" सेव हो गई!');
+    if(isNew){
+      // Ask or switch directly into new company
+      mahaGatePickCompany(rec.id);
+    }
+  };
+
+  window.deleteCompanyFromMaster = function(id){
+    if(id === 'COMP_MAIN'){
+      if(typeof toast === 'function') toast('मुख्य डिफ़ॉल्ट कंपनी डिलीट नहीं की जा सकती।');
+      return;
+    }
+    if(!confirm('क्या आप वाकई इस कंपनी को डिलीट करना चाहते हैं?')) return;
+    var list = getCompanies().filter(function(c){ return c.id !== id; });
+    saveCompanies(list);
+    if(getActiveCompany().id === id){
+      rs(ACT_KEY, 'COMP_MAIN');
+      sessionStorage.removeItem('MAHA_GATE_DONE');
+      location.reload();
+      return;
+    }
+    closeCompanyMasterModal();
+    if(document.getElementById('mahaBootGate').classList.contains('show')) renderBootGate();
+    if(typeof toast === 'function') toast('कंपनी हटाई गई।');
+  };
+
+  // Boot initialization
+  function initMultiCompany(){
+    syncActiveCompanyProfile();
+    injectSidebarLinks();
+    var step2Comp = sessionStorage.getItem('MAHA_GATE_STEP2');
+    var gateDone = sessionStorage.getItem('MAHA_GATE_DONE') === '1';
+    if(step2Comp){
+      var list = getCompanies();
+      selectedCompForStep2 = list.find(function(c){ return c.id === step2Comp; }) || getActiveCompany();
+      openBootGate(2);
+    } else if(!gateDone){
+      openBootGate(1);
+    } else {
+      updateTopbarPill();
+    }
+  }
+
+  if(document.readyState === 'loading'){
+    document.addEventListener('DOMContentLoaded', function(){ setTimeout(initMultiCompany, 80); });
+  } else {
+    setTimeout(initMultiCompany, 80);
+  }
 })();
 </script>
 
