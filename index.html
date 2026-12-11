@@ -31035,7 +31035,7 @@ function galExportPdf() {
     $('#voiceEntryModal').classList.remove('show');
   };
   window.toggleVoiceListen = function() {
-    if (typeof window.mahaUniversalListen === 'function' && !(window.SpeechRecognition || window.webkitSpeechRecognition)) {
+    if (typeof window.mahaUniversalListen === 'function') {
       window.mahaUniversalListen(function(txt){
         if($('#vcText')) $('#vcText').value = txt;
         parseVoiceCmd(txt);
@@ -32729,6 +32729,8 @@ function galExportPdf() {
         '    private TextToSpeech tts;',
         '    private boolean ttsReady = false;',
         '    private String ttsStatus = "INIT";',
+        '    private String pendingSttLang = null;',
+        '    private PermissionRequest pendingWebPermissionRequest = null;',
         '',
         '    private final ActivityResultLauncher<Intent> sttLauncher =',
         '        registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {',
@@ -32832,7 +32834,14 @@ function galExportPdf() {
         '            @Override',
         '            public void onPermissionRequest(final PermissionRequest request) {',
         '                runOnUiThread(() -> {',
-        '                    try { request.grant(request.getResources()); } catch (Exception ignored) {}',
+        '                    try {',
+        '                        if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {',
+        '                            request.grant(request.getResources());',
+        '                        } else {',
+        '                            pendingWebPermissionRequest = request;',
+        '                            ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.RECORD_AUDIO}, 102);',
+        '                        }',
+        '                    } catch (Exception ignored) {}',
         '                });',
         '            }',
         '            @Override',
@@ -32894,22 +32903,50 @@ function galExportPdf() {
         '        }',
         '    }',
         '',
+        '    private void launchSttIntent(String lang) {',
+        '        try {',
+        '            Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);',
+        '            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);',
+        '            intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, (lang != null && !lang.isEmpty()) ? lang : "hi-IN");',
+        '            intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Maha AI sun rahi hai... Boliye");',
+        '            sttLauncher.launch(intent);',
+        '        } catch (Exception e) {',
+        '            if (webView != null) webView.evaluateJavascript("window.mahaAiSttError && window.mahaAiSttError(\'Google Voice Typing install/enable karein\')", null);',
+        '        }',
+        '    }',
+        '',
+        '    @Override',
+        '    public void onRequestPermissionsResult(int requestCode, String[] permissions, int[] grantResults) {',
+        '        super.onRequestPermissionsResult(requestCode, permissions, grantResults);',
+        '        boolean granted = grantResults != null && grantResults.length > 0 && grantResults[0] == PackageManager.PERMISSION_GRANTED;',
+        '        if (requestCode == 101) {',
+        '            String lang = pendingSttLang;',
+        '            pendingSttLang = null;',
+        '            if (granted) {',
+        '                launchSttIntent(lang);',
+        '            } else if (webView != null) {',
+        '                webView.evaluateJavascript("window.mahaAiSttError && window.mahaAiSttError(\'Microphone permission allow karein\')", null);',
+        '            }',
+        '        } else if (requestCode == 102 && pendingWebPermissionRequest != null) {',
+        '            PermissionRequest req = pendingWebPermissionRequest;',
+        '            pendingWebPermissionRequest = null;',
+        '            try {',
+        '                if (granted) req.grant(req.getResources());',
+        '                else req.deny();',
+        '            } catch (Exception ignored) {}',
+        '        }',
+        '    }',
+        '',
         '    private class AndroidSTTBridge {',
         '        @JavascriptInterface',
         '        public void listen(String lang) {',
         '            runOnUiThread(() -> {',
-        '                try {',
-        '                    if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {',
-        '                        ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.RECORD_AUDIO}, 101);',
-        '                    }',
-        '                    Intent intent = new Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH);',
-        '                    intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM);',
-        '                    intent.putExtra(RecognizerIntent.EXTRA_LANGUAGE, (lang != null && !lang.isEmpty()) ? lang : "hi-IN");',
-        '                    intent.putExtra(RecognizerIntent.EXTRA_PROMPT, "Maha AI sun rahi hai... Boliye");',
-        '                    sttLauncher.launch(intent);',
-        '                } catch (Exception e) {',
-        '                    if (webView != null) webView.evaluateJavascript("window.mahaAiSttError && window.mahaAiSttError(\'Google Voice Typing install/enable karein\')", null);',
+        '                if (ContextCompat.checkSelfPermission(MainActivity.this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {',
+        '                    pendingSttLang = lang;',
+        '                    ActivityCompat.requestPermissions(MainActivity.this, new String[]{Manifest.permission.RECORD_AUDIO}, 101);',
+        '                    return;',
         '                }',
+        '                launchSttIntent(lang);',
         '            });',
         '        }',
         '    }',
@@ -34516,6 +34553,19 @@ html.maha-royal-theme .mai-msg.bot{background:#15233e;border-color:rgba(212,175,
         rec.start();
         activeMediaTimer = setTimeout(function(){ stopMediaRecIfActive(); }, 7000);
       }).catch(function(){
+        focusFallbackKeyboardMic(targetInput);
+      });
+      return;
+    }
+
+    /* Tier 3b: Trigger Mic permission prompt even without Gemini API key */
+    if(!hasKey && navigator.mediaDevices && typeof navigator.mediaDevices.getUserMedia === 'function'){
+      navigator.mediaDevices.getUserMedia({ audio: true }).then(function(stream){
+        try{ stream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+        if(typeof toast === 'function') toast('🎙 Mic permission mil gayi hai! In-app voice recording ke liye Gemini API key dalein ya Keyboard 🎤 use karein.');
+        focusFallbackKeyboardMic(targetInput);
+      }).catch(function(){
+        if(typeof toast === 'function') toast('🎙 Mic permission blocked hai — App Settings mein Microphone Allow karein.');
         focusFallbackKeyboardMic(targetInput);
       });
       return;
@@ -42269,7 +42319,7 @@ html.maha-skin-rosegold .btn.primary{background:linear-gradient(135deg,#b76e79,#
 
   window.mfpStartVoice = function(){
     var stEl = document.getElementById('mfpVoiceSt');
-    if(typeof window.mahaUniversalListen === 'function' && !(window.SpeechRecognition || window.webkitSpeechRecognition)){
+    if(typeof window.mahaUniversalListen === 'function'){
       window.mahaUniversalListen(function(txt){
         var inp = document.getElementById('mfpVoiceTxt'); if(inp) inp.value = txt;
         mfpParseVoice(txt);
