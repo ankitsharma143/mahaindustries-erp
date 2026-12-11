@@ -1530,7 +1530,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-logo" role="img" aria-label="Maha Industries logo"></div><div class="brand-txt"><b>MAHA INDUSTRIES</b><small>ERP • Ph: 7500343487</small></div></div>
 <nav class="nav">
 <a class="nav-item active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</a>
-<div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Sales</a><div class="sub"><a data-ecom="1" onclick="openMahaOnlineSale('dashboard')" style="color:#38bdf8;font-weight:700">🌐 ऑनलाइन सेल (Amazon / Flipkart / Meesho)</a><a data-pro99="1" onclick="openMahaPro99('bom')" style="color:#c084fc;font-weight:700">🏆 99% Pro Hub (BOM / WhatsApp / Bank / e-Way)</a><a data-mod="sales-orders">Sales Orders</a><a data-mod="sales-customers">Customers</a><a data-mod="acc-invoices">Invoices</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-mod="proforma-invoices">Proforma Invoices</a><a data-page="wsp">Wholesale Price List</a><a data-mod="delivery-challan">Delivery Challan</a><a data-mod="returns">Sales Returns</a><a data-mod="customer-ledger">Customer Ledger</a></div></div>
+<div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Sales</a><div class="sub"><a data-ecom="1" onclick="openMahaOnlineSale('dashboard')" style="color:#38bdf8;font-weight:700">🌐 ऑनलाइन सेल (Amazon / Flipkart / Meesho)</a><a data-sprep="1" onclick="openMahaSpecialReports()" style="color:#2dd4bf;font-weight:700">📑 Special Reports (सभी रिपोर्ट्स • Edit / Approve / Disapprove)</a><a data-pro99="1" onclick="openMahaPro99('bom')" style="color:#c084fc;font-weight:700">🏆 100% Pro Hub (BOM / Barcode / Restore / FY)</a><a data-mod="sales-orders">Sales Orders</a><a data-mod="sales-customers">Customers</a><a data-mod="acc-invoices">Invoices</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-mod="proforma-invoices">Proforma Invoices</a><a data-page="wsp">Wholesale Price List</a><a data-mod="delivery-challan">Delivery Challan</a><a data-mod="returns">Sales Returns</a><a data-mod="customer-ledger">Customer Ledger</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Purchase</a><div class="sub"><a data-mod="purchase-orders">Purchase Orders</a><a data-mod="purchase-invoices">Purchase Invoices</a><a data-page="report" data-tab="purreg">Purchase Report</a><a data-page="report" data-tab="recon">Bill / Bilty vs GRN Reconciliation</a><a data-mod="suppliers">Suppliers</a><a data-mod="gate-entry">Gate Entry</a><a data-mod="grn">GRN</a><a data-mod="supplier-ledger">Supplier Ledger</a><a data-dies="hold" onclick="openDies('hold')">Dies with Suppliers</a><a data-plastic="1" onclick="openPlastic()">Plastic Purchase</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">♟</span>Production</a><div class="sub"><a data-mfp="1" onclick="openMahaFoodProd('dashboard')" style="color:#fbbf24;font-weight:700">🏭 स्मार्ट प्रोडक्शन, ठेका व स्टोर (पफ/नमकीन/मसाला)</a><a data-mod="production-plan">Production Plan</a><a data-mod="work-orders">Work Orders</a><a data-mod="production-entry">Production of Finished Good</a><a data-page="bom">BOM (Bill of Materials)</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">⚡</span>महा स्मार्ट टूल्स</a><div class="sub"><a data-page="labelPrint" onclick="goPage('labelPrint')">🏷 A4 स्टिकर / लेबल प्रिंट (FSSAI)</a><a data-page="onlineOrders" onclick="goPage('onlineOrders')">📦 ऑनलाइन ऑर्डर व प्रॉफिट ट्रैकर</a><a data-page="millingCounter" onclick="goPage('millingCounter')">🌾 पिसाई / मिलिंग क्विक काउंटर</a><a data-page="expiryAlerts" onclick="goPage('expiryAlerts')">⏰ एक्सपायरी व लो-स्टॉक अलर्ट्स</a><a data-page="friendsHisab" onclick="goPage('friendsHisab')">🤝 फ्रेंड्स हिसाब / उधार लेजर</a><a data-voice="1" onclick="openVoiceModal()">🎙 वॉइस एंट्री (बोलकर लिखें)</a><a data-upi="1" onclick="openUpiQrModal()">📱 डायनामिक UPI QR कोड</a><a data-page="scheduler" onclick="goPage('scheduler')">📅 EMI, बिल व मेंटेनेंस शेड्यूलर</a><a data-page="rateCredit" onclick="goPage('rateCredit')">🔒 पार्टी रेट कार्ड व क्रेडिट लिमिट</a><a data-page="smartAnalytics" onclick="goPage('smartAnalytics')">📊 स्मार्ट बिज़नेस एनालिटिक्स</a><a data-page="auditBackup" onclick="goPage('auditBackup')">🛡 ऑडिट लॉग व बैकअप वॉल्ट</a><a data-theme-studio="1" onclick="openMahaThemeStudio()">🎨 थीम स्टूडियो (Lavender • Luxury • Simple)</a><a data-std="1" onclick="openMahaStdSuite('vault')">🏆 Enterprise Standard Pro (Vault • PIN • FSSAI • Sync)</a><a data-scan="1" onclick="openBarcodeScanner()">📷 बारकोड / QR स्कैनर</a><a data-mst="qc" onclick="openMahaSmartTool('qc')">🧪 लैब टेस्ट व नमी / क्वालिटी (QC)</a><a data-mst="power" onclick="openMahaSmartTool('power')">⚡ बिजली व मशीन आवर कॉस्टिंग</a><a data-mst="pack" onclick="openMahaSmartTool('pack')">📦 पाउच व कार्टन कैलकुलेटर</a><a data-mst="beat" onclick="openMahaSmartTool('beat')">📍 बीट प्लानर व सेल्समैन ऑर्डर</a><a data-mst="scheme" onclick="openMahaSmartTool('scheme')">🎁 स्कीम व फ्री-सैंपल ट्रैकर</a><a data-mst="catalog" onclick="openMahaSmartTool('catalog')">📄 डिजिटल प्रोडक्ट कैटलॉग</a><a data-mst="mandi" onclick="openMahaSmartTool('mandi')">🌾 मंडी भाव व फसल खरीद</a><a data-mst="kaanta" onclick="openMahaSmartTool('kaanta')">⚖️ धर्मकांटा पर्ची व लोडिंग</a><a data-mst="empty" onclick="openMahaSmartTool('empty')">🔁 खाली बोरी, ड्रम व कैरेट</a><a data-mst="license" onclick="openMahaSmartTool('license')">📜 FSSAI व लाइसेंस वॉल्ट</a></div></div>
@@ -1561,7 +1561,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
       <div><b>Executive Command Center</b><small>MahaIndustries • Live Business Snapshot</small></div>
     </div>
     <div class="meb-actions">
-      <button type="button" class="meb-btn gold" onclick="openMahaOnlineSale('dashboard')" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:#38bdf8">🌐 Online Sale</button><button type="button" class="meb-btn gold" onclick="openMahaPro99('bom')" style="background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:#c084fc">🏆 99% Pro Hub</button><button type="button" class="meb-btn gold" onclick="openMahaPro20()">⚡ Pro 20 Suite</button><button type="button" class="meb-btn gold" onclick="openMahaWaHub()">💬 Udhar Reminder</button>
+      <button type="button" class="meb-btn gold" onclick="openMahaOnlineSale('dashboard')" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:#38bdf8">🌐 Online Sale</button><button type="button" class="meb-btn gold" onclick="openMahaSpecialReports()" style="background:linear-gradient(135deg,#0f766e,#0369a1);color:#fff;border-color:#5eead4">📑 Special Reports</button><button type="button" class="meb-btn gold" onclick="openMahaPro99('bom')" style="background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:#c084fc">🏆 100% Pro Hub</button><button type="button" class="meb-btn gold" onclick="openMahaPro20()">⚡ Pro 20 Suite</button><button type="button" class="meb-btn gold" onclick="openMahaWaHub()">💬 Udhar Reminder</button>
       <button type="button" class="meb-btn" onclick="openMahaBackupHub()">🛡 Backup &amp; Excel</button>
       <button type="button" class="meb-btn" onclick="openMahaCmd()">⌘K Search</button>
       <button type="button" class="meb-btn" onclick="renderMahaExecBar(true)" title="Refresh Live Stats">↻</button>
@@ -46914,7 +46914,7 @@ html.maha-royal-theme .mp99-qr-card{background:linear-gradient(135deg,#0d2a24,#0
   <div class="mp99-shell">
     <div class="mp99-head">
       <div>
-        <h2>🏆 99% Pro Business Hub <span id="mp99CompBadge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700"></span></h2>
+        <h2>🏆 100% Pro Business Hub <span id="mp99CompBadge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700"></span></h2>
         <small>BOM प्रोडक्शन &amp; Food Expiry • WhatsApp + UPI QR • बैंक रिकॉन्सिलिएशन • स्टाफ PIN व ऑडिट लॉग • e-Way Bill &amp; CA पैक</small>
       </div>
       <div style="display:flex;gap:7px;align-items:center">
@@ -46927,6 +46927,9 @@ html.maha-royal-theme .mp99-qr-card{background:linear-gradient(135deg,#0d2a24,#0
       <button type="button" class="mp99-tab" data-t="bankrecon" onclick="mp99SwitchTab('bankrecon')">🏦 बैंक स्टेटमेंट मिलान</button>
       <button type="button" class="mp99-tab" data-t="audit" onclick="mp99SwitchTab('audit')">🛡️ Owner PIN व ऑडिट लॉग</button>
       <button type="button" class="mp99-tab" data-t="caexport" onclick="mp99SwitchTab('caexport')">🧾 e-Way Bill व CA पैक</button>
+      <button type="button" class="mp99-tab" data-t="sticker" onclick="mp99SwitchTab('sticker')">🏷️ MRP / Barcode स्टिकर</button>
+      <button type="button" class="mp99-tab" data-t="restore" onclick="mp99SwitchTab('restore')">⏪ टाइम-मशीन रिस्टोर</button>
+      <button type="button" class="mp99-tab" data-t="fyclose" onclick="mp99SwitchTab('fyclose')">📅 FY ईयर क्लोज़िंग</button>
     </div>
     <div class="mp99-body" id="mp99Stage"></div>
   </div>
@@ -47045,6 +47048,10 @@ html.maha-royal-theme .mp99-qr-card{background:linear-gradient(135deg,#0d2a24,#0
     else if(curTab === 'whatsapp'){ st.innerHTML = renderWhatsappTab(); setTimeout(drawUpiQrPreview, 50); }
     else if(curTab === 'bankrecon') st.innerHTML = renderBankReconTab();
     else if(curTab === 'audit') st.innerHTML = renderAuditTab();
+    else if(curTab === 'caexport') st.innerHTML = renderCaExportTab();
+    else if(curTab === 'sticker'){ if(typeof window.mp100RenderSticker === 'function') st.innerHTML = window.mp100RenderSticker(); }
+    else if(curTab === 'restore'){ if(typeof window.mp100RenderRestore === 'function') st.innerHTML = window.mp100RenderRestore(); }
+    else if(curTab === 'fyclose'){ if(typeof window.mp100RenderFyClose === 'function') st.innerHTML = window.mp100RenderFyClose(); }
     else st.innerHTML = renderCaExportTab();
   }
 
@@ -47587,6 +47594,614 @@ html.maha-royal-theme .mp99-qr-card{background:linear-gradient(135deg,#0d2a24,#0
       + '  <div style="margin-top:10px;text-align:right"><button type="button" class="btn primary" onclick="mp99DownloadEwayJson()">🧾 e-Way Bill JSON डाउनलोड करें</button></div>'
       + '</div>';
   }
+})();
+</script>
+
+
+<!-- ===== MAHA ERP 100% FINAL SUITE: SPECIAL REPORTS HUB + STICKER PRINT + TIME-MACHINE RESTORE + FY CLOSING ===== -->
+<style id="mahaFinal100Css">
+#mahaSpecialRepOv{
+  display:none;position:fixed;inset:0;z-index:2147483630;
+  background:rgba(4,10,24,.88);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:8px;
+}
+#mahaSpecialRepOv.show{display:flex}
+.msr-shell{
+  width:min(1260px,99vw);height:min(95vh,900px);display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;background:#f4f8fc;color:#0f2540;
+  border:1.5px solid rgba(45,212,191,.55);box-shadow:0 30px 90px rgba(0,0,0,.6);
+}
+html.maha-royal-theme .msr-shell{background:#0b1324;color:#edf2fa}
+.msr-head{
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#042f2e 0%,#0f766e 50%,#0369a1 100%);color:#fff;
+  border-bottom:2px solid #2dd4bf;
+}
+.msr-head h2{margin:0;font-size:17px;font-weight:800;display:flex;align-items:center;gap:8px}
+.msr-head small{display:block;color:#ccfbf1;font-size:11px;margin-top:2px}
+.msr-layout{flex:1;display:flex;min-height:0;overflow:hidden}
+.msr-side{
+  width:235px;flex:none;overflow-y:auto;padding:10px;border-right:1px solid #cbdceb;background:#e8f4f8;
+}
+html.maha-royal-theme .msr-side{background:#0f1b30;border-color:#1e3352}
+@media(max-width:760px){
+  .msr-layout{flex-direction:column}
+  .msr-side{width:100%;max-height:115px;display:flex;gap:6px;overflow-x:auto;border-right:none;border-bottom:1px solid #cbdceb}
+  .msr-cat{white-space:nowrap;flex:none}
+}
+.msr-cat{
+  width:100%;text-align:left;padding:9px 11px;margin-bottom:5px;border-radius:9px;
+  border:1px solid transparent;background:transparent;color:#0f2540;font-size:12.5px;font-weight:700;
+  cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:6px;transition:.15s;
+}
+html.maha-royal-theme .msr-cat{color:#cbd5e1}
+.msr-cat:hover{background:rgba(15,118,110,.1)}
+.msr-cat.active{background:linear-gradient(135deg,#0f766e,#0284c7);color:#fff;box-shadow:0 4px 12px rgba(15,118,110,.28)}
+.msr-cnt{font-size:10.5px;padding:1px 6px;border-radius:999px;background:rgba(0,0,0,.12)}
+.msr-main{flex:1;overflow-y:auto;padding:14px}
+.msr-row-click{cursor:pointer;transition:.12s}
+.msr-row-click:hover{background:#e0f2fe !important}
+html.maha-royal-theme .msr-row-click:hover{background:#162a4a !important}
+#mahaRecFormOv{
+  display:none;position:fixed;inset:0;z-index:2147483640;
+  background:rgba(4,10,24,.78);backdrop-filter:blur(4px);
+  align-items:center;justify-content:center;padding:12px;
+}
+#mahaRecFormOv.show{display:flex}
+.msr-modal{
+  width:min(680px,96vw);max-height:90vh;display:flex;flex-direction:column;border-radius:14px;
+  overflow:hidden;background:#fff;color:#0f172a;border:1.5px solid #38bdf8;box-shadow:0 24px 70px rgba(0,0,0,.55);
+}
+html.maha-royal-theme .msr-modal{background:#0f1b30;color:#f1f5f9;border-color:#0284c7}
+.msr-modal-hd{padding:12px 16px;background:linear-gradient(135deg,#0f2540,#0369a1);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.msr-modal-bd{padding:14px 16px;overflow-y:auto;flex:1}
+.msr-modal-ft{padding:10px 16px;background:#f8fafc;border-top:1px solid #e2e8f0;display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+html.maha-royal-theme .msr-modal-ft{background:#0b1324;border-color:#1e3352}
+</style>
+
+<!-- SPECIAL REPORTS MASTER OVERLAY -->
+<div id="mahaSpecialRepOv" class="overlay" role="dialog" aria-label="Special Reports Hub">
+  <div class="msr-shell">
+    <div class="msr-head">
+      <div>
+        <h2>📑 Special Reports — Master Control <span id="msrCompBadge" style="font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(255,255,255,.18);font-weight:700"></span></h2>
+        <small>ऐप की सभी रिपोर्ट्स एक जगह • किसी भी लाइन पर क्लिक करके फॉर्म खोलें — View / Edit / Approve / Disapprove / Delete व Download करें</small>
+      </div>
+      <div style="display:flex;gap:7px">
+        <button type="button" class="btn secondary" style="padding:6px 11px;font-size:12px;background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeMahaSpecialReports()">✕ बंद करें</button>
+      </div>
+    </div>
+    <div class="msr-layout">
+      <div class="msr-side" id="msrSidebar"></div>
+      <div class="msr-main" id="msrMain"></div>
+    </div>
+  </div>
+</div>
+
+<!-- UNIVERSAL RECORD VIEW / EDIT / APPROVE / DISAPPROVE / DELETE MODAL -->
+<div id="mahaRecFormOv" class="overlay" role="dialog" aria-label="Record Action Form">
+  <div class="msr-modal">
+    <div class="msr-modal-hd">
+      <b id="msrFormTitle" style="font-size:14.5px">📝 रिकॉर्ड फॉर्म</b>
+      <button type="button" onclick="msrCloseForm()" style="background:rgba(255,255,255,.18);border:none;color:#fff;border-radius:7px;padding:4px 10px;cursor:pointer;font-weight:700">✕</button>
+    </div>
+    <div class="msr-modal-bd" id="msrFormBody"></div>
+    <div class="msr-modal-ft" id="msrFormFoot"></div>
+  </div>
+</div>
+
+<script id="mahaFinal100Js">
+(function(){
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r2(v){ return Math.round((Number(v)||0)*100)/100; }
+  function inr(v){ var n = Math.round(Number(v)||0); try{ return '₹' + n.toLocaleString('en-IN'); }catch(e){ return '₹' + n; } }
+  function todayIso(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function say(m){ if(typeof toast === 'function') toast(m); }
+  function loadJ(k, def){ try{ var v = JSON.parse(localStorage.getItem(k)||'null'); return v != null ? v : def; }catch(e){ return def; } }
+  function saveJ(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+  function getComp(){ return window.__MAHA_ACTIVE_COMP || { name:'Maha Industries', sub:'', gstin:'', phone:'' }; }
+  function getD(){ return (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : {}); }
+
+  /* =====================================================================
+     PART 1: SPECIAL REPORTS MASTER HUB (ALL REPORTS + CLICK-TO-EDIT/APPROVE/DISAPPROVE/DELETE)
+     ===================================================================== */
+  var REPORT_CATS = [
+    { id:'online',   icon:'🌐', name:'ऑनलाइन सेल ऑर्डर',    key:'mahaEcom_orders_v1',   dbProp:null,        dateF:'orderDate',  titleF:'orderNo',  subF:'itemName', amtF:'totalVal',  partyF:'platform' },
+    { id:'sales',    icon:'🧾', name:'ऑफलाइन सेल्स बिल',     key:'erpC5_sales',          dbProp:'sales',     dateF:'date',       titleF:'invNo',    subF:'item',     amtF:'total',     partyF:'party' },
+    { id:'purchase', icon:'📥', name:'परचेज़ / खरीदारी',     key:'erpC5_purchases',      dbProp:'purchases', dateF:'date',       titleF:'invNo',    subF:'item',     amtF:'total',     partyF:'party' },
+    { id:'stock',    icon:'📦', name:'स्टॉक / इन्वेंटरी',    key:'erpC5_stock',          dbProp:'stock',     dateF:'updatedAt',  titleF:'name',     subF:'cat',      amtF:'rate',      partyF:'qty' },
+    { id:'customers',icon:'👤', name:'कस्टमर / उधार लिस्ट',  key:'erpC5_customers',      dbProp:'customers', dateF:'',           titleF:'name',     subF:'phone',    amtF:'bal',       partyF:'city' },
+    { id:'suppliers',icon:'🏭', name:'सप्लायर / देनदारी',    key:'erpC5_suppliers',      dbProp:'suppliers', dateF:'',           titleF:'name',     subF:'phone',    amtF:'bal',       partyF:'city' },
+    { id:'dispatch', icon:'🚚', name:'डिस्पैच रिकॉर्ड',      key:'erpC5_dispatches',     dbProp:'dispatches',dateF:'date',       titleF:'no',       subF:'item',     amtF:'qty',       partyF:'party' },
+    { id:'returns',  icon:'↩️', name:'रिटर्न रिकॉर्ड',       key:'erpC5_returns',        dbProp:'returns',   dateF:'date',       titleF:'no',       subF:'item',     amtF:'qty',       partyF:'customer' },
+    { id:'batches',  icon:'⚙️', name:'BOM प्रोडक्शन बैच',   key:'mahaPro99_batches_v1', dbProp:null,        dateF:'date',       titleF:'batchNo',  subF:'fgName',   amtF:'totalCost', partyF:'expDate' },
+    { id:'claims',   icon:'🛡️', name:'ऑनलाइन क्लेम / SPF',  key:'mahaEcom_claims_v1',   dbProp:null,        dateF:'date',       titleF:'orderNo',  subF:'reason',   amtF:'claimAmt',  partyF:'platform' },
+    { id:'audit',    icon:'📜', name:'एक्टिविटी ऑडिट लॉग',   key:'mahaPro99_audit_v1',   dbProp:null,        dateF:'time',       titleF:'action',   subF:'detail',   amtF:'',          partyF:'role' }
+  ];
+
+  var srCurCat = 'online';
+  var srFlt = { q:'', from:'', to:'', appr:'' };
+  var srEditCtx = null; // { cat, idx, rec }
+
+  function readCatArr(cat){
+    var D = getD();
+    if(cat.dbProp && D && Array.isArray(D[cat.dbProp])) return D[cat.dbProp];
+    var a = loadJ(cat.key, []);
+    return Array.isArray(a) ? a : [];
+  }
+  function writeCatArr(cat, arr){
+    var D = getD();
+    if(cat.dbProp && D && Array.isArray(D[cat.dbProp])){
+      D[cat.dbProp] = arr;
+      if(typeof save === 'function') save(cat.dbProp);
+      else saveJ(cat.key, arr);
+    } else {
+      saveJ(cat.key, arr);
+    }
+    try{ if(typeof window.renderAll === 'function') window.renderAll(); }catch(e){}
+  }
+
+  function apprBadge(st){
+    if(st === 'Approved') return '<span class="mec-badge ok">✅ Approved</span>';
+    if(st === 'Disapproved') return '<span class="mec-badge bad">⛔ Disapproved</span>';
+    return '<span class="mec-badge warn">⏳ Pending</span>';
+  }
+
+  window.openMahaSpecialReports = function(catId){
+    if(catId) srCurCat = catId;
+    var ov = document.getElementById('mahaSpecialRepOv');
+    if(!ov) return;
+    var b = document.getElementById('msrCompBadge');
+    if(b) b.textContent = '🏢 ' + (getComp().name || 'Maha Industries');
+    ov.classList.add('show');
+    renderSpecialReports();
+  };
+  window.closeMahaSpecialReports = function(){
+    var ov = document.getElementById('mahaSpecialRepOv');
+    if(ov) ov.classList.remove('show');
+  };
+  window.msrPickCat = function(id){ srCurCat = id; srFlt.q = ''; srFlt.appr = ''; renderSpecialReports(); };
+  window.msrSetFlt = function(k, v){ srFlt[k] = v; renderSpecialReports(); };
+
+  function getFilteredRows(cat){
+    var arr = readCatArr(cat);
+    var q = (srFlt.q||'').trim().toLowerCase();
+    var out = [];
+    arr.forEach(function(r, idx){
+      if(!r || typeof r !== 'object') return;
+      var dVal = String(r[cat.dateF] || r.date || r.orderDate || '');
+      if(srFlt.from && dVal && dVal.slice(0,10) < srFlt.from) return;
+      if(srFlt.to && dVal && dVal.slice(0,10) > srFlt.to) return;
+      var ap = r.approvalStatus || 'Pending';
+      if(srFlt.appr && ap !== srFlt.appr) return;
+      if(q && JSON.stringify(r).toLowerCase().indexOf(q) === -1) return;
+      out.push({ idx: idx, r: r });
+    });
+    return out;
+  }
+
+  window.msrExportCsv = function(){
+    var cat = REPORT_CATS.find(function(c){ return c.id === srCurCat; }) || REPORT_CATS[0];
+    var rows = getFilteredRows(cat);
+    if(!rows.length){ say('⚠️ डाउनलोड करने के लिए कोई रिकॉर्ड नहीं है'); return; }
+    var keySet = Object.create(null);
+    rows.forEach(function(x){ Object.keys(x.r).forEach(function(k){ if(k !== 'proof' && k !== 'logo' && k !== 'sign') keySet[k] = 1; }); });
+    var cols = Object.keys(keySet);
+    var lines = [cols.join(',')];
+    rows.forEach(function(x){
+      lines.push(cols.map(function(c){
+        var v = x.r[c];
+        if(typeof v === 'object' && v !== null) v = JSON.stringify(v);
+        return '"' + String(v==null?'':v).replace(/"/g,'""') + '"';
+      }).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Special_Report_' + cat.id + '_' + todayIso() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    say('📥 ' + cat.name + ' (Excel/CSV) डाउनलोड हो गई!');
+  };
+
+  window.msrPrintReport = function(){
+    var cat = REPORT_CATS.find(function(c){ return c.id === srCurCat; }) || REPORT_CATS[0];
+    var rows = getFilteredRows(cat);
+    if(!rows.length){ say('⚠️ प्रिंट करने के लिए कोई रिकॉर्ड नहीं है'); return; }
+    var trs = rows.slice(0,250).map(function(x, i){
+      var r = x.r;
+      var dt = r[cat.dateF] || r.date || r.orderDate || '—';
+      var t = r[cat.titleF] || r.name || r.id || ('#'+(i+1));
+      var p = r[cat.partyF] || r.party || r.platform || '—';
+      var s = r[cat.subF] || r.itemName || r.item || '—';
+      var a = cat.amtF ? (r[cat.amtF] != null ? r[cat.amtF] : (r.amount||r.sellPrice||0)) : '—';
+      return '<tr><td>'+(i+1)+'</td><td>'+esc(dt)+'</td><td><b>'+esc(t)+'</b></td><td>'+esc(p)+'</td><td>'+esc(s)+'</td><td>'+esc(a)+'</td><td>'+esc(r.approvalStatus||'Pending')+'</td></tr>';
+    }).join('');
+    var w = window.open('', '_blank', 'width=980,height=720');
+    if(!w){ say('⚠️ पॉपअप ब्लॉक है'); return; }
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>'+esc(cat.name)+'</title><style>body{font-family:system-ui,Arial,sans-serif;padding:18px}table{width:100%;border-collapse:collapse;font-size:12px}th,td{border:1px solid #cbd5e1;padding:6px 8px;text-align:left}th{background:#0f2540;color:#fff}@media print{button{display:none}}</style></head><body>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center"><div><h2 style="margin:0">'+esc(cat.icon+' '+cat.name+' — '+getComp().name)+'</h2><p style="margin:4px 0 12px;color:#475569;font-size:12px">तारीख: '+todayIso()+' • कुल रिकॉर्ड: '+rows.length+'</p></div>'
+      + '<button onclick="window.print()" style="padding:8px 14px;background:#0f766e;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">🖨️ Print / PDF</button></div>'
+      + '<table><thead><tr><th>#</th><th>तारीख</th><th>ID / नाम</th><th>पार्टी / पैनल</th><th>विवरण</th><th>रकम / Qty</th><th>अप्रूवल</th></tr></thead><tbody>'+trs+'</tbody></table></body></html>');
+    w.document.close();
+  };
+
+  /* Click any row -> Open Universal Form (View / Edit / Approve / Disapprove / Delete) */
+  window.msrOpenRecForm = function(catId, arrIdx){
+    var cat = REPORT_CATS.find(function(c){ return c.id === catId; });
+    if(!cat) return;
+    var arr = readCatArr(cat);
+    var rec = arr[arrIdx];
+    if(!rec) return;
+    srEditCtx = { cat: cat, idx: arrIdx, rec: Object.assign({}, rec) };
+
+    var title = rec[cat.titleF] || rec.name || rec.orderNo || rec.invNo || rec.id || ('Record #' + (arrIdx+1));
+    document.getElementById('msrFormTitle').textContent = cat.icon + ' ' + cat.name + ' — ' + title;
+
+    var skipKeys = { proof:1, logo:1, sign:1, materials:1 };
+    var keys = Object.keys(rec).filter(function(k){ return !skipKeys[k]; });
+    var fieldsHtml = '<div style="margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">'
+      + '<div>अप्रूवल स्टेटस: ' + apprBadge(rec.approvalStatus) + (rec.disapproveReason ? (' <small style="color:#b91c1c">(' + esc(rec.disapproveReason) + ')</small>') : '') + '</div>'
+      + '<small style="color:#64748b">किसी भी बॉक्स में बदलकर <b>💾 सेव करें</b> दबाएं</small>'
+      + '</div><div class="mec-grid">';
+
+    keys.forEach(function(k){
+      var v = rec[k];
+      if(typeof v === 'object' && v !== null) return;
+      var ro = (k === 'id' || k === 'ts' || k === 'updatedAt') ? ' readonly style="opacity:.7"' : '';
+      fieldsHtml += '<div class="mec-f"><label>' + esc(k) + '</label><input data-msrf="' + esc(k) + '" value="' + esc(v==null?'':v) + '"' + ro + '></div>';
+    });
+    fieldsHtml += '</div>';
+    document.getElementById('msrFormBody').innerHTML = fieldsHtml;
+
+    document.getElementById('msrFormFoot').innerHTML = ''
+      + '<div style="display:flex;gap:6px;flex-wrap:wrap">'
+      + '  <button type="button" class="btn primary" style="background:#059669;padding:7px 12px;font-size:12px" onclick="msrApproveRec(\'Approved\')">✅ Approve</button>'
+      + '  <button type="button" class="btn primary" style="background:#d97706;padding:7px 12px;font-size:12px" onclick="msrApproveRec(\'Disapproved\')">⛔ Disapprove</button>'
+      + '  <button type="button" class="btn primary" style="background:#dc2626;padding:7px 12px;font-size:12px" onclick="msrDeleteRec()">🗑️ Delete</button>'
+      + '</div>'
+      + '<div style="display:flex;gap:6px">'
+      + '  <button type="button" class="btn secondary" style="padding:7px 12px;font-size:12px" onclick="msrCloseForm()">बंद करें</button>'
+      + '  <button type="button" class="btn primary" style="padding:7px 14px;font-size:12px" onclick="msrSaveRecForm()">💾 बदलाव सेव करें</button>'
+      + '</div>';
+
+    document.getElementById('mahaRecFormOv').classList.add('show');
+  };
+
+  window.msrCloseForm = function(){
+    document.getElementById('mahaRecFormOv').classList.remove('show');
+    srEditCtx = null;
+  };
+
+  window.msrSaveRecForm = function(){
+    if(!srEditCtx) return;
+    if(typeof window.mahaVerifyOwnerPin === 'function'){
+      var pinCfg = loadJ('mahaPro99_ownerPin_v1', {});
+      if(pinCfg && pinCfg.pin && pinCfg.lockRate && !window.mahaVerifyOwnerPin('रिकॉर्ड एडिट')) return;
+    }
+    var arr = readCatArr(srEditCtx.cat);
+    var target = arr[srEditCtx.idx];
+    if(!target) return;
+    document.querySelectorAll('#msrFormBody [data-msrf]').forEach(function(inp){
+      var k = inp.getAttribute('data-msrf');
+      if(k === 'id' || k === 'ts') return;
+      var oldV = target[k];
+      target[k] = (typeof oldV === 'number') ? num(inp.value) : inp.value;
+    });
+    target.updatedAt = Date.now();
+    writeCatArr(srEditCtx.cat, arr);
+    if(typeof window.mahaLogAudit === 'function') window.mahaLogAudit('Special Report Edit', srEditCtx.cat.name + ' #' + (srEditCtx.idx+1));
+    say('✅ रिकॉर्ड अपडेट हो गया!');
+    msrCloseForm();
+    renderSpecialReports();
+  };
+
+  window.msrApproveRec = function(status){
+    if(!srEditCtx) return;
+    var reason = '';
+    if(status === 'Disapproved'){
+      reason = prompt('Disapprove करने का कारण लिखें (Optional):', '') || 'Disapproved by Owner';
+    }
+    var arr = readCatArr(srEditCtx.cat);
+    var target = arr[srEditCtx.idx];
+    if(!target) return;
+    target.approvalStatus = status;
+    target.approvalDate = todayIso();
+    target.disapproveReason = (status === 'Disapproved') ? reason : '';
+    target.updatedAt = Date.now();
+    writeCatArr(srEditCtx.cat, arr);
+    if(typeof window.mahaLogAudit === 'function') window.mahaLogAudit('Record ' + status, srEditCtx.cat.name + (reason ? (' — ' + reason) : ''));
+    say(status === 'Approved' ? '✅ रिकॉर्ड Approve हो गया!' : '⛔ रिकॉर्ड Disapprove मार्क हो गया!');
+    msrCloseForm();
+    renderSpecialReports();
+  };
+
+  window.msrDeleteRec = function(){
+    if(!srEditCtx) return;
+    if(typeof window.mahaVerifyOwnerPin === 'function'){
+      var pinCfg = loadJ('mahaPro99_ownerPin_v1', {});
+      if(pinCfg && pinCfg.pin && pinCfg.lockDelete && !window.mahaVerifyOwnerPin('रिकॉर्ड डिलीट')) return;
+    }
+    if(!confirm('क्या आप इस रिकॉर्ड को स्थायी रूप से डिलीट करना चाहते हैं?')) return;
+    var arr = readCatArr(srEditCtx.cat);
+    arr.splice(srEditCtx.idx, 1);
+    writeCatArr(srEditCtx.cat, arr);
+    if(typeof window.mahaLogAudit === 'function') window.mahaLogAudit('Special Report Delete', srEditCtx.cat.name);
+    say('🗑️ रिकॉर्ड डिलीट हो गया!');
+    msrCloseForm();
+    renderSpecialReports();
+  };
+
+  function renderSpecialReports(){
+    var sb = document.getElementById('msrSidebar');
+    var mn = document.getElementById('msrMain');
+    if(!sb || !mn) return;
+    sb.innerHTML = REPORT_CATS.map(function(c){
+      var cnt = readCatArr(c).length;
+      return '<button type="button" class="msr-cat'+(c.id===srCurCat?' active':'')+'" onclick="msrPickCat(\''+c.id+'\')"><span>'+c.icon+' '+esc(c.name)+'</span><span class="msr-cnt">'+cnt+'</span></button>';
+    }).join('');
+
+    var cat = REPORT_CATS.find(function(c){ return c.id === srCurCat; }) || REPORT_CATS[0];
+    var rows = getFilteredRows(cat);
+    var totAmt = 0, appC = 0, disC = 0;
+    rows.forEach(function(x){
+      var r = x.r;
+      if(cat.amtF && cat.amtF !== 'qty') totAmt += num(r[cat.amtF] != null ? r[cat.amtF] : (r.amount || r.sellPrice || 0));
+      if(r.approvalStatus === 'Approved') appC++;
+      if(r.approvalStatus === 'Disapproved') disC++;
+    });
+
+    var trs = rows.length ? rows.slice(0,250).map(function(x){
+      var r = x.r;
+      var dt = r[cat.dateF] || r.date || r.orderDate || '—';
+      if(typeof dt === 'number' && dt > 1e11) dt = new Date(dt).toISOString().slice(0,10);
+      var title = r[cat.titleF] || r.name || r.orderNo || r.invNo || r.id || ('#'+(x.idx+1));
+      var party = r[cat.partyF] || r.party || r.platform || r.city || '—';
+      var sub = r[cat.subF] || r.itemName || r.item || '—';
+      var amt = cat.amtF ? (cat.amtF === 'qty' ? ('×'+num(r.qty)) : inr(num(r[cat.amtF] != null ? r[cat.amtF] : (r.amount||r.sellPrice||0)))) : '—';
+      return '<tr class="msr-row-click" onclick="msrOpenRecForm(\''+cat.id+'\','+x.idx+')" title="क्लिक करके View / Edit / Approve / Disapprove / Delete करें">'
+        + '<td><small>'+esc(String(dt).slice(0,16))+'</small></td>'
+        + '<td><b>'+esc(title)+'</b></td>'
+        + '<td>'+esc(party)+'</td>'
+        + '<td>'+esc(sub)+'</td>'
+        + '<td><b>'+esc(amt)+'</b></td>'
+        + '<td>'+apprBadge(r.approvalStatus)+'</td>'
+        + '<td><button type="button" class="mec-btn-sm b">✏️ खोलें</button></td>'
+        + '</tr>';
+    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px">इस रिपोर्ट में अभी कोई रिकॉर्ड नहीं है।</td></tr>';
+
+    mn.innerHTML = ''
+      + '<div class="mec-card">'
+      + '  <h3><span>'+cat.icon+' '+esc(cat.name)+' ('+rows.length+' रिकॉर्ड)</span>'
+      + '    <div style="display:flex;gap:6px;flex-wrap:wrap">'
+      + '      <button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px" onclick="msrExportCsv()">📥 Excel (CSV)</button>'
+      + '      <button type="button" class="btn primary" style="padding:5px 10px;font-size:11.5px" onclick="msrPrintReport()">🖨️ Print / PDF</button>'
+      + '    </div>'
+      + '  </h3>'
+      + '  <div class="mec-filters">'
+      + '    <input placeholder="🔍 नाम, Order/Bill No, आइटम खोजें..." value="'+esc(srFlt.q)+'" oninput="msrSetFlt(\'q\',this.value)" style="flex:1;min-width:170px">'
+      + '    <input type="date" value="'+esc(srFlt.from)+'" onchange="msrSetFlt(\'from\',this.value)" title="From Date">'
+      + '    <input type="date" value="'+esc(srFlt.to)+'" onchange="msrSetFlt(\'to\',this.value)" title="To Date">'
+      + '    <select onchange="msrSetFlt(\'appr\',this.value)"><option value="">सभी अप्रूवल</option><option value="Pending"'+(srFlt.appr==='Pending'?' selected':'')+'>⏳ Pending</option><option value="Approved"'+(srFlt.appr==='Approved'?' selected':'')+'>✅ Approved</option><option value="Disapproved"'+(srFlt.appr==='Disapproved'?' selected':'')+'>⛔ Disapproved</option></select>'
+      + '  </div>'
+      + '  <div class="mec-kpi-grid">'
+      + '    <div class="mec-kpi"><div class="k-lbl">कुल रिकॉर्ड</div><div class="k-val">'+rows.length+'</div></div>'
+      + (cat.amtF && cat.amtF !== 'qty' ? '<div class="mec-kpi green"><div class="k-lbl">कुल राशि</div><div class="k-val">'+inr(totAmt)+'</div></div>' : '')
+      + '    <div class="mec-kpi green"><div class="k-lbl">Approved</div><div class="k-val">'+appC+'</div></div>'
+      + '    <div class="mec-kpi red"><div class="k-lbl">Disapproved</div><div class="k-val">'+disC+'</div></div>'
+      + '  </div>'
+      + '  <div style="font-size:11.5px;color:#0369a1;margin-bottom:6px;font-weight:700">💡 किसी भी लाइन पर क्लिक करें — पूरा फॉर्म खुल जाएगा जहाँ से आप Edit, Approve, Disapprove या Delete कर सकते हैं।</div>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>तारीख</th><th>ID / नाम</th><th>पार्टी / पैनल</th><th>विवरण</th><th>रकम / Qty</th><th>अप्रूवल</th><th>फॉर्म</th></tr></thead><tbody>'+trs+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  /* =====================================================================
+     PART 2: PRODUCT BARCODE / MRP / BATCH / EXPIRY STICKER PRINTER (A4 + THERMAL)
+     ===================================================================== */
+  function makeSvgBarcode(code){
+    var s = String(code||'MAHA001').toUpperCase();
+    var bars = '', x = 6;
+    for(var i=0;i<s.length;i++){
+      var ch = s.charCodeAt(i);
+      for(var b=0;b<6;b++){
+        var w = ((ch >> b) & 1) ? 2.4 : 1.2;
+        if(b % 2 === 0) bars += '<rect x="'+x.toFixed(1)+'" y="2" width="'+w+'" height="34" fill="#000"/>';
+        x += w + 0.9;
+      }
+    }
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+(x+6).toFixed(0)+' 46" style="width:100%;max-width:185px;height:42px">'
+      + bars + '<text x="'+((x+6)/2).toFixed(0)+'" y="45" text-anchor="middle" font-size="8.5" font-family="monospace" font-weight="700">'+esc(s)+'</text></svg>';
+  }
+
+  window.mp100PrintStickers = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var item = g('stkItem') || 'Product Name';
+    var sku  = g('stkSku') || ('SKU-' + Date.now().toString().slice(-5));
+    var mrp  = g('stkMrp') || '0';
+    var bat  = g('stkBatch') || ('B-' + todayIso().replace(/-/g,'').slice(2));
+    var mfg  = g('stkMfg') || todayIso();
+    var exp  = g('stkExp') || '';
+    var cnt  = Math.max(1, Math.min(120, parseInt(g('stkCnt')||'12', 10)));
+    var mode = g('stkMode') || 'a4';
+    var c = getComp();
+    var svg = makeSvgBarcode(sku);
+
+    var oneCard = '<div class="lbl">'
+      + '<div class="co">'+esc(c.name||'Maha Industries')+'</div>'
+      + '<div class="it">'+esc(item)+'</div>'
+      + '<div class="mrp">MRP: ₹'+esc(mrp)+' <small>(Incl. of all taxes)</small></div>'
+      + '<div class="meta">Batch: <b>'+esc(bat)+'</b> • Mfg: '+esc(mfg)+(exp ? (' • Exp: <b>'+esc(exp)+'</b>') : '')+'</div>'
+      + (c.sub && c.sub.indexOf('FSSAI')>=0 ? ('<div class="meta">'+esc(c.sub.slice(0,55))+'</div>') : '')
+      + '<div class="bc">'+svg+'</div>'
+      + '</div>';
+    var allCards = '';
+    for(var i=0;i<cnt;i++) allCards += oneCard;
+
+    var css = mode === 'thermal'
+      ? 'body{margin:0;padding:4px;font-family:Arial,sans-serif}.grid{display:block}.lbl{width:54mm;padding:5px;border:1px dashed #333;margin-bottom:6px;page-break-after:always;text-align:center}.co{font-size:10px;font-weight:800;text-transform:uppercase}.it{font-size:11px;font-weight:800;margin:2px 0}.mrp{font-size:12px;font-weight:900}.meta{font-size:8.5px;color:#222;margin:1px 0}@media print{button{display:none}}'
+      : 'body{margin:10px;font-family:Arial,sans-serif}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.lbl{border:1px solid #333;border-radius:6px;padding:7px;text-align:center;break-inside:avoid}.co{font-size:10px;font-weight:800;color:#0f2540;text-transform:uppercase}.it{font-size:12px;font-weight:800;margin:2px 0}.mrp{font-size:13px;font-weight:900;color:#000}.meta{font-size:9px;color:#333;margin:2px 0}@media print{button{display:none}}';
+
+    var w = window.open('', '_blank', 'width=900,height=720');
+    if(!w){ say('⚠️ पॉपअप ब्लॉक है'); return; }
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Stickers - '+esc(item)+'</title><style>'+css+'</style></head><body>'
+      + '<div style="margin-bottom:10px"><button onclick="window.print()" style="padding:8px 16px;background:#7c3aed;color:#fff;border:none;border-radius:8px;font-weight:700;cursor:pointer">🖨️ Print Stickers ('+cnt+')</button></div>'
+      + '<div class="grid">'+allCards+'</div></body></html>');
+    w.document.close();
+  };
+
+  window.mp100RenderSticker = function(){
+    var D = getD();
+    var stk = (D && Array.isArray(D.stock)) ? D.stock : loadJ('erpC5_stock', []);
+    var opts = '<option value="">-- स्टॉक से आइटम चुनें (Optional) --</option>' + stk.map(function(s){
+      return '<option value="'+esc(s.name)+'" data-mrp="'+num(s.sell||s.rate)+'">'+esc(s.name)+'</option>';
+    }).join('');
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>🏷️ प्रोडक्ट Barcode, MRP, Batch व Expiry स्टिकर प्रिंटर (A4 शीट / 58mm थर्मल)</span></h3>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>ERP स्टॉक से चुनें</label><select onchange="var o=this.options[this.selectedIndex];if(o.value){document.getElementById(\'stkItem\').value=o.value;var m=o.getAttribute(\'data-mrp\');if(m)document.getElementById(\'stkMrp\').value=m;}">'+opts+'</select></div>'
+      + '    <div class="mec-f"><label>प्रोडक्ट का नाम *</label><input id="stkItem" placeholder="e.g. Maha BLDC Fan 1200mm / Haldi 500g"></div>'
+      + '    <div class="mec-f"><label>Barcode / SKU नंबर</label><input id="stkSku" value="MAHA-'+Date.now().toString().slice(-4)+'"></div>'
+      + '    <div class="mec-f"><label>MRP (₹)</label><input id="stkMrp" type="number" value="1999"></div>'
+      + '    <div class="mec-f"><label>Batch No.</label><input id="stkBatch" value="B-'+todayIso().replace(/-/g,'').slice(2)+'"></div>'
+      + '    <div class="mec-f"><label>Mfg Date</label><input id="stkMfg" type="date" value="'+todayIso()+'"></div>'
+      + '    <div class="mec-f"><label>Expiry Date (Food के लिए)</label><input id="stkExp" type="date"></div>'
+      + '    <div class="mec-f"><label>कितने स्टिकर प्रिंट करें?</label><input id="stkCnt" type="number" min="1" max="120" value="12"></div>'
+      + '    <div class="mec-f"><label>प्रिंटर फॉर्मेट</label><select id="stkMode"><option value="a4">📄 A4 स्टिकर शीट (3 कॉलम)</option><option value="thermal">🖨️ 58mm / 80mm थर्मल लेबल</option></select></div>'
+      + '  </div>'
+      + '  <div style="margin-top:12px;text-align:right"><button type="button" class="btn primary" style="background:#7c3aed" onclick="mp100PrintStickers()">🖨️ स्टिकर जनरेट व प्रिंट करें</button></div>'
+      + '</div>';
+  };
+
+  /* =====================================================================
+     PART 3: 1-CLICK TIME-MACHINE BACKUP RESTORE (LOCAL + CLOUD DAILY + JSON FILE)
+     ===================================================================== */
+  var cloudBkpDates = [];
+  window.mp100FetchCloudDates = function(){
+    var fb = localStorage.getItem('mahaCloud_fbUrl') || 'https://maha-erp-c0801-default-rtdb.firebaseio.com';
+    var ns = window.ERP_DATASET || 'MAHA_CLEAN';
+    var root = ns === 'MAHA_CLEAN' ? '/mahaindustries_erp/backups.json?shallow=true' : ('/mahaindustries_erp/companies/'+encodeURIComponent(ns)+'/backups.json?shallow=true');
+    fetch(fb.replace(/\/+$/,'') + root).then(function(r){ return r.json(); }).then(function(d){
+      cloudBkpDates = (d && typeof d === 'object') ? Object.keys(d).sort().reverse() : [];
+      say(cloudBkpDates.length ? ('☁️ ' + cloudBkpDates.length + ' डेली क्लाउड बैकअप मिले!') : '☁️ अभी कोई डेली क्लाउड बैकअप नहीं मिला।');
+      if(typeof window.mp99SwitchTab === 'function') window.mp99SwitchTab('restore');
+    }).catch(function(){ say('⚠️ क्लाउड बैकअप लिस्ट लोड नहीं हो सकी (इंटरनेट चेक करें)।'); });
+  };
+
+  function applyRestoreDataMap(dataMap, label){
+    if(!dataMap || typeof dataMap !== 'object'){ say('⚠️ अमान्य बैकअप डेटा'); return; }
+    if(typeof window.mahaVerifyOwnerPin === 'function' && !window.mahaVerifyOwnerPin('बैकअप रिस्टोर')) return;
+    if(!confirm('क्या आप "' + label + '" से इस कंपनी (' + getComp().name + ') का डेटा रिस्टोर करना चाहते हैं?')) return;
+    var cnt = 0;
+    Object.keys(dataMap).forEach(function(k){
+      if(k === 'MAHA_COMPANIES_V1' || k === 'MAHA_ACTIVE_COMP_V1') return;
+      if(typeof dataMap[k] === 'string'){ localStorage.setItem(k, dataMap[k]); cnt++; }
+    });
+    if(typeof window.mahaLogAudit === 'function') window.mahaLogAudit('Backup Restored', label + ' (' + cnt + ' keys)');
+    say('✅ ' + label + ' से डेटा रिस्टोर हो गया! पेज रिफ्रेश हो रहा है...');
+    setTimeout(function(){ location.reload(); }, 800);
+  }
+
+  window.mp100RestoreLocalIdx = function(idx){
+    var list = loadJ('mahaCloud_autoBackups', []);
+    if(!list[idx] || !list[idx].data){ say('⚠️ स्नैपशॉट खाली है'); return; }
+    applyRestoreDataMap(list[idx].data, 'Local Snapshot #' + (idx+1) + ' (' + list[idx].date + ')');
+  };
+
+  window.mp100RestoreCloudDate = function(dt){
+    var fb = localStorage.getItem('mahaCloud_fbUrl') || 'https://maha-erp-c0801-default-rtdb.firebaseio.com';
+    var ns = window.ERP_DATASET || 'MAHA_CLEAN';
+    var root = ns === 'MAHA_CLEAN' ? ('/mahaindustries_erp/backups/'+dt+'.json') : ('/mahaindustries_erp/companies/'+encodeURIComponent(ns)+'/backups/'+dt+'.json');
+    fetch(fb.replace(/\/+$/,'') + root).then(function(r){ return r.json(); }).then(function(d){
+      if(d && d.data) applyRestoreDataMap(d.data, 'Cloud Daily Backup ' + dt);
+      else say('⚠️ उस तारीख का बैकअप खाली है।');
+    }).catch(function(){ say('⚠️ क्लाउड बैकअप डाउनलोड विफल।'); });
+  };
+
+  window.mp100RestoreJsonFile = function(inp){
+    var f = inp.files && inp.files[0];
+    if(!f) return;
+    f.text().then(function(t){
+      var j = JSON.parse(t);
+      var map = (j && j.data && typeof j.data === 'object') ? j.data : j;
+      applyRestoreDataMap(map, f.name);
+    }).catch(function(){ say('⚠️ JSON बैकअप फ़ाइल सही नहीं है।'); });
+    inp.value = '';
+  };
+
+  window.mp100RenderRestore = function(){
+    var locals = loadJ('mahaCloud_autoBackups', []);
+    var lRows = locals.length ? locals.map(function(b, i){
+      return '<tr><td><b>Snapshot #'+(i+1)+'</b></td><td>'+new Date(b.ts).toLocaleString('en-IN')+'</td><td>'+b.count+' keys</td><td><button type="button" class="mec-btn-sm g" onclick="mp100RestoreLocalIdx('+i+')">⏪ रिस्टोर करें</button></td></tr>';
+    }).join('') : '<tr><td colspan="4" style="text-align:center;color:#64748b;padding:12px">अभी लोकल स्नैपशॉट बन रहा है।</td></tr>';
+
+    var cRows = cloudBkpDates.length ? cloudBkpDates.slice(0,30).map(function(dt){
+      return '<tr><td><b>📅 '+esc(dt)+'</b></td><td>Firebase Daily Cloud Backup</td><td><button type="button" class="mec-btn-sm b" onclick="mp100RestoreCloudDate(\''+esc(dt)+'\')">⏪ इस तारीख पर जाएं</button></td></tr>';
+    }).join('') : '<tr><td colspan="3" style="text-align:center;color:#64748b;padding:12px">ऊपर <b>"☁️ क्लाउड तारीखें लोड करें"</b> दबाएं।</td></tr>';
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>⏪ 1-क्लिक टाइम-मशीन क्लाउड बैकअप रिस्टोर ('+esc(getComp().name)+')</span>'
+      + '    <button type="button" class="btn primary" style="padding:5px 11px;font-size:11.5px;background:#0284c7" onclick="mp100FetchCloudDates()">☁️ क्लाउड तारीखें लोड करें</button>'
+      + '  </h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>बैकअप तारीख</th><th>स्रोत</th><th>एक्शन</th></tr></thead><tbody>'+cRows+'</tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>🕒 लोकल ऑटो-स्नैपशॉट ('+locals.length+') व JSON फ़ाइल रिस्टोर</span>'
+      + '    <label class="btn secondary" style="padding:5px 10px;font-size:11.5px;cursor:pointer">📤 JSON बैकअप से रिस्टोर<input type="file" accept=".json" style="display:none" onchange="mp100RestoreJsonFile(this)"></label>'
+      + '  </h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>स्नैपशॉट</th><th>समय</th><th>डेटा</th><th>एक्शन</th></tr></thead><tbody>'+lRows+'</tbody></table></div>'
+      + '</div>';
+  };
+
+  /* =====================================================================
+     PART 4: FINANCIAL YEAR CLOSING (FY ROLLOVER)
+     ===================================================================== */
+  window.mp100RunFyClose = function(){
+    if(typeof window.mahaVerifyOwnerPin === 'function' && !window.mahaVerifyOwnerPin('Financial Year Closing')) return;
+    var fyName = (document.getElementById('fyLabel')||{}).value.trim() || 'FY_2025_26';
+    if(!confirm('⚠️ ' + fyName + ' क्लोज़ करने से पहले इस कंपनी का पूरा बैकअप JSON अपने आप डाउनलोड होगा। फिर पुराने बिल/ऑर्डर साफ होकर सिर्फ क्लोज़िंग स्टॉक और पेंडिंग उधार (Opening Balance) नए साल में आगे जाएंगे। क्या आप आगे बढ़ना चाहते हैं?')) return;
+
+    // 1. Download full year archive JSON first!
+    var arch = {};
+    for(var i=0;i<localStorage.length;i++){
+      var k = localStorage.key(i);
+      if(k) arch[k] = localStorage.getItem(k);
+    }
+    var blob = new Blob([JSON.stringify({ fy: fyName, company: getComp().name, archivedAt: new Date().toISOString(), data: arch }, null, 2)], { type:'application/json' });
+    var a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'FY_Archive_' + fyName.replace(/[^A-Za-z0-9_-]/g,'') + '_' + todayIso() + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+
+    // 2. Carry forward Stock, Customers (Balances), Suppliers (Balances), Banks, BOMs, Rate Cards, SKU Map; clear closed-year transactions
+    var clearKeys = ['erpC5_sales','erpC5_purchases','erpC5_dispatches','erpC5_returns','erpC5_expenses','erpC5_orders','erpC5_gatepass','mahaEcom_orders_v1','mahaEcom_claims_v1','mahaEcom_adSpend_v1','mahaPro99_batches_v1'];
+    clearKeys.forEach(function(k){ saveJ(k, []); });
+    if(typeof window.mahaLogAudit === 'function') window.mahaLogAudit('FY Rollover Completed', fyName + ' archived & opened fresh year');
+    say('✅ ' + fyName + ' आर्काइव डाउनलोड हो गया और नया फाइनेंशियल ईयर (क्लोज़िंग स्टॉक + उधार सहित) शुरू हो गया!');
+    setTimeout(function(){ location.reload(); }, 1200);
+  };
+
+  window.mp100RenderFyClose = function(){
+    var D = getD();
+    var stk = (D && Array.isArray(D.stock)) ? D.stock.length : loadJ('erpC5_stock',[]).length;
+    var cust = (D && Array.isArray(D.customers)) ? D.customers.length : loadJ('erpC5_customers',[]).length;
+    var sales = (D && Array.isArray(D.sales)) ? D.sales.length : loadJ('erpC5_sales',[]).length;
+    var ecom = loadJ('mahaEcom_orders_v1',[]).length;
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📅 फाइनेंशियल ईयर क्लोज़िंग (FY Rollover — '+esc(getComp().name)+')</span></h3>'
+      + '  <p style="font-size:12.5px;color:#475569;margin-top:0">साल के अंत (31 मार्च) पर यह टूल पहले पूरे साल का <b>Archive JSON बैकअप</b> डाउनलोड करेगा, फिर <b>स्टॉक, पार्टी उधार बैलेंस, बैंक, BOM व रेट कार्ड्स सुरक्षित रखकर</b> नए साल के लिए पुराने बिल व ऑर्डर साफ कर देगा ताकि ऐप हमेशा सुपर-फास्ट रहे।</p>'
+      + '  <div class="mec-kpi-grid">'
+      + '    <div class="mec-kpi green"><div class="k-lbl">आगे जाएगा: स्टॉक आइटम</div><div class="k-val">'+stk+'</div></div>'
+      + '    <div class="mec-kpi green"><div class="k-lbl">आगे जाएगा: पार्टी बैलेंस</div><div class="k-val">'+cust+'</div></div>'
+      + '    <div class="mec-kpi warn"><div class="k-lbl">आर्काइव होंगे: ऑफलाइन बिल</div><div class="k-val">'+sales+'</div></div>'
+      + '    <div class="mec-kpi warn"><div class="k-lbl">आर्काइव होंगे: ऑनलाइन ऑर्डर</div><div class="k-val">'+ecom+'</div></div>'
+      + '  </div>'
+      + '  <div class="mec-recon-bar">'
+      + '    <label style="font-size:12px;font-weight:700">क्लोज़ हो रहा वर्ष: <input id="fyLabel" class="mec-in-sm" style="width:150px;display:inline-block" value="FY_2025_26"></label>'
+      + '    <button type="button" class="btn primary" style="margin-left:auto;background:#dc2626" onclick="mp100RunFyClose()">📦 बैकअप डाउनलोड करें व नया FY शुरू करें</button>'
+      + '  </div>'
+      + '</div>';
+  };
 })();
 </script>
 
