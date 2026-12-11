@@ -8181,7 +8181,7 @@ function rbPrint(){let b=rbCur();if(!b)return;let e=esc,P=b.parts.filter(p=>Obje
  {const o=rbDel;window.rbDel=rbDel=function(){let b=rbCur(),n=rbR().length;let r=o.apply(this,arguments);if(rbR().length<n){RB.dirty=false;snap();rbStatus()}return r}}
  /* leaving the R&D page */
  {const o=showPage;showPage=function(id){try{if(RB.dirty&&id!=='#rndPage'&&$('#rndPage').classList.contains('active')){rbAsk();rbStatus()}}catch(e){}return o.apply(this,arguments)}}
- window.addEventListener('beforeunload',e=>{if(RB.dirty&&!rbAuto()){e.preventDefault();e.returnValue=''}});
+ window.addEventListener('beforeunload',e=>{if(window.__MAHA_RESETTING)return;if(RB.dirty&&!rbAuto()){e.preventDefault();e.returnValue=''}});
  document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'){try{if($('#rndPage').classList.contains('active')){e.preventDefault();rbSave()}}catch(x){}}});
 })();
 </script>
@@ -37871,17 +37871,15 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   window.addEventListener('pagehide', function(){
     flushPendingOnExit();
   });
-  window.addEventListener('beforeunload', function(e){
+  window.addEventListener('beforeunload', function(){
+    if(window.__MAHA_RESETTING) return;
     flushPendingOnExit();
     if(exitToastShown) return;
     exitToastShown = true;
     var online = navigator.onLine !== false;
     var dirtyCnt = getDirtyNsCount() + (lsGet(Q_KEY,'0') === '1' ? 1 : 0);
     if(!online || dirtyCnt > 0){
-      var msg = '📴 डेटा अभी सिर्फ Offline सेव है — नेट आते ही सभी कंपनियों का डेटा अपने आप ऑनलाइन सेव हो जाएगा।';
-      say(msg);
-      e.preventDefault();
-      e.returnValue = msg;
+      say('📴 डेटा अभी सिर्फ Offline सेव है — नेट आते ही सभी कंपनियों का डेटा अपने आप ऑनलाइन सेव हो जाएगा।');
     } else {
       say('✅ सारा डेटा ऑनलाइन और डिवाइस दोनों में सुरक्षित सेव है!');
     }
