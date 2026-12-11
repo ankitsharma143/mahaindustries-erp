@@ -37382,13 +37382,13 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     return base + '/mahaindustries_erp/' + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
 
-  var DEFAULT_GD_URL = 'https://script.google.com/macros/s/AKfycbyidoDUSXTG1y62b58yaGgJuuOqA1L2Ra2AOmTSnf-zj7dsscMdLLpWSDqF43WzXsxC4w/exec';
+  var DEFAULT_GD_URL = 'https://script.google.com/macros/s/AKfycbxFNBrRT5Vu-5J1R1bgZMEpe9gAgAI6Xy25KaW4W18az_rMZycZEwTfkBlflwURArgsNg/exec';
   var DEFAULT_GD_TOK = 'MahaERP2026';
   function getSyncMode(){
     var m = rawLsGet(MODE_KEY) || lsGet(MODE_KEY, 'gdrive');
     return m === 'firebase' ? 'firebase' : 'gdrive';
   }
-  function getGdUrl(){ return String(rawLsGet(GD_URL) || lsGet(GD_URL, DEFAULT_GD_URL) || DEFAULT_GD_URL).trim(); }
+  function getGdUrl(){ var u = String(rawLsGet(GD_URL) || lsGet(GD_URL, DEFAULT_GD_URL) || DEFAULT_GD_URL).trim(); if(u === 'https://script.google.com/macros/s/AKfycbyidoDUSXTG1y62b58yaGgJuuOqA1L2Ra2AOmTSnf-zj7dsscMdLLpWSDqF43WzXsxC4w/exec'){ u = DEFAULT_GD_URL; try{ rawLsSet(GD_URL, u); }catch(e){} } return u; }
   function getGdTok(){ return String(rawLsGet(GD_TOK) || lsGet(GD_TOK, DEFAULT_GD_TOK) || DEFAULT_GD_TOK).trim(); }
   function isSyncConfigured(){
     return getSyncMode() === 'gdrive' ? /^https:\/\/script\.google\.com\/macros\/s\//i.test(getGdUrl()) : !!normalizeFbUrl(lsGet(FB_KEY,''));
