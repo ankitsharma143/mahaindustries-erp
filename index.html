@@ -37149,8 +37149,12 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
   var fbSkipAuth = false;
   var initialPullDone = false;
+  var esRegSource = null;
   var REG_KEY = 'MAHA_COMPANIES_V1';
   var DEL_KEY = 'MAHA_DELETED_COMPANIES_V1';
+  var DIRTY_NS_KEY = 'MAHA_OFFLINE_DIRTY_NS_V1';
+  var DEV_KEY = 'MAHA_DEVICE_ID_V1';
+  var ERP_KEY_RE = /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaEcom_|mahaERP_|mahaAI_|mahaPP_)/;
 
   function rawLsGet(k){
     try{
@@ -37165,16 +37169,153 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     }catch(e){}
   }
 
-  function fbEndpoint(subPath, forceNoAuth){
+  function getDeviceId(){
+    var id = rawLsGet(DEV_KEY);
+    if(!id){
+      id = 'DEV_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+      rawLsSet(DEV_KEY, id);
+    }
+    return id;
+  }
+  var MY_DEVICE_ID = getDeviceId();
+
+  function getDirtyNsMap(){
+    try{ var o = JSON.parse(rawLsGet(DIRTY_NS_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }catch(e){ return {}; }
+  }
+  function markNsDirty(ns){
+    if(!ns) return;
+    var m = getDirtyNsMap();
+    m[ns] = Date.now();
+    rawLsSet(DIRTY_NS_KEY, JSON.stringify(m));
+  }
+  function clearNsDirty(ns){
+    if(!ns) return;
+    var m = getDirtyNsMap();
+    if(m[ns]){ delete m[ns]; rawLsSet(DIRTY_NS_KEY, JSON.stringify(m)); }
+  }
+  function getDirtyNsCount(){
+    return Object.keys(getDirtyNsMap()).length;
+  }
+
+  function collectErpDataForNs(ns){
+    var out = {};
+    if(!ns) return out;
+    if(ns === activeNs()) return collectAllErpData();
+    try{
+      var raw = window.__rawLS;
+      var pref = ns + '::';
+      var len = raw && raw.L ? raw.L.get.call(window.localStorage) : 0;
+      for(var i=0;i<len;i++){
+        var fullK = raw.k.call(window.localStorage, i);
+        if(fullK && fullK.indexOf(pref) === 0){
+          var cleanK = fullK.slice(pref.length);
+          if(ERP_KEY_RE.test(cleanK)){
+            out[cleanK] = raw.g.call(window.localStorage, fullK);
+          }
+        }
+      }
+    }catch(e){}
+    return out;
+  }
+
+  function fbEndpointForNs(ns, subPath, forceNoAuth){
     var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
     if(!base) return '';
     var auth = (forceNoAuth || fbSkipAuth) ? '' : lsGet(SEC_KEY, DEFAULT_FB_AUTH).trim();
-    var ns = window.ERP_DATASET || (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.ns) || 'MAHA_CLEAN';
-    var rootPath = (ns === 'MAHA_CLEAN')
+    var targetNs = ns || activeNs();
+    var rootPath = (targetNs === 'MAHA_CLEAN')
       ? '/mahaindustries_erp/'
-      : ('/mahaindustries_erp/companies/' + encodeURIComponent(ns) + '/');
+      : ('/mahaindustries_erp/companies/' + encodeURIComponent(targetNs) + '/');
     return base + rootPath + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
+
+  function fbEndpoint(subPath, forceNoAuth){
+    return fbEndpointForNs(activeNs(), subPath, forceNoAuth);
+  }
+
+  /* Push a single company's isolated snapshot to its own Firebase path */
+  function pushCompanyNs(ns){
+    var urlBuilder = function(noAuth){ return fbEndpointForNs(ns, 'live_state', noAuth); };
+    if(!urlBuilder(false)) return Promise.resolve(false);
+    var snap = collectErpDataForNs(ns);
+    if(!Object.keys(snap).length) return Promise.resolve(false);
+    var payload = { dataset: ns, deviceId: MY_DEVICE_ID, updatedAt: Date.now(), device: navigator.userAgent.slice(0,48), data: snap };
+    return fbFetchWithAuthFallback(urlBuilder, {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      clearNsDirty(ns);
+      if(ns === activeNs()){
+        lsSet(Q_KEY, '0');
+        lsSet(ERR_KEY, '');
+        lsSet(LAST_KEY, String(Date.now()));
+      }
+      var bUrl = fbEndpointForNs(ns, 'backups/' + todayISO());
+      if(bUrl){
+        fetch(bUrl, { method:'PUT', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload) }).catch(function(){});
+      }
+      return true;
+    });
+  }
+
+  /* Sync ALL companies (especially offline dirty queue) when online or requested */
+  window.mahaSyncAllCompaniesNow = function(manual){
+    if(window.__MAHA_RESETTING) return Promise.resolve(false);
+    if(navigator.onLine === false){
+      if(manual) say('📴 अभी Offline हैं — नेट आते ही सभी कंपनियों का डेटा अपने आप सिंक हो जाएगा!');
+      refreshNetPill();
+      return Promise.resolve(false);
+    }
+    var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
+    if(!base) return Promise.resolve(false);
+
+    var dirtyMap = getDirtyNsMap();
+    var targetNsList = [];
+    if(manual){
+      try{
+        var comps = JSON.parse(rawLsGet(REG_KEY) || '[]');
+        if(Array.isArray(comps)) comps.forEach(function(c){ if(c && c.ns && targetNsList.indexOf(c.ns) === -1) targetNsList.push(c.ns); });
+      }catch(e){}
+      if(targetNsList.indexOf(activeNs()) === -1) targetNsList.push(activeNs());
+    } else {
+      targetNsList = Object.keys(dirtyMap);
+      if(lsGet(Q_KEY,'0') === '1' && targetNsList.indexOf(activeNs()) === -1) targetNsList.push(activeNs());
+    }
+
+    syncing = true; refreshNetPill();
+    var regP = (typeof window.mahaSyncCompaniesRegistry === 'function')
+      ? window.mahaSyncCompaniesRegistry(manual ? 'push' : 'pull') : Promise.resolve(false);
+
+    return regP.then(function(){
+      if(!targetNsList.length) return 0;
+      var syncedCount = 0;
+      var chain = Promise.resolve();
+      targetNsList.forEach(function(ns){
+        chain = chain.then(function(){
+          return pushCompanyNs(ns).then(function(ok){ if(ok) syncedCount++; }).catch(function(){});
+        });
+      });
+      return chain.then(function(){ return syncedCount; });
+    }).then(function(cnt){
+      syncing = false; refreshNetPill();
+      if(manual){
+        say('✅ सभी कंपनियाँ (' + cnt + ') क्लाउड पर सिंक हो गईं!');
+        try{
+          var ov = document.getElementById('mahaCloudOv');
+          if(ov && ov.classList.contains('show')) openMahaCloudSync();
+        }catch(e){}
+      } else if(cnt > 0){
+        say('🌐 ऑनलाइन सिंक पूरा — ' + cnt + ' कंपनी का ऑफलाइन डेटा क्लाउड पर सेव हो गया!');
+      }
+      return true;
+    }).catch(function(err){
+      syncing = false; refreshNetPill();
+      if(manual) say('⚠ Sync error: ' + (err && err.message || err));
+      return false;
+    });
+  };
 
   function fbGlobalEndpoint(subPath, forceNoAuth){
     var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
@@ -37325,15 +37466,16 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   function refreshNetPill(){
     var online = navigator.onLine !== false;
     var hasFb = !!normalizeFbUrl(lsGet(FB_KEY, ''));
-    var pend = lsGet(Q_KEY, '0') === '1';
+    var dirtyCnt = getDirtyNsCount();
+    var pend = (lsGet(Q_KEY, '0') === '1') || dirtyCnt > 0;
     if(!online){
-      updateCloudPill('📴 Offline Saved', '');
+      updateCloudPill(dirtyCnt > 0 ? ('📴 Offline (' + dirtyCnt + ' Pending)') : '📴 Offline Saved', '');
     } else if(!hasFb){
       updateCloudPill('☁️ Sync Setup', '');
     } else if(syncing){
       updateCloudPill('🔄 Syncing...', 'gold');
     } else if(pend){
-      updateCloudPill('⏳ Pending Sync', 'gold');
+      updateCloudPill('⏳ Pending Sync' + (dirtyCnt > 1 ? (' (' + dirtyCnt + ')') : ''), 'gold');
     } else {
       updateCloudPill('☁️ Live Synced', 'active');
     }
@@ -37368,7 +37510,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     }
     syncing = true; refreshNetPill();
     var snap = collectAllErpData();
-    var payload = { dataset: activeNs(), updatedAt: Date.now(), device: navigator.userAgent.slice(0,48), data: snap };
+    var payload = { dataset: activeNs(), deviceId: MY_DEVICE_ID, updatedAt: Date.now(), device: navigator.userAgent.slice(0,48), data: snap };
     return fetch(url, {
       method: 'PUT',
       headers: {'Content-Type':'application/json'},
@@ -37385,6 +37527,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
         if(r.status===404) throw new Error('Database Not Found (404): Firebase Console mein Realtime Database URL check karein (ya Create Database karein).');
         throw new Error('HTTP ' + r.status);
       }
+      clearNsDirty(activeNs());
       lsSet(Q_KEY, '0');
       lsSet(ERR_KEY, '');
       lsSet(LAST_KEY, String(Date.now()));
@@ -37464,8 +37607,23 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     });
   };
 
+  function refreshLiveScreenSilently(){
+    try{
+      if(typeof window.loadAll === 'function') window.loadAll();
+      if(typeof window.renderAll === 'function') window.renderAll();
+      if(typeof window.mahaApplyRoleBadge === 'function') window.mahaApplyRoleBadge();
+      var ecomOv = document.getElementById('mahaOnlineSaleOv');
+      if(ecomOv && ecomOv.classList.contains('show') && typeof window.openMahaOnlineSale === 'function'){
+        var actT = document.querySelector('#mecTabsBar .mec-tab.active');
+        var tn = actT ? actT.getAttribute('data-t') : 'dashboard';
+        if(tn !== 'entry' && tn !== 'calc') window.mecSwitchTab(tn);
+      }
+    }catch(e){}
+  }
+
   function startRealtimeStream(){
     if(esSource){ try{ esSource.close(); }catch(e){} esSource = null; }
+    if(esRegSource){ try{ esRegSource.close(); }catch(e){} esRegSource = null; }
     var url = fbEndpoint('live_state');
     if(!url || navigator.onLine === false || !('EventSource' in window)) return;
     try{
@@ -37473,13 +37631,31 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       esSource.addEventListener('put', function(ev){
         try{
           var d = JSON.parse(ev.data);
-          if(d && d.data && d.data.data && applyCloudSnapshot(d.data.data, d.data.dataset)){
+          var payload = d && d.data;
+          if(!payload || !payload.data) return;
+          if(payload.deviceId && payload.deviceId === MY_DEVICE_ID) return;
+          if(applyCloudSnapshot(payload.data, payload.dataset)){
             lsSet(LAST_KEY, String(Date.now()));
             lsSet(Q_KEY, '0');
+            clearNsDirty(activeNs());
             refreshNetPill();
+            refreshLiveScreenSilently();
+            say('⚡ दूसरे डिवाइस से लाइव डेटा अपडेट हुआ!');
           }
         }catch(e){}
       });
+    }catch(e){}
+    // Also listen live to global companies_registry so new/edited companies appear instantly across Phone & PC
+    try{
+      var regUrl = fbGlobalEndpoint('companies_registry');
+      if(regUrl){
+        esRegSource = new EventSource(regUrl);
+        esRegSource.addEventListener('put', function(){
+          if(typeof window.mahaSyncCompaniesRegistry === 'function'){
+            window.mahaSyncCompaniesRegistry('pull');
+          }
+        });
+      }
     }catch(e){}
   }
 
@@ -37498,16 +37674,18 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     window.mahaCloudAbort = function(){
       try{ clearTimeout(pushTimer); pushTimer = null; }catch(e){}
       try{ if(esSource){ esSource.close(); esSource = null; } }catch(e){}
+      try{ if(esRegSource){ esRegSource.close(); esRegSource = null; } }catch(e){}
     };
     localStorage.setItem = function(k, v){
       if(window.__MAHA_RESETTING){ origSet(k, v); return; }
       origSet(k, v);
       if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaEcom_|mahaERP_)/.test(k)){
         origSet(Q_KEY, '1');
+        markNsDirty(activeNs());
         refreshNetPill();
         if(navigator.onLine !== false && normalizeFbUrl(lsGet(FB_KEY,''))){
           if(pushTimer) clearTimeout(pushTimer);
-          pushTimer = setTimeout(function(){ mahaCloudPush(false); }, 2500);
+          pushTimer = setTimeout(function(){ mahaCloudPush(false); }, 1800);
         }
       }
     };
@@ -37535,6 +37713,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       + '<div><label>Database Secret / Auth Token (Optional)</label><input id="mcFbAuth" type="password" placeholder="Optional auth token" value="'+escH(fbAuth)+'"></div></div>'
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'
       + '<button type="button" class="meb-btn gold" onclick="mahaCloudSaveCfg()">💾 Save &amp; Sync Now</button>'
+      + '<button type="button" class="meb-btn" style="background:#0284c7;color:#fff" onclick="mahaSyncAllCompaniesNow(true)">🔄 सभी कंपनियाँ सिंक करें</button>'
       + '<button type="button" class="meb-btn" style="background:#0c2240;color:#fff" onclick="mahaCloudPull(true)">⬇ Pull Latest from Cloud</button>'
       + '<button type="button" class="meb-btn" style="background:#16a34a;color:#fff" onclick="mahaCloudDlAutoBackup()">📦 Download Latest Auto-Backup</button>'
       + '</div></div>'
@@ -37564,9 +37743,13 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
   window.addEventListener('online', function(){
     refreshNetPill();
-    if(lsGet(Q_KEY,'0') === '1' && normalizeFbUrl(lsGet(FB_KEY,''))){
-      say('🌐 Internet wapas aa gaya! Pending data Firebase mein auto-sync ho raha hai...');
-      mahaCloudPush(false);
+    if(normalizeFbUrl(lsGet(FB_KEY,''))){
+      if(getDirtyNsCount() > 0 || lsGet(Q_KEY,'0') === '1'){
+        say('🌐 इंटरनेट वापस आ गया! सभी कंपनियों का ऑफलाइन डेटा अपने आप सिंक हो रहा है...');
+        mahaSyncAllCompaniesNow(false);
+      } else {
+        mahaCloudPull(false);
+      }
     }
     startRealtimeStream();
   });
@@ -37580,8 +37763,14 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     runLocalAutoBackup();
     setInterval(runLocalAutoBackup, 1800000);
     setInterval(function(){
-      if(navigator.onLine !== false && lsGet(Q_KEY,'0')==='1' && normalizeFbUrl(lsGet(FB_KEY,''))) mahaCloudPush(false);
-    }, 20000);
+      if(navigator.onLine === false || !normalizeFbUrl(lsGet(FB_KEY,''))) return;
+      if(getDirtyNsCount() > 0 || lsGet(Q_KEY,'0')==='1'){
+        mahaSyncAllCompaniesNow(false);
+      } else if(initialPullDone){
+        // Lightweight live sync fallback for WebViews where SSE pauses
+        mahaCloudPull(false);
+      }
+    }, 15000);
     startRealtimeStream();
     if(navigator.onLine !== false){
       setTimeout(function(){
@@ -43351,6 +43540,7 @@ html.maha-royal-theme .mec-pop-card{background:#111d36;color:#f1f5f9}
       <button type="button" class="mec-tab" data-t="entry" onclick="mecSwitchTab('entry')">➕ नया ऑर्डर एंट्री</button>
       <button type="button" class="mec-tab" data-t="orders" onclick="mecSwitchTab('orders')">📦 सभी ऑर्डर व बैंक पेमेंट</button>
       <button type="button" class="mec-tab" data-t="autoimport" onclick="mecSwitchTab('autoimport')" style="border-color:#0284c7;color:#0369a1">📥 PDF लेबल / पेमेंट रिपोर्ट</button>
+      <button type="button" class="mec-tab" data-t="advanced" onclick="mecSwitchTab('advanced')" style="border-color:#7c3aed;color:#6d28d9">🚀 एडवांस टूल्स (Scan / Claim / GST)</button>
     </div>
     <div class="mec-stage" id="mecStage"></div>
   </div>
@@ -43650,6 +43840,7 @@ html.maha-royal-theme .mec-pop-card{background:#111d36;color:#f1f5f9}
     else if(curTab === 'calc') renderCalculator();
     else if(curTab === 'entry') renderOrderForm();
     else if(curTab === 'autoimport'){ if(typeof window.mecRenderAutoImport === 'function') window.mecRenderAutoImport(); }
+    else if(curTab === 'advanced'){ if(typeof window.mecRenderAdvanced === 'function') window.mecRenderAdvanced(); }
     else renderOrdersList();
   }
 
@@ -44450,6 +44641,16 @@ html.maha-royal-theme .mec-recon-bar{background:#0f192e;border-color:#233554}
   function findStockFuzzy(name, sku){
     var list = getErpStockList();
     if(!list.length) return null;
+    try{
+      if(typeof window.mecLookupSkuMap === 'function'){
+        var mapped = window.mecLookupSkuMap(sku, name);
+        if(mapped && mapped.erpItem){
+          var mLow = String(mapped.erpItem).trim().toLowerCase();
+          var mFound = list.find(function(x){ return x && String(x.name||'').trim().toLowerCase() === mLow; });
+          if(mFound) return mFound;
+        }
+      }
+    }catch(e){}
     var q1 = String(name||'').trim().toLowerCase();
     var q2 = String(sku||'').trim().toLowerCase();
     var exact = list.find(function(x){
@@ -45801,6 +46002,740 @@ html.maha-royal-theme .mec-recon-bar{background:#0f192e;border-color:#233554}
   }
 
   window.mecRenderAutoImport = renderAutoImport;
+})();
+</script>
+
+
+<!-- ===== MAHA ONLINE SALE: 5 ADVANCED TOOLS (SCAN, CLAIMS, SKU MAP, GST GSTR-1/TCS, PROFIT/AD ALERTS) ===== -->
+<style id="mahaEcomAdvCss">
+.mec-scan-box{
+  display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px;border-radius:11px;
+  background:linear-gradient(135deg,#eef2ff,#f0f9ff);border:1.5px solid #818cf8;margin-bottom:12px;
+}
+html.maha-royal-theme .mec-scan-box{background:linear-gradient(135deg,#171e3a,#0e243d);border-color:#4f46e5}
+.mec-scan-in{
+  flex:1;min-width:210px;padding:10px 12px;border-radius:9px;border:2px solid #4f46e5;
+  font-size:14px;font-weight:700;background:#fff;color:#0f172a;
+}
+html.maha-royal-theme .mec-scan-in{background:#0b1324;color:#f8fafc;border-color:#6366f1}
+.mec-cam-wrap{
+  position:relative;width:100%;max-width:440px;margin:0 auto 12px;border-radius:12px;
+  overflow:hidden;border:2px solid #38bdf8;background:#000;
+}
+.mec-cam-wrap video{width:100%;display:block;max-height:260px;object-fit:cover}
+.mec-cam-line{
+  position:absolute;left:10%;right:10%;top:50%;height:2px;background:#ef4444;
+  box-shadow:0 0 10px #ef4444;pointer-events:none;
+}
+.mec-alert-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;font-size:11px;font-weight:800}
+.mec-alert-pill.red{background:#fee2e2;color:#b91c1c}
+.mec-alert-pill.yel{background:#fef3c7;color:#b45309}
+.mec-alert-pill.grn{background:#dcfce7;color:#15803d}
+.mec-thumb{width:42px;height:42px;object-fit:cover;border-radius:6px;border:1px solid #cbd5e1;cursor:pointer}
+</style>
+
+<script id="mahaOnlineSaleAdvJs">
+(function(){
+  var ORD_KEY   = 'mahaEcom_orders_v1';
+  var CARD_KEY  = 'mahaEcom_rateCards_v1';
+  var CLAIM_KEY = 'mahaEcom_claims_v1';
+  var SKU_KEY   = 'mahaEcom_skuMap_v1';
+  var AD_KEY    = 'mahaEcom_adSpend_v1';
+  var PLATFORMS = ['Amazon','Flipkart','Meesho','JioMart','Blinkit / Zepto','BigBasket','Own Website / WhatsApp','Other'];
+
+  var advTab = 'scan'; // 'scan' | 'claims' | 'skumap' | 'gst' | 'profit'
+  var scanSt = { mode:'dispatch', autoStock:true, camOn:false, log:[], lastMsg:'' };
+  var camStream = null, camTimer = null;
+  var gstFlt = { month: new Date().toISOString().slice(0,7), plat:'', tcsPct: 0.5, tdsPct: 0.1, homeState: 'Uttar Pradesh' };
+  var claimProofB64 = '';
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r2(v){ return Math.round((Number(v)||0)*100)/100; }
+  function inr(v){ var n = Math.round(Number(v)||0); try{ return '₹' + n.toLocaleString('en-IN'); }catch(e){ return '₹' + n; } }
+  function todayIso(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function say(m){ if(typeof toast === 'function') toast(m); }
+
+  function loadJson(k, def){ try{ var v = JSON.parse(localStorage.getItem(k)||'null'); return v != null ? v : def; }catch(e){ return def; } }
+  function saveJson(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+
+  function loadOrders(){ var a = loadJson(ORD_KEY, []); return Array.isArray(a) ? a : []; }
+  function saveOrders(a){ saveJson(ORD_KEY, a); }
+  function loadClaims(){ var a = loadJson(CLAIM_KEY, []); return Array.isArray(a) ? a : []; }
+  function saveClaims(a){ saveJson(CLAIM_KEY, a); }
+  function loadSkuMap(){ var a = loadJson(SKU_KEY, []); return Array.isArray(a) ? a : []; }
+  function saveSkuMap(a){ saveJson(SKU_KEY, a); }
+  function loadAds(){ var a = loadJson(AD_KEY, []); return Array.isArray(a) ? a : []; }
+  function saveAds(a){ saveJson(AD_KEY, a); }
+  function loadCards(){ var a = loadJson(CARD_KEY, []); return Array.isArray(a) ? a : []; }
+
+  function getOrdNo(o){ return String((o && (o.orderNo || o.orderId)) || '').trim(); }
+  function getOrdTotal(o){ return num(o && (o.totalVal != null ? o.totalVal : o.sellPrice)); }
+  function getOrdExp(o){ return num(o && (o.expectedSettle != null ? o.expectedSettle : o.expectedNet)); }
+  function getOrdCharges(o){ return num(o && (o.panelCharges != null ? o.panelCharges : (num(o.panelFee)+num(o.shipFee)+num(o.gstFee)))); }
+
+  function getErpStockList(){
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      if(D && Array.isArray(D.stock)) return D.stock;
+      var s = JSON.parse(localStorage.getItem('erpC5_stock') || '[]');
+      return Array.isArray(s) ? s : [];
+    }catch(e){ return []; }
+  }
+  function adjustStockQty(itemName, delta){
+    if(!itemName || !delta) return false;
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      var low = String(itemName).trim().toLowerCase();
+      var changed = false;
+      if(D && Array.isArray(D.stock)){
+        var it = D.stock.find(function(x){ return x && String(x.name||'').trim().toLowerCase() === low; });
+        if(it){ it.qty = Math.max(0, r2(num(it.qty) + delta)); changed = true; }
+      }
+      if(changed){
+        if(typeof save === 'function') save('stock');
+        else if(D && Array.isArray(D.stock)) localStorage.setItem('erpC5_stock', JSON.stringify(D.stock));
+      }
+      return changed;
+    }catch(e){ return false; }
+  }
+
+  /* Exported SKU Map lookup for PDF/CSV importer */
+  window.mecLookupSkuMap = function(sku, itemName){
+    var map = loadSkuMap();
+    if(!map.length) return null;
+    var sLow = String(sku||'').trim().toLowerCase();
+    var nLow = String(itemName||'').trim().toLowerCase();
+    return map.find(function(m){
+      var k = String(m.panelSku||'').trim().toLowerCase();
+      return k && ((sLow && k === sLow) || (nLow && (k === nLow || nLow.indexOf(k) !== -1)));
+    }) || null;
+  };
+
+  /* Audio beep for barcode scanner (works 100% offline) */
+  function beep(ok){
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if(!AC) return;
+      var ctx = new AC();
+      var osc = ctx.createOscillator();
+      var g = ctx.createGain();
+      osc.type = ok ? 'sine' : 'sawtooth';
+      osc.frequency.value = ok ? 980 : 280;
+      g.gain.value = 0.16;
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start();
+      setTimeout(function(){ osc.stop(); ctx.close(); }, ok ? 120 : 260);
+    }catch(e){}
+  }
+
+  /* ===================== 1. BARCODE / AWB SCANNER ===================== */
+  function stopCamera(){
+    if(camTimer){ clearInterval(camTimer); camTimer = null; }
+    if(camStream){
+      try{ camStream.getTracks().forEach(function(t){ t.stop(); }); }catch(e){}
+      camStream = null;
+    }
+    scanSt.camOn = false;
+  }
+
+  window.mecToggleScanCam = async function(){
+    if(scanSt.camOn){ stopCamera(); renderAdvanced(); return; }
+    if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+      say('⚠️ इस डिवाइस में कैमरा एक्सेस उपलब्ध नहीं है — नीचे बॉक्स में USB/Bluetooth स्कैनर या नंबर डालें।');
+      return;
+    }
+    try{
+      camStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } });
+      scanSt.camOn = true;
+      renderAdvanced();
+      setTimeout(function(){
+        var v = document.getElementById('mecScanVideo');
+        if(v && camStream){ v.srcObject = camStream; v.play().catch(function(){}); }
+        if('BarcodeDetector' in window){
+          try{
+            var det = new window.BarcodeDetector({ formats: ['code_128','code_39','ean_13','qr_code','itf','codabar'] });
+            var lastCode = '', lastTs = 0;
+            camTimer = setInterval(function(){
+              var vid = document.getElementById('mecScanVideo');
+              if(!vid || vid.readyState < 2) return;
+              det.detect(vid).then(function(codes){
+                if(codes && codes.length){
+                  var val = String(codes[0].rawValue||'').trim();
+                  var now = Date.now();
+                  if(val && (val !== lastCode || now - lastTs > 2500)){
+                    lastCode = val; lastTs = now;
+                    window.mecProcessScanCode(val);
+                  }
+                }
+              }).catch(function(){});
+            }, 450);
+          }catch(e){}
+        } else {
+          scanSt.lastMsg = '📷 कैमरा चालू है (ऑटो बारकोड डिटेक्टर इस ब्राउज़र में सीमित है — नीचे बॉक्स में USB/Bluetooth स्कैनर से तुरंत स्कैन करें)।';
+          var mEl = document.getElementById('mecScanMsg');
+          if(mEl) mEl.textContent = scanSt.lastMsg;
+        }
+      }, 120);
+    }catch(e){
+      say('⚠️ कैमरा अनुमति नहीं मिली: ' + (e && e.message || e));
+    }
+  };
+
+  window.mecProcessScanCode = function(rawCode){
+    var code = String(rawCode || (document.getElementById('mecScanInput')||{}).value || '').trim();
+    if(!code) return;
+    var inp = document.getElementById('mecScanInput');
+    if(inp){ inp.value = ''; inp.focus(); }
+
+    var low = code.toLowerCase();
+    var orders = loadOrders();
+    var o = orders.find(function(x){
+      return (x.awb && String(x.awb).trim().toLowerCase() === low)
+        || (getOrdNo(x).toLowerCase() === low);
+    });
+
+    var ts = new Date().toLocaleTimeString('en-IN', { hour:'2-digit', minute:'2-digit', second:'2-digit' });
+    if(!o){
+      beep(false);
+      scanSt.lastMsg = '❌ ऑर्डर नहीं मिला: "' + code + '" — पहले PDF लेबल या ऑर्डर शीट इम्पोर्ट करें।';
+      scanSt.log.unshift({ ts:ts, code:code, ok:false, msg:'ऑर्डर नहीं मिला' });
+      renderAdvanced(); return;
+    }
+
+    var mapped = window.mecLookupSkuMap(o.sku, o.itemName);
+    var targetStockName = (mapped && mapped.erpItem) ? mapped.erpItem : o.itemName;
+    var mult = (mapped && num(mapped.packQty) > 0) ? num(mapped.packQty) : 1;
+    var qtyUnits = Math.max(1, num(o.qty)||1) * mult;
+
+    if(scanSt.mode === 'dispatch'){
+      if(o.status === 'Dispatched' || o.status === 'Delivered'){
+        beep(false);
+        scanSt.lastMsg = '⚠️ डुप्लीकेट स्कैन! ' + getOrdNo(o) + ' (' + o.itemName + ') पहले से ' + o.status + ' है।';
+        scanSt.log.unshift({ ts:ts, code:code, ok:false, msg:'डुप्लीकेट ('+o.status+') — '+o.itemName });
+        renderAdvanced(); return;
+      }
+      o.status = 'Dispatched';
+      o.dispatchDate = todayIso();
+      var stkNote = '';
+      if(scanSt.autoStock && !o.stockDeducted){
+        if(adjustStockQty(targetStockName, -qtyUnits)){ o.stockDeducted = true; stkNote = ' • स्टॉक -' + qtyUnits; }
+      }
+      saveOrders(orders);
+      beep(true);
+      scanSt.lastMsg = '✅ डिस्पैच हुआ: ' + getOrdNo(o) + ' • ' + o.itemName + ' (×' + o.qty + ')' + stkNote;
+      scanSt.log.unshift({ ts:ts, code:getOrdNo(o), ok:true, msg:'🚚 Dispatched • ' + o.itemName + stkNote });
+    } else {
+      var targetRet = scanSt.mode === 'rto' ? 'RTO' : 'Customer Return';
+      if((o.status === 'RTO' || o.status === 'Customer Return') && o.restocked){
+        beep(false);
+        scanSt.lastMsg = '⚠️ यह रिटर्न पहले ही रिसीव व री-स्टॉक हो चुका है: ' + getOrdNo(o);
+        scanSt.log.unshift({ ts:ts, code:code, ok:false, msg:'पहले ही री-स्टॉक हो चुका है' });
+        renderAdvanced(); return;
+      }
+      o.status = targetRet;
+      var rsNote = '';
+      if(scanSt.autoStock && !o.restocked){
+        if(adjustStockQty(targetStockName, qtyUnits)){ o.restocked = true; rsNote = ' • री-स्टॉक +' + qtyUnits; }
+      }
+      saveOrders(orders);
+      beep(true);
+      scanSt.lastMsg = '↩️ रिटर्न रिसीव: ' + getOrdNo(o) + ' (' + targetRet + ') • ' + o.itemName + rsNote;
+      scanSt.log.unshift({ ts:ts, code:getOrdNo(o), ok:true, msg:'↩️ ' + targetRet + ' • ' + o.itemName + rsNote });
+    }
+    scanSt.log = scanSt.log.slice(0, 40);
+    renderAdvanced();
+    setTimeout(function(){ var el = document.getElementById('mecScanInput'); if(el) el.focus(); }, 60);
+  };
+
+  /* ===================== 2. CLAIM / SPF / SAFE-T TRACKER ===================== */
+  window.mecPickClaimProof = function(inp){
+    var f = inp.files && inp.files[0];
+    if(!f) return;
+    var fr = new FileReader();
+    fr.onload = function(){
+      var img = new Image();
+      img.onload = function(){
+        var cv = document.createElement('canvas');
+        var max = 480, w = img.width, h = img.height;
+        if(w > max || h > max){ var r = Math.min(max/w, max/h); w = Math.round(w*r); h = Math.round(h*r); }
+        cv.width = w; cv.height = h;
+        cv.getContext('2d').drawImage(img, 0, 0, w, h);
+        claimProofB64 = cv.toDataURL('image/jpeg', 0.65);
+        say('📸 प्रूफ फोटो जुड़ गई!');
+        var pv = document.getElementById('mecClaimPrev');
+        if(pv){ pv.src = claimProofB64; pv.style.display = 'inline-block'; }
+      };
+      img.src = fr.result;
+    };
+    fr.readAsDataURL(f);
+  };
+
+  window.mecPrefillClaimOrder = function(ordId){
+    if(!ordId) return;
+    var o = loadOrders().find(function(x){ return x.id === ordId; });
+    if(!o) return;
+    var setV = function(id, v){ var el = document.getElementById(id); if(el) el.value = v; };
+    setV('mcPlat', o.platform || 'Amazon');
+    setV('mcOrdNo', getOrdNo(o));
+    setV('mcItem', o.itemName || '');
+    setV('mcAmt', r2(getOrdExp(o) || getOrdTotal(o)));
+  };
+
+  window.mecSaveClaim = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var ordNo = g('mcOrdNo');
+    if(!ordNo){ say('⚠️ Order ID ज़रूरी है'); return; }
+    var list = loadClaims();
+    list.unshift({
+      id: 'CLM-' + Date.now().toString().slice(-6),
+      date: g('mcDate') || todayIso(),
+      platform: g('mcPlat') || 'Amazon',
+      orderNo: ordNo,
+      itemName: g('mcItem') || 'Online Item',
+      reason: g('mcReason') || 'Damaged Return',
+      ticketNo: g('mcTicket'),
+      claimAmt: r2(num(g('mcAmt'))),
+      approvedAmt: r2(num(g('mcAppAmt'))),
+      status: g('mcStatus') || 'Open / To File',
+      notes: g('mcNotes'),
+      proof: claimProofB64 || ''
+    });
+    saveClaims(list);
+    claimProofB64 = '';
+    say('🛡️ क्लेम टिकट सेव हो गया!');
+    renderAdvanced();
+  };
+
+  window.mecUpdateClaimStatus = function(id, newSt){
+    var list = loadClaims();
+    var c = list.find(function(x){ return x.id === id; });
+    if(!c) return;
+    c.status = newSt;
+    if(newSt === 'Approved & Paid' && !c.approvedAmt){
+      var v = prompt('पैनल से कितना क्लेम अमाउंट (₹) पास होकर मिला?', String(c.claimAmt||0));
+      if(v !== null) c.approvedAmt = r2(num(v));
+    }
+    saveClaims(list);
+    say('✅ क्लेम स्टेटस अपडेट: ' + newSt);
+    renderAdvanced();
+  };
+
+  window.mecDeleteClaim = function(id){
+    if(!confirm('यह क्लेम रिकॉर्ड डिलीट करें?')) return;
+    saveClaims(loadClaims().filter(function(x){ return x.id !== id; }));
+    renderAdvanced();
+  };
+
+  /* ===================== 3. PANEL SKU -> ERP STOCK MAPPING ===================== */
+  window.mecSaveSkuMap = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var pSku = g('msPanelSku'), erpIt = g('msErpItem');
+    if(!pSku || !erpIt){ say('⚠️ Panel SKU और ERP स्टॉक आइटम दोनों चुनें'); return; }
+    var list = loadSkuMap();
+    var idx = list.findIndex(function(x){ return String(x.panelSku).toLowerCase() === pSku.toLowerCase(); });
+    var rec = { id: idx>=0 ? list[idx].id : ('SKM-'+Date.now().toString().slice(-5)), platform: g('msPlat')||'All Panels', panelSku: pSku, erpItem: erpIt, packQty: Math.max(1, num(g('msPackQty'))||1) };
+    if(idx >= 0) list[idx] = rec; else list.unshift(rec);
+    saveSkuMap(list);
+    say('🔗 SKU मैपिंग सेव हो गई!');
+    renderAdvanced();
+  };
+  window.mecDeleteSkuMap = function(id){
+    saveSkuMap(loadSkuMap().filter(function(x){ return x.id !== id; }));
+    renderAdvanced();
+  };
+
+  /* ===================== 4. ONLINE GST (GSTR-1 B2C + TCS/TDS) ===================== */
+  function pincodeToState(cityStr){
+    var s = String(cityStr || '');
+    var states = ['Uttar Pradesh','Maharashtra','Delhi','Gujarat','Karnataka','Tamil Nadu','West Bengal','Rajasthan','Haryana','Punjab','Madhya Pradesh','Bihar','Telangana','Andhra Pradesh','Kerala','Odisha','Jharkhand','Assam','Chhattisgarh','Uttarakhand','Himachal Pradesh','Jammu & Kashmir','Goa'];
+    for(var i=0;i<states.length;i++){
+      if(s.toLowerCase().indexOf(states[i].toLowerCase()) !== -1) return states[i];
+    }
+    var pm = s.match(/\b(\d{6})\b/);
+    if(pm){
+      var p2 = parseInt(pm[1].slice(0,2), 10);
+      if(p2 === 11) return 'Delhi';
+      if(p2 >= 12 && p2 <= 13) return 'Haryana';
+      if(p2 >= 14 && p2 <= 16) return 'Punjab';
+      if(p2 === 17) return 'Himachal Pradesh';
+      if(p2 >= 18 && p2 <= 19) return 'Jammu & Kashmir';
+      if(p2 >= 20 && p2 <= 28) return 'Uttar Pradesh';
+      if(p2 >= 30 && p2 <= 34) return 'Rajasthan';
+      if(p2 >= 36 && p2 <= 39) return 'Gujarat';
+      if(p2 >= 40 && p2 <= 44) return 'Maharashtra';
+      if(p2 >= 45 && p2 <= 48) return 'Madhya Pradesh';
+      if(p2 === 49) return 'Chhattisgarh';
+      if(p2 >= 50 && p2 <= 50) return 'Telangana';
+      if(p2 >= 51 && p2 <= 53) return 'Andhra Pradesh';
+      if(p2 >= 56 && p2 <= 59) return 'Karnataka';
+      if(p2 >= 60 && p2 <= 64) return 'Tamil Nadu';
+      if(p2 >= 67 && p2 <= 69) return 'Kerala';
+      if(p2 >= 70 && p2 <= 74) return 'West Bengal';
+      if(p2 >= 75 && p2 <= 77) return 'Odisha';
+      if(p2 === 78) return 'Assam';
+      if(p2 >= 80 && p2 <= 85) return 'Bihar';
+    }
+    return 'Other / Unspecified';
+  }
+
+  function buildGstData(){
+    var homeSt = (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.state) || gstFlt.homeState || 'Uttar Pradesh';
+    var orders = loadOrders().filter(function(o){
+      if(gstFlt.month && (o.orderDate||'').slice(0,7) !== gstFlt.month) return false;
+      if(gstFlt.plat && o.platform !== gstFlt.plat) return false;
+      if(o.status === 'Cancelled') return false;
+      return true;
+    });
+    var stMap = Object.create(null);
+    var pMap = Object.create(null);
+    var totGross=0, totRet=0, totTaxable=0, totCgst=0, totSgst=0, totIgst=0, totTcs=0, totTds=0;
+
+    orders.forEach(function(o){
+      var tv = getOrdTotal(o);
+      var isRet = (o.status === 'RTO' || o.status === 'Customer Return');
+      var gstRate = o.category === 'Food' ? 5 : 18;
+      var st = pincodeToState(o.city);
+      var sign = isRet ? -1 : 1;
+      if(isRet) totRet += tv; else totGross += tv;
+
+      var taxable = r2((tv / (1 + gstRate/100)) * sign);
+      var tax = r2((tv - (tv / (1 + gstRate/100))) * sign);
+      var isIntra = st.toLowerCase() === homeSt.toLowerCase();
+      var cg = isIntra ? r2(tax/2) : 0, sg = isIntra ? r2(tax/2) : 0, ig = isIntra ? 0 : tax;
+
+      var sk = st + '||' + gstRate;
+      if(!stMap[sk]) stMap[sk] = { state:st, rate:gstRate, orders:0, returns:0, taxable:0, cgst:0, sgst:0, igst:0 };
+      if(isRet) stMap[sk].returns++; else stMap[sk].orders++;
+      stMap[sk].taxable = r2(stMap[sk].taxable + taxable);
+      stMap[sk].cgst = r2(stMap[sk].cgst + cg);
+      stMap[sk].sgst = r2(stMap[sk].sgst + sg);
+      stMap[sk].igst = r2(stMap[sk].igst + ig);
+
+      var p = o.platform || 'Other';
+      if(!pMap[p]) pMap[p] = { taxable:0, tcs:0, tds:0, orders:0 };
+      if(!isRet) pMap[p].orders++;
+      pMap[p].taxable = r2(pMap[p].taxable + taxable);
+      totTaxable = r2(totTaxable + taxable);
+      totCgst = r2(totCgst + cg); totSgst = r2(totSgst + sg); totIgst = r2(totIgst + ig);
+    });
+
+    Object.keys(pMap).forEach(function(p){
+      var netT = Math.max(0, pMap[p].taxable);
+      pMap[p].tcs = r2(netT * num(gstFlt.tcsPct) / 100);
+      pMap[p].tds = r2(netT * num(gstFlt.tdsPct) / 100);
+      totTcs = r2(totTcs + pMap[p].tcs);
+      totTds = r2(totTds + pMap[p].tds);
+    });
+
+    return { homeSt:homeSt, stList:Object.keys(stMap).map(function(k){ return stMap[k]; }), pMap:pMap, totGross:totGross, totRet:totRet, totTaxable:totTaxable, totCgst:totCgst, totSgst:totSgst, totIgst:totIgst, totTcs:totTcs, totTds:totTds };
+  }
+
+  window.mecExportGstCsv = function(){
+    var g = buildGstData();
+    var lines = [['Place of Supply (State)','GST Rate %','Net Orders','Returns','Net Taxable Value','CGST','SGST','IGST','Total Tax'].join(',')];
+    g.stList.forEach(function(r){
+      lines.push([r.state, r.rate+'%', r.orders, r.returns, r.taxable, r.cgst, r.sgst, r.igst, r2(r.cgst+r.sgst+r.igst)].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','));
+    });
+    lines.push('');
+    lines.push(['Platform','Net Orders','Net Taxable Value','TCS ('+gstFlt.tcsPct+'%)','TDS 194-O ('+gstFlt.tdsPct+'%)'].join(','));
+    Object.keys(g.pMap).forEach(function(p){
+      var x = g.pMap[p];
+      lines.push([p, x.orders, x.taxable, x.tcs, x.tds].map(function(v){ return '"'+String(v).replace(/"/g,'""')+'"'; }).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'GSTR1_B2C_TCS_Online_' + (gstFlt.month||'All') + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    say('📥 CA-रेडी GSTR-1 व TCS/TDS शीट डाउनलोड हो गई!');
+  };
+
+  /* ===================== 5. LOSS-MAKING SKU & AD-SPEND ALERTS ===================== */
+  window.mecAddAdSpend = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value.trim() : ''; };
+    var amt = num(g('maAmt'));
+    if(amt <= 0){ say('⚠️ Ad Spend रकम डालें'); return; }
+    var list = loadAds();
+    list.unshift({ id:'AD-'+Date.now().toString().slice(-5), date: g('maDate')||todayIso(), platform: g('maPlat')||'Amazon', itemName: g('maItem')||'All Items', amount: r2(amt) });
+    saveAds(list);
+    say('📢 Ad Spend रिकॉर्ड सेव हुआ!');
+    renderAdvanced();
+  };
+  window.mecDeleteAdSpend = function(id){
+    saveAds(loadAds().filter(function(x){ return x.id !== id; }));
+    renderAdvanced();
+  };
+
+  /* ===================== UI RENDERERS ===================== */
+  window.mecSwitchAdvTab = function(t){
+    if(advTab === 'scan' && t !== 'scan') stopCamera();
+    advTab = t;
+    renderAdvanced();
+  };
+  window.mecSetScanOpt = function(k, v){ scanSt[k] = v; renderAdvanced(); };
+  window.mecSetGstFlt = function(k, v){ gstFlt[k] = v; renderAdvanced(); };
+
+  function renderSubScan(){
+    var logRows = scanSt.log.length ? scanSt.log.map(function(l){
+      return '<tr><td>'+esc(l.ts)+'</td><td><b>'+esc(l.code)+'</b></td><td><span class="mec-badge '+(l.ok?'ok':'bad')+'">'+esc(l.msg)+'</span></td></tr>';
+    }).join('') : '<tr><td colspan="3" style="text-align:center;color:#64748b;padding:14px">अभी तक कोई पार्सल स्कैन नहीं हुआ। ऊपर कैमरा खोलें या बारकोड स्कैनर से AWB/Order ID स्कैन करें।</td></tr>';
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📱 कैमरा बारकोड / AWB स्कैन डिस्पैच व रिटर्न (Zero-Error Packing)</span>'
+      + '    <button type="button" class="btn primary" style="padding:5px 11px;font-size:11.5px;background:'+(scanSt.camOn?'#dc2626':'#4f46e5')+'" onclick="mecToggleScanCam()">'+(scanSt.camOn?'⏹ कैमरा बंद करें':'📷 कैमरा स्कैनर खोलें')+'</button>'
+      + '  </h3>'
+      + '  <div class="mec-recon-bar" style="margin-top:0">'
+      + '    <label style="font-size:12px;font-weight:700">स्कैन मोड: <select class="mec-in-sm" style="width:auto;display:inline-block" onchange="mecSetScanOpt(\'mode\',this.value)">'
+      + '      <option value="dispatch"'+(scanSt.mode==='dispatch'?' selected':'')+'>🚚 डिस्पैच पैकिंग (Dispatched मार्क + स्टॉक घटाएं)</option>'
+      + '      <option value="rto"'+(scanSt.mode==='rto'?' selected':'')+'>↩️ RTO रिसीव (RTO मार्क + ऑटो री-स्टॉक)</option>'
+      + '      <option value="return"'+(scanSt.mode==='return'?' selected':'')+'>🔄 Customer Return रिसीव (Return + ऑटो री-स्टॉक)</option>'
+      + '    </select></label>'
+      + '    <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" '+(scanSt.autoStock?'checked':'')+' onchange="mecSetScanOpt(\'autoStock\',this.checked)"> ERP स्टॉक ऑटो अपडेट करें</label>'
+      + '  </div>'
+      + (scanSt.camOn ? '<div class="mec-cam-wrap"><video id="mecScanVideo" autoplay playsinline muted></video><div class="mec-cam-line"></div></div>' : '')
+      + '  <div class="mec-scan-box">'
+      + '    <input id="mecScanInput" class="mec-scan-in" placeholder="🔍 यहाँ AWB या Order ID स्कैन करें (USB/Bluetooth Scanner या टाइप करके Enter दबाएं)..." onkeydown="if(event.key===\'Enter\'){event.preventDefault();mecProcessScanCode();}">'
+      + '    <button type="button" class="btn primary" style="background:#059669" onclick="mecProcessScanCode()">✅ स्कैन / अपडेट</button>'
+      + '  </div>'
+      + (scanSt.lastMsg ? '<div id="mecScanMsg" class="mec-prog">'+esc(scanSt.lastMsg)+'</div>' : '')
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>समय</th><th>Order ID / AWB</th><th>रिज़ल्ट</th></tr></thead><tbody>'+logRows+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  function renderSubClaims(){
+    var claims = loadClaims();
+    var retOrders = loadOrders().filter(function(o){ return o.status==='RTO' || o.status==='Customer Return' || o.payStatus==='Deducted'; });
+    var openAmt=0, appAmt=0, urgent=0;
+    var todayMs = Date.now();
+
+    var rows = claims.length ? claims.map(function(c){
+      var isOpen = (c.status === 'Open / To File' || c.status === 'Filed / Under Review');
+      if(isOpen) openAmt += num(c.claimAmt);
+      if(c.status === 'Approved & Paid') appAmt += num(c.approvedAmt || c.claimAmt);
+      var daysPassed = Math.floor((todayMs - new Date(c.date||todayIso()).getTime()) / 86400000);
+      var daysLeft = 7 - daysPassed;
+      var dlHtml = '';
+      if(c.status === 'Open / To File'){
+        if(daysLeft <= 2){ urgent++; dlHtml = '<span class="mec-alert-pill red">⏰ '+(daysLeft<=0?'Deadline ओवर!':(daysLeft+' दिन बाकी'))+'</span>'; }
+        else dlHtml = '<span class="mec-alert-pill yel">⏳ '+daysLeft+' दिन बाकी</span>';
+      } else if(c.status === 'Approved & Paid'){
+        dlHtml = '<span class="mec-alert-pill grn">✅ मिला: '+inr(c.approvedAmt||c.claimAmt)+'</span>';
+      } else {
+        dlHtml = '<span class="mec-badge info">'+esc(c.status)+'</span>';
+      }
+      return '<tr>'
+        + '<td>'+esc(c.date)+'<br><b>'+esc(c.platform)+'</b></td>'
+        + '<td><b>'+esc(c.orderNo)+'</b>'+(c.ticketNo?'<br><small>Ticket: '+esc(c.ticketNo)+'</small>':'')+'</td>'
+        + '<td>'+esc(c.itemName)+'<br><small style="color:#64748b">'+esc(c.reason)+'</small></td>'
+        + '<td><b>'+inr(c.claimAmt)+'</b>'+(c.proof?'<br><img class="mec-thumb" src="'+c.proof+'" onclick="window.open(this.src)" title="Proof Photo">':'')+'</td>'
+        + '<td>'+dlHtml+'</td>'
+        + '<td style="white-space:nowrap">'
+        + (c.status==='Open / To File' ? '<button type="button" class="mec-btn-sm b" onclick="mecUpdateClaimStatus(\''+esc(c.id)+'\',\'Filed / Under Review\')">📤 फाइल किया</button>' : '')
+        + (c.status!=='Approved & Paid' ? '<button type="button" class="mec-btn-sm g" onclick="mecUpdateClaimStatus(\''+esc(c.id)+'\',\'Approved & Paid\')">💰 पास हुआ</button>' : '')
+        + '<button type="button" class="mec-btn-sm r" onclick="mecDeleteClaim(\''+esc(c.id)+'\')">🗑️</button>'
+        + '</td></tr>';
+    }).join('') : '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:18px">कोई क्लेम टिकट नहीं है। ऊपर फॉर्म से Damaged Return / Wrong Item / Short Payment क्लेम जोड़ें।</td></tr>';
+
+    return ''
+      + '<div class="mec-kpi-grid">'
+      + '  <div class="mec-kpi warn"><div class="k-lbl">ओपन क्लेम राशि</div><div class="k-val">'+inr(openAmt)+'</div><div class="k-sub">'+claims.length+' कुल टिकट</div></div>'
+      + '  <div class="mec-kpi green"><div class="k-lbl">रिकवर हुआ (Approved)</div><div class="k-val">'+inr(appAmt)+'</div><div class="k-sub">अकाउंट में पास</div></div>'
+      + '  <div class="mec-kpi red"><div class="k-lbl">अर्जेंट (≤2 दिन बाकी)</div><div class="k-val">'+urgent+'</div><div class="k-sub">7-दिन की डेडलाइन</div></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>🛡️ नया Claim / SPF / Safe-T टिकट जोड़ें</span></h3>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>रिटर्न ऑर्डर से चुनें (Optional)</label><select onchange="mecPrefillClaimOrder(this.value)"><option value="">-- रिटर्न/RTO ऑर्डर चुनें --</option>'+retOrders.slice(0,40).map(function(o){ return '<option value="'+esc(o.id)+'">'+esc(o.platform+' • '+getOrdNo(o)+' • '+o.itemName)+'</option>'; }).join('')+'</select></div>'
+      + '    <div class="mec-f"><label>पैनल</label><select id="mcPlat">'+PLATFORMS.map(function(p){ return '<option>'+esc(p)+'</option>'; }).join('')+'</select></div>'
+      + '    <div class="mec-f"><label>Order ID *</label><input id="mcOrdNo" placeholder="Order ID"></div>'
+      + '    <div class="mec-f"><label>आइटम का नाम</label><input id="mcItem" placeholder="Fan / Masala"></div>'
+      + '    <div class="mec-f"><label>घटना/रिटर्न तारीख</label><input id="mcDate" type="date" value="'+todayIso()+'"></div>'
+      + '    <div class="mec-f"><label>क्लेम कारण</label><select id="mcReason"><option>Damaged Return (टूटा मिला)</option><option>Wrong / Used Item Returned</option><option>Missing Item / Empty Box</option><option>Short Payment / Overcharged</option><option>Lost in Transit</option><option>Weight Discrepancy</option></select></div>'
+      + '    <div class="mec-f"><label>Ticket / Safe-T / SPF ID</label><input id="mcTicket" placeholder="e.g. SPF-88912"></div>'
+      + '    <div class="mec-f"><label>क्लेम राशि (₹)</label><input id="mcAmt" type="number" placeholder="0"></div>'
+      + '    <div class="mec-f"><label>स्टेटस</label><select id="mcStatus"><option>Open / To File</option><option>Filed / Under Review</option><option>Approved & Paid</option><option>Rejected</option></select></div>'
+      + '    <div class="mec-f"><label>प्रूफ फोटो (अनबॉक्सिंग/टूटा माल)</label><input type="file" accept="image/*" onchange="mecPickClaimProof(this)"><img id="mecClaimPrev" class="mec-thumb" style="display:none;margin-top:4px"></div>'
+      + '    <div class="mec-f"><label>नोट्स</label><input id="mcNotes" placeholder="पैकिंग/वीडियो नोट्स"></div>'
+      + '  </div>'
+      + '  <div style="margin-top:10px;text-align:right"><button type="button" class="btn primary" onclick="mecSaveClaim()">💾 क्लेम सेव करें</button></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>📋 सभी Claim / SPF / Safe-T टिकट ('+claims.length+')</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>तारीख / पैनल</th><th>Order / Ticket</th><th>आइटम व कारण</th><th>क्लेम ₹ / फोटो</th><th>डेडलाइन / स्टेटस</th><th>एक्शन</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  function renderSubSkuMap(){
+    var map = loadSkuMap();
+    var stk = getErpStockList();
+    var stkOpts = '<option value="">-- ERP स्टॉक आइटम चुनें --</option>' + stk.map(function(s){ return '<option value="'+esc(s.name)+'">'+esc(s.name)+' (स्टॉक: '+num(s.qty)+')</option>'; }).join('');
+    var rows = map.length ? map.map(function(m){
+      return '<tr><td><b>'+esc(m.platform)+'</b></td><td><code>'+esc(m.panelSku)+'</code></td><td><b>'+esc(m.erpItem)+'</b></td><td>×'+m.packQty+' pcs</td><td><button type="button" class="mec-btn-sm r" onclick="mecDeleteSkuMap(\''+esc(m.id)+'\')">🗑️</button></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:16px">अभी कोई SKU मैपिंग नहीं है। एक बार पैनल SKU को अपने ERP आइटम से जोड़ दें, फिर PDF/Excel अपलोड पर 100% सटीक स्टॉक कटेगा।</td></tr>';
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>🔗 पैनल SKU / ASIN / FSN → ERP स्टॉक ऑटो-मैपिंग</span></h3>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>पैनल</label><select id="msPlat"><option>All Panels</option>'+PLATFORMS.map(function(p){ return '<option>'+esc(p)+'</option>'; }).join('')+'</select></div>'
+      + '    <div class="mec-f"><label>पैनल SKU / ASIN / FSN / प्रोडक्ट नाम *</label><input id="msPanelSku" placeholder="e.g. B09XYZ123 या FAN-1200-COMBO2"></div>'
+      + '    <div class="mec-f"><label>ERP स्टॉक आइटम *</label><select id="msErpItem">'+stkOpts+'</select></div>'
+      + '    <div class="mec-f"><label>पैक Qty (1 ऑनलाइन ऑर्डर = कितने पीस?)</label><input id="msPackQty" type="number" min="1" value="1"></div>'
+      + '  </div>'
+      + '  <div style="margin-top:10px;text-align:right"><button type="button" class="btn primary" onclick="mecSaveSkuMap()">🔗 मैपिंग सेव करें</button></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>📋 सेव्ड SKU मैपिंग्स ('+map.length+')</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>Panel SKU / ASIN</th><th>लिंक्ड ERP स्टॉक आइटम</th><th>पैक Qty</th><th>हटाएं</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  function renderSubGst(){
+    var g = buildGstData();
+    var stRows = g.stList.length ? g.stList.map(function(r){
+      return '<tr><td><b>'+esc(r.state)+'</b></td><td>'+r.rate+'%</td><td>'+r.orders+'</td><td>'+r.returns+'</td><td>'+inr(r.taxable)+'</td><td>'+inr(r.cgst)+'</td><td>'+inr(r.sgst)+'</td><td>'+inr(r.igst)+'</td><td><b>'+inr(r2(r.cgst+r.sgst+r.igst))+'</b></td></tr>';
+    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px">इस महीने में कोई ऑनलाइन ऑर्डर नहीं मिला। महीना बदलें या खाली छोड़ें।</td></tr>';
+
+    var pRows = Object.keys(g.pMap).length ? Object.keys(g.pMap).map(function(p){
+      var x = g.pMap[p];
+      return '<tr><td><b>'+esc(p)+'</b></td><td>'+x.orders+'</td><td>'+inr(x.taxable)+'</td><td style="color:#0369a1"><b>'+inr(x.tcs)+'</b></td><td style="color:#7c3aed"><b>'+inr(x.tds)+'</b></td></tr>';
+    }).join('') : '<tr><td colspan="5" style="text-align:center;color:#64748b;padding:12px">कोई डेटा नहीं</td></tr>';
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>🧾 ऑनलाइन GST (GSTR-1 State-Wise B2C + TCS / TDS) रिपोर्ट</span>'
+      + '    <button type="button" class="btn primary" style="padding:5px 11px;font-size:11.5px;background:#059669" onclick="mecExportGstCsv()">📥 CA-रेडी Excel (CSV) डाउनलोड</button>'
+      + '  </h3>'
+      + '  <div class="mec-filters">'
+      + '    <label style="font-size:12px;font-weight:700">महीना: <input type="month" value="'+esc(gstFlt.month)+'" onchange="mecSetGstFlt(\'month\',this.value)"></label>'
+      + '    <button type="button" class="btn secondary" style="padding:4px 8px;font-size:11px" onclick="mecSetGstFlt(\'month\',\'\')">सभी महीने</button>'
+      + '    <select onchange="mecSetGstFlt(\'plat\',this.value)"><option value="">सभी पैनल</option>'+PLATFORMS.map(function(p){ return '<option'+(gstFlt.plat===p?' selected':'')+'>'+esc(p)+'</option>'; }).join('')+'</select>'
+      + '    <label style="font-size:12px;font-weight:700">TCS %: <input type="number" step="0.1" value="'+gstFlt.tcsPct+'" style="width:62px" onchange="mecSetGstFlt(\'tcsPct\',this.value)"></label>'
+      + '    <label style="font-size:12px;font-weight:700">TDS %: <input type="number" step="0.1" value="'+gstFlt.tdsPct+'" style="width:62px" onchange="mecSetGstFlt(\'tdsPct\',this.value)"></label>'
+      + '  </div>'
+      + '  <div class="mec-kpi-grid">'
+      + '    <div class="mec-kpi"><div class="k-lbl">नेट टैक्सेबल सेल</div><div class="k-val">'+inr(g.totTaxable)+'</div><div class="k-sub">Gross: '+inr(g.totGross)+' • Ret: '+inr(g.totRet)+'</div></div>'
+      + '    <div class="mec-kpi green"><div class="k-lbl">CGST + SGST ('+esc(g.homeSt)+')</div><div class="k-val">'+inr(g.totCgst+g.totSgst)+'</div><div class="k-sub">CGST '+inr(g.totCgst)+' + SGST '+inr(g.totSgst)+'</div></div>'
+      + '    <div class="mec-kpi"><div class="k-lbl">IGST (अन्य राज्य)</div><div class="k-val">'+inr(g.totIgst)+'</div><div class="k-sub">कुल GST: '+inr(g.totCgst+g.totSgst+g.totIgst)+'</div></div>'
+      + '    <div class="mec-kpi warn"><div class="k-lbl">पैनल TCS + 194-O TDS</div><div class="k-val">'+inr(g.totTcs+g.totTds)+'</div><div class="k-sub">TCS '+inr(g.totTcs)+' • TDS '+inr(g.totTds)+'</div></div>'
+      + '  </div>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>राज्य (Place of Supply)</th><th>GST %</th><th>ऑर्डर</th><th>रिटर्न</th><th>Taxable ₹</th><th>CGST</th><th>SGST</th><th>IGST</th><th>कुल टैक्स</th></tr></thead><tbody>'+stRows+'</tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>🏛️ पैनल-वाइज़ TCS / 194-O TDS क्रेडिट (GST Portal से मिलान करें)</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>ऑर्डर</th><th>Net Taxable</th><th>TCS ('+gstFlt.tcsPct+'%)</th><th>TDS 194-O ('+gstFlt.tdsPct+'%)</th></tr></thead><tbody>'+pRows+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  function renderSubProfit(){
+    var orders = loadOrders();
+    var ads = loadAds();
+    var stk = getErpStockList();
+    var stkCost = Object.create(null);
+    stk.forEach(function(s){ if(s && s.name) stkCost[String(s.name).trim().toLowerCase()] = num(s.rate); });
+
+    var totalAdSpend = 0, adByItem = Object.create(null), generalAd = 0;
+    ads.forEach(function(a){
+      totalAdSpend += num(a.amount);
+      var k = String(a.itemName||'').trim().toLowerCase();
+      if(!k || k === 'all items') generalAd += num(a.amount);
+      else adByItem[k] = (adByItem[k]||0) + num(a.amount);
+    });
+
+    var skuStats = Object.create(null);
+    var totalGrossAll = 0;
+    orders.forEach(function(o){
+      if(o.status === 'Cancelled') return;
+      var k = String(o.itemName||'Unknown').trim();
+      if(!skuStats[k]) skuStats[k] = { item:k, n:0, del:0, ret:0, sale:0, settle:0, cost:0, retLoss:0 };
+      var s = skuStats[k];
+      s.n++;
+      var isRet = (o.status==='RTO' || o.status==='Customer Return');
+      if(isRet){
+        s.ret++;
+        s.retLoss += (num(o.returnLoss) || 120);
+      } else {
+        var tv = getOrdTotal(o);
+        s.del++;
+        s.sale += tv;
+        totalGrossAll += tv;
+        s.settle += (o.payStatus==='Received' ? num(o.receivedAmt) : getOrdExp(o));
+        var unitC = stkCost[k.toLowerCase()] || 0;
+        s.cost += unitC * Math.max(1, num(o.qty)||1);
+      }
+    });
+
+    var lossCount = 0;
+    var rows = Object.keys(skuStats).map(function(k){
+      var s = skuStats[k];
+      var retPct = s.n ? Math.round((s.ret / s.n) * 100) : 0;
+      var adShare = (adByItem[k.toLowerCase()] || 0) + (totalGrossAll > 0 ? r2(generalAd * (s.sale / totalGrossAll)) : 0);
+      var netProfit = r2(s.settle - s.cost - s.retLoss - adShare);
+      var marginPct = s.sale > 0 ? r2((netProfit / s.sale) * 100) : 0;
+      var health = '<span class="mec-alert-pill grn">🟢 प्रॉफिट (Scale)</span>';
+      var tip = 'बढ़िया मार्जिन';
+      if(netProfit < 0 || retPct >= 22){
+        lossCount++;
+        health = '<span class="mec-alert-pill red">🔴 लॉस अलर्ट!</span>';
+        tip = retPct >= 22 ? 'रिटर्न बहुत ज़्यादा — लिस्टिंग/पैकिंग चेक करें' : 'रेट बढ़ाएं या Ads रोकें';
+      } else if(marginPct < 10 || retPct >= 14){
+        health = '<span class="mec-alert-pill yel">🟡 कम मार्जिन</span>';
+        tip = 'प्राइस थोड़ा बढ़ाएं';
+      }
+      return '<tr><td><b>'+esc(s.item)+'</b><br><small style="color:#64748b">'+tip+'</small></td><td>'+s.n+' (Del: '+s.del+')</td><td style="color:'+(retPct>=20?'#b91c1c':'#0f172a')+'"><b>'+s.ret+' ('+retPct+'%)</b></td><td>'+inr(s.sale)+'</td><td>'+inr(adShare)+'</td><td style="color:'+(netProfit>=0?'#047857':'#b91c1c')+'"><b>'+inr(netProfit)+' ('+marginPct+'%)</b></td><td>'+health+'</td></tr>';
+    }).join('');
+    if(!rows) rows = '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:16px">प्रॉफिट विश्लेषण के लिए पहले कुछ ऑनलाइन ऑर्डर जोड़ें।</td></tr>';
+
+    var roas = totalAdSpend > 0 ? r2(totalGrossAll / totalAdSpend) : 0;
+    var adRows = ads.slice(0,15).map(function(a){
+      return '<tr><td>'+esc(a.date)+'</td><td><b>'+esc(a.platform)+'</b></td><td>'+esc(a.itemName)+'</td><td><b>'+inr(a.amount)+'</b></td><td><button type="button" class="mec-btn-sm r" onclick="mecDeleteAdSpend(\''+esc(a.id)+'\')">🗑️</button></td></tr>';
+    }).join('');
+
+    return ''
+      + '<div class="mec-kpi-grid">'
+      + '  <div class="mec-kpi red"><div class="k-lbl">लॉस-मेकिंग / हाई-रिटर्न SKU</div><div class="k-val">'+lossCount+'</div><div class="k-sub">तुरंत रेट/Ads चेक करें</div></div>'
+      + '  <div class="mec-kpi warn"><div class="k-lbl">कुल Ad Spend (Ads खर्च)</div><div class="k-val">'+inr(totalAdSpend)+'</div><div class="k-sub">ROAS: '+(roas ? (roas+'x') : '—')+'</div></div>'
+      + '  <div class="mec-kpi green"><div class="k-lbl">कुल एक्टिव ऑनलाइन सेल</div><div class="k-val">'+inr(totalGrossAll)+'</div><div class="k-sub">'+Object.keys(skuStats).length+' प्रोडक्ट्स</div></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>📉 प्रोडक्ट-वाइज़ नेट प्रॉफिट, रिटर्न % व लॉस अलर्ट</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>आइटम / सलाह</th><th>ऑर्डर</th><th>RTO/Return %</th><th>Gross Sale</th><th>Ad Spend</th><th>असली नेट प्रॉफिट</th><th>हेल्थ अलर्ट</th></tr></thead><tbody>'+rows+'</tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>📢 पैनल Ad Spend (Amazon / Flipkart / Meesho Ads) जोड़ें</span></h3>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>तारीख</label><input id="maDate" type="date" value="'+todayIso()+'"></div>'
+      + '    <div class="mec-f"><label>पैनल</label><select id="maPlat">'+PLATFORMS.map(function(p){ return '<option>'+esc(p)+'</option>'; }).join('')+'</select></div>'
+      + '    <div class="mec-f"><label>आइटम (या All Items)</label><input id="maItem" value="All Items" placeholder="All Items या खास प्रोडक्ट"></div>'
+      + '    <div class="mec-f"><label>Ad Spend (₹)</label><input id="maAmt" type="number" placeholder="500"></div>'
+      + '  </div>'
+      + '  <div style="margin-top:8px;text-align:right"><button type="button" class="btn primary" onclick="mecAddAdSpend()">➕ Ad Spend जोड़ें</button></div>'
+      + (adRows ? '<div class="mec-tbl-wrap" style="margin-top:10px"><table class="mec-tbl"><thead><tr><th>तारीख</th><th>पैनल</th><th>आइटम</th><th>रकम</th><th>हटाएं</th></tr></thead><tbody>'+adRows+'</tbody></table></div>' : '')
+      + '</div>';
+  }
+
+  function renderAdvanced(){
+    var st = document.getElementById('mecStage');
+    if(!st) return;
+    var nav = '<div class="mec-subtabs">'
+      + '<button type="button" class="mec-stab'+(advTab==='scan'?' active':'')+'" onclick="mecSwitchAdvTab(\'scan\')">📱 1. बारकोड स्कैन डिस्पैच/रिटर्न</button>'
+      + '<button type="button" class="mec-stab'+(advTab==='claims'?' active':'')+'" onclick="mecSwitchAdvTab(\'claims\')">🛡️ 2. Claim / SPF / Safe-T</button>'
+      + '<button type="button" class="mec-stab'+(advTab==='skumap'?' active':'')+'" onclick="mecSwitchAdvTab(\'skumap\')">🔗 3. SKU → स्टॉक मैपिंग</button>'
+      + '<button type="button" class="mec-stab'+(advTab==='gst'?' active':'')+'" onclick="mecSwitchAdvTab(\'gst\')">🧾 4. GST (GSTR-1 + TCS)</button>'
+      + '<button type="button" class="mec-stab'+(advTab==='profit'?' active':'')+'" onclick="mecSwitchAdvTab(\'profit\')">📉 5. लॉस SKU व Ad अलर्ट</button>'
+      + '</div>';
+    var body = '';
+    if(advTab === 'scan') body = renderSubScan();
+    else if(advTab === 'claims') body = renderSubClaims();
+    else if(advTab === 'skumap') body = renderSubSkuMap();
+    else if(advTab === 'gst') body = renderSubGst();
+    else body = renderSubProfit();
+    st.innerHTML = nav + body;
+  }
+
+  window.mecRenderAdvanced = renderAdvanced;
 })();
 </script>
 
