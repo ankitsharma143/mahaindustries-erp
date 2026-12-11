@@ -37382,14 +37382,27 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     return base + '/mahaindustries_erp/' + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
 
+  var DEFAULT_GD_URL = 'https://script.google.com/macros/s/AKfycbyidoDUSXTG1y62b58yaGgJuuOqA1L2Ra2AOmTSnf-zj7dsscMdLLpWSDqF43WzXsxC4w/exec';
+  var DEFAULT_GD_TOK = 'MahaERP2026';
   function getSyncMode(){
-    var m = rawLsGet(MODE_KEY) || lsGet(MODE_KEY, 'firebase');
-    return m === 'gdrive' ? 'gdrive' : 'firebase';
+    var m = rawLsGet(MODE_KEY) || lsGet(MODE_KEY, 'gdrive');
+    return m === 'firebase' ? 'firebase' : 'gdrive';
   }
-  function getGdUrl(){ return String(rawLsGet(GD_URL) || lsGet(GD_URL, '') || '').trim(); }
-  function getGdTok(){ return String(rawLsGet(GD_TOK) || lsGet(GD_TOK, 'MahaERP2026') || '').trim(); }
+  function getGdUrl(){ return String(rawLsGet(GD_URL) || lsGet(GD_URL, DEFAULT_GD_URL) || DEFAULT_GD_URL).trim(); }
+  function getGdTok(){ return String(rawLsGet(GD_TOK) || lsGet(GD_TOK, DEFAULT_GD_TOK) || DEFAULT_GD_TOK).trim(); }
   function isSyncConfigured(){
     return getSyncMode() === 'gdrive' ? /^https:\/\/script\.google\.com\/macros\/s\//i.test(getGdUrl()) : !!normalizeFbUrl(lsGet(FB_KEY,''));
+  }
+
+  function parseGdResponseText(txt){
+    var s = String(txt || '').trim();
+    if(!s) return null;
+    if(s.charAt(0) === '<'){
+      throw new Error('Google Drive Script Permission Error: script.google.com → Deploy → Manage Deployments → ✏️ Edit में "Who has access" को "Anyone" चुनकर Deploy करें (आपका डेटा Secret Token से सुरक्षित रहेगा)।');
+    }
+    var j = JSON.parse(s);
+    if(j && j.error) throw new Error(j.error);
+    return j;
   }
 
   function gdRequest(action, pathKey, payloadObj){
@@ -37398,16 +37411,21 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     var tok = getGdTok();
     if(action === 'get'){
       var sep = url.indexOf('?') >= 0 ? '&' : '?';
-      return fetch(url + sep + 'action=get&path=' + encodeURIComponent(pathKey) + '&token=' + encodeURIComponent(tok))
-        .then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.json(); })
-        .then(function(j){ if(j && j.error) throw new Error(j.error); return (j && j.data) ? j.data : null; });
+      return fetch(url + sep + 'action=get&path=' + encodeURIComponent(pathKey) + '&token=' + encodeURIComponent(tok), {
+        method: 'GET',
+        redirect: 'follow'
+      })
+        .then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.text(); })
+        .then(function(t){ var j = parseGdResponseText(t); return (j && j.data) ? j.data : null; });
     }
     return fetch(url, {
       method: 'POST',
+      redirect: 'follow',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ action: 'put', path: pathKey, token: tok, backupDate: todayISO(), payload: payloadObj })
-    }).then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.json(); })
-      .then(function(j){ if(j && j.error) throw new Error(j.error); return true; });
+    })
+      .then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.text(); })
+      .then(function(t){ parseGdResponseText(t); return true; });
   }
 
   window.mahaCopyDriveAppsScript = function(){
