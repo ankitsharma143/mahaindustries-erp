@@ -1530,7 +1530,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
 <aside class="sidebar" id="sidebar"><div class="brand"><div class="brand-logo" role="img" aria-label="Maha Industries logo"></div><div class="brand-txt"><b>MAHA INDUSTRIES</b><small>ERP • Ph: 7500343487</small></div></div>
 <nav class="nav">
 <a class="nav-item active" data-page="dashboard"><span class="ico">⌂</span>Dashboard</a>
-<div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Sales</a><div class="sub"><a data-mod="sales-orders">Sales Orders</a><a data-mod="sales-customers">Customers</a><a data-mod="acc-invoices">Invoices</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-mod="proforma-invoices">Proforma Invoices</a><a data-page="wsp">Wholesale Price List</a><a data-mod="delivery-challan">Delivery Challan</a><a data-mod="returns">Sales Returns</a><a data-mod="customer-ledger">Customer Ledger</a></div></div>
+<div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Sales</a><div class="sub"><a data-ecom="1" onclick="openMahaOnlineSale('dashboard')" style="color:#38bdf8;font-weight:700">🌐 ऑनलाइन सेल (Amazon / Flipkart / Meesho)</a><a data-mod="sales-orders">Sales Orders</a><a data-mod="sales-customers">Customers</a><a data-mod="acc-invoices">Invoices</a><a data-page="report" data-tab="salereg">Tax Invoice Report</a><a data-mod="proforma-invoices">Proforma Invoices</a><a data-page="wsp">Wholesale Price List</a><a data-mod="delivery-challan">Delivery Challan</a><a data-mod="returns">Sales Returns</a><a data-mod="customer-ledger">Customer Ledger</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">🛒</span>Purchase</a><div class="sub"><a data-mod="purchase-orders">Purchase Orders</a><a data-mod="purchase-invoices">Purchase Invoices</a><a data-page="report" data-tab="purreg">Purchase Report</a><a data-page="report" data-tab="recon">Bill / Bilty vs GRN Reconciliation</a><a data-mod="suppliers">Suppliers</a><a data-mod="gate-entry">Gate Entry</a><a data-mod="grn">GRN</a><a data-mod="supplier-ledger">Supplier Ledger</a><a data-dies="hold" onclick="openDies('hold')">Dies with Suppliers</a><a data-plastic="1" onclick="openPlastic()">Plastic Purchase</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">♟</span>Production</a><div class="sub"><a data-mfp="1" onclick="openMahaFoodProd('dashboard')" style="color:#fbbf24;font-weight:700">🏭 स्मार्ट प्रोडक्शन, ठेका व स्टोर (पफ/नमकीन/मसाला)</a><a data-mod="production-plan">Production Plan</a><a data-mod="work-orders">Work Orders</a><a data-mod="production-entry">Production of Finished Good</a><a data-page="bom">BOM (Bill of Materials)</a></div></div>
 <div class="nav-group"><a class="nav-item group-title"><span class="ico">⚡</span>महा स्मार्ट टूल्स</a><div class="sub"><a data-page="labelPrint" onclick="goPage('labelPrint')">🏷 A4 स्टिकर / लेबल प्रिंट (FSSAI)</a><a data-page="onlineOrders" onclick="goPage('onlineOrders')">📦 ऑनलाइन ऑर्डर व प्रॉफिट ट्रैकर</a><a data-page="millingCounter" onclick="goPage('millingCounter')">🌾 पिसाई / मिलिंग क्विक काउंटर</a><a data-page="expiryAlerts" onclick="goPage('expiryAlerts')">⏰ एक्सपायरी व लो-स्टॉक अलर्ट्स</a><a data-page="friendsHisab" onclick="goPage('friendsHisab')">🤝 फ्रेंड्स हिसाब / उधार लेजर</a><a data-voice="1" onclick="openVoiceModal()">🎙 वॉइस एंट्री (बोलकर लिखें)</a><a data-upi="1" onclick="openUpiQrModal()">📱 डायनामिक UPI QR कोड</a><a data-page="scheduler" onclick="goPage('scheduler')">📅 EMI, बिल व मेंटेनेंस शेड्यूलर</a><a data-page="rateCredit" onclick="goPage('rateCredit')">🔒 पार्टी रेट कार्ड व क्रेडिट लिमिट</a><a data-page="smartAnalytics" onclick="goPage('smartAnalytics')">📊 स्मार्ट बिज़नेस एनालिटिक्स</a><a data-page="auditBackup" onclick="goPage('auditBackup')">🛡 ऑडिट लॉग व बैकअप वॉल्ट</a><a data-theme-studio="1" onclick="openMahaThemeStudio()">🎨 थीम स्टूडियो (Lavender • Luxury • Simple)</a><a data-std="1" onclick="openMahaStdSuite('vault')">🏆 Enterprise Standard Pro (Vault • PIN • FSSAI • Sync)</a><a data-scan="1" onclick="openBarcodeScanner()">📷 बारकोड / QR स्कैनर</a><a data-mst="qc" onclick="openMahaSmartTool('qc')">🧪 लैब टेस्ट व नमी / क्वालिटी (QC)</a><a data-mst="power" onclick="openMahaSmartTool('power')">⚡ बिजली व मशीन आवर कॉस्टिंग</a><a data-mst="pack" onclick="openMahaSmartTool('pack')">📦 पाउच व कार्टन कैलकुलेटर</a><a data-mst="beat" onclick="openMahaSmartTool('beat')">📍 बीट प्लानर व सेल्समैन ऑर्डर</a><a data-mst="scheme" onclick="openMahaSmartTool('scheme')">🎁 स्कीम व फ्री-सैंपल ट्रैकर</a><a data-mst="catalog" onclick="openMahaSmartTool('catalog')">📄 डिजिटल प्रोडक्ट कैटलॉग</a><a data-mst="mandi" onclick="openMahaSmartTool('mandi')">🌾 मंडी भाव व फसल खरीद</a><a data-mst="kaanta" onclick="openMahaSmartTool('kaanta')">⚖️ धर्मकांटा पर्ची व लोडिंग</a><a data-mst="empty" onclick="openMahaSmartTool('empty')">🔁 खाली बोरी, ड्रम व कैरेट</a><a data-mst="license" onclick="openMahaSmartTool('license')">📜 FSSAI व लाइसेंस वॉल्ट</a></div></div>
@@ -1561,7 +1561,7 @@ if(!window.ERP_LOGIN_OFF)document.body.classList.add('rbac-locked')</script>
       <div><b>Executive Command Center</b><small>MahaIndustries • Live Business Snapshot</small></div>
     </div>
     <div class="meb-actions">
-      <button type="button" class="meb-btn gold" onclick="openMahaPro20()">⚡ Pro 20 Suite</button><button type="button" class="meb-btn gold" onclick="openMahaWaHub()">💬 Udhar Reminder</button>
+      <button type="button" class="meb-btn gold" onclick="openMahaOnlineSale('dashboard')" style="background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:#38bdf8">🌐 Online Sale</button><button type="button" class="meb-btn gold" onclick="openMahaPro20()">⚡ Pro 20 Suite</button><button type="button" class="meb-btn gold" onclick="openMahaWaHub()">💬 Udhar Reminder</button>
       <button type="button" class="meb-btn" onclick="openMahaBackupHub()">🛡 Backup &amp; Excel</button>
       <button type="button" class="meb-btn" onclick="openMahaCmd()">⌘K Search</button>
       <button type="button" class="meb-btn" onclick="renderMahaExecBar(true)" title="Refresh Live Stats">↻</button>
@@ -37117,7 +37117,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     try{
       for(var i=0;i<localStorage.length;i++){
         var k = localStorage.key(i);
-        if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaERP_|mahaAI_|mahaPP_)/.test(k)){
+        if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaEcom_|mahaERP_|mahaAI_|mahaPP_)/.test(k)){
           out[k] = localStorage.getItem(k);
         }
       }
@@ -37148,6 +37148,23 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   }
 
   var fbSkipAuth = false;
+  var initialPullDone = false;
+  var REG_KEY = 'MAHA_COMPANIES_V1';
+  var DEL_KEY = 'MAHA_DELETED_COMPANIES_V1';
+
+  function rawLsGet(k){
+    try{
+      if(window.__rawLS && window.__rawLS.g) return window.__rawLS.g.call(window.localStorage, k);
+      return Storage.prototype.getItem.call(window.localStorage, k);
+    }catch(e){ return null; }
+  }
+  function rawLsSet(k, v){
+    try{
+      if(window.__rawLS && window.__rawLS.s) window.__rawLS.s.call(window.localStorage, k, v);
+      else Storage.prototype.setItem.call(window.localStorage, k, v);
+    }catch(e){}
+  }
+
   function fbEndpoint(subPath, forceNoAuth){
     var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
     if(!base) return '';
@@ -37158,6 +37175,144 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       : ('/mahaindustries_erp/companies/' + encodeURIComponent(ns) + '/');
     return base + rootPath + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
+
+  function fbGlobalEndpoint(subPath, forceNoAuth){
+    var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
+    if(!base) return '';
+    var auth = (forceNoAuth || fbSkipAuth) ? '' : lsGet(SEC_KEY, DEFAULT_FB_AUTH).trim();
+    return base + '/mahaindustries_erp/' + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
+  }
+
+  function fbFetchWithAuthFallback(urlBuilder, opts){
+    var u1 = urlBuilder(false);
+    if(!u1) return Promise.reject(new Error('No Firebase URL'));
+    return fetch(u1, opts).then(function(r){
+      if(r.status === 401 && !fbSkipAuth){
+        fbSkipAuth = true;
+        return fetch(urlBuilder(true), opts);
+      }
+      return r;
+    });
+  }
+
+  /* Two-Way Global Company Registry Sync across Phone, PC .exe & Web */
+  window.mahaSyncCompaniesRegistry = function(mode, deletedId){
+    if(navigator.onLine === false) return Promise.resolve(false);
+    var base = normalizeFbUrl(lsGet(FB_KEY, DEFAULT_FB_URL));
+    if(!base) return Promise.resolve(false);
+
+    var localList = [];
+    try{ var parsed = JSON.parse(rawLsGet(REG_KEY) || '[]'); if(Array.isArray(parsed)) localList = parsed; }catch(e){}
+    if(!localList.length && window.__MAHA_DEFAULT_COMP) localList = [window.__MAHA_DEFAULT_COMP];
+
+    var localDel = {};
+    try{ var dp = JSON.parse(rawLsGet(DEL_KEY) || '{}'); if(dp && typeof dp === 'object') localDel = dp; }catch(e){}
+    if(deletedId && deletedId !== 'COMP_MAIN'){
+      localDel[deletedId] = Date.now();
+      rawLsSet(DEL_KEY, JSON.stringify(localDel));
+    }
+
+    var regUrlBuilder = function(noAuth){ return fbGlobalEndpoint('companies_registry', noAuth); };
+
+    return fbFetchWithAuthFallback(regUrlBuilder).then(function(r){
+      if(!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function(remote){
+      var remList = (remote && Array.isArray(remote.companies)) ? remote.companies : [];
+      var remDel = (remote && remote.deletedIds && typeof remote.deletedIds === 'object') ? remote.deletedIds : {};
+
+      // Merge deletion tombstones
+      var mergedDel = Object.assign({}, remDel, localDel);
+      Object.keys(remDel).forEach(function(k){
+        mergedDel[k] = Math.max(Number(remDel[k])||0, Number(localDel[k])||0);
+      });
+      rawLsSet(DEL_KEY, JSON.stringify(mergedDel));
+
+      // Merge companies by id (never lose a company from Phone or PC; respect explicit deletes)
+      var byId = Object.create(null);
+      function upsert(c){
+        if(!c || typeof c !== 'object' || !c.id) return;
+        var delTs = Number(mergedDel[c.id]) || 0;
+        var cTs = Number(c.updatedAt || c.createdAt) || 0;
+        if(c.id !== 'COMP_MAIN' && delTs > 0 && delTs >= cTs) return;
+        if(!byId[c.id]){
+          byId[c.id] = Object.assign({}, c);
+        } else {
+          var prev = byId[c.id];
+          var pTs = Number(prev.updatedAt || prev.createdAt) || 0;
+          if(cTs > pTs){
+            // Preserve namespace stability when updating profile details
+            var keepNs = prev.ns || c.ns;
+            byId[c.id] = Object.assign({}, prev, c, { ns: keepNs });
+          } else {
+            // Fill missing fields like logo/sign/gstin if present on other copy
+            ['logo','sign','gstin','pan','bankName','bankAc','bankIfsc','phone','email','addr1','sub'].forEach(function(f){
+              if(!prev[f] && c[f]) prev[f] = c[f];
+            });
+          }
+        }
+      }
+      remList.forEach(upsert);
+      localList.forEach(upsert);
+
+      var mergedList = Object.keys(byId).map(function(k){ return byId[k]; });
+      mergedList.sort(function(a,b){
+        if(a.id === 'COMP_MAIN') return -1;
+        if(b.id === 'COMP_MAIN') return 1;
+        return (Number(a.createdAt)||0) - (Number(b.createdAt)||0);
+      });
+      if(!mergedList.length && window.__MAHA_DEFAULT_COMP) mergedList = [window.__MAHA_DEFAULT_COMP];
+
+      var oldJson = JSON.stringify(localList);
+      var newJson = JSON.stringify(mergedList);
+      var remJson = JSON.stringify(remList);
+      var localChanged = (oldJson !== newJson);
+      var remoteNeedsPush = (mode === 'push') || (remJson !== newJson) || !remote;
+
+      if(localChanged){
+        rawLsSet(REG_KEY, newJson);
+        try{
+          var req = indexedDB.open('mahaErpVaultDB', 3);
+          req.onsuccess = function(e){
+            try{
+              var db = e.target.result;
+              if(db.objectStoreNames.contains('companies')){
+                db.transaction('companies','readwrite').objectStore('companies').put(mergedList, 'registry_v1');
+              }
+            }catch(ex){}
+          };
+        }catch(ex){}
+        // Refresh active company reference & visible company UI immediately
+        try{
+          var curActId = (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.id) || 'COMP_MAIN';
+          var foundAct = mergedList.find(function(x){ return x.id === curActId; });
+          if(foundAct) window.__MAHA_ACTIVE_COMP = foundAct;
+          if(typeof window.mahaApplyRoleBadge === 'function') window.mahaApplyRoleBadge();
+          var gate = document.getElementById('mahaBootGate');
+          if(gate && gate.classList.contains('show') && typeof window.openBootGate === 'function'){
+            window.openBootGate();
+          }
+          var mcm = document.getElementById('mahaCompMasterOv');
+          if(mcm && mcm.classList.contains('show') && typeof window.openCompanyMasterModal === 'function'){
+            window.openCompanyMasterModal(curActId);
+          }
+        }catch(ex){}
+      }
+
+      if(remoteNeedsPush){
+        var payload = { companies: mergedList, deletedIds: mergedDel, updatedAt: Date.now() };
+        return fbFetchWithAuthFallback(regUrlBuilder, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        }).then(function(){ return true; }).catch(function(){ return localChanged; });
+      }
+      return localChanged;
+    }).catch(function(e){
+      console.warn('Company registry sync error:', e);
+      return false;
+    });
+  };
 
   function updateCloudPill(stateText, cls){
     var b = document.getElementById('mahaCloudBtn');
@@ -37186,6 +37341,10 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
   window.mahaCloudPush = function(manual){
     if(window.__MAHA_RESETTING) return Promise.resolve(false);
+    if(!manual && !initialPullDone) return Promise.resolve(false);
+    if(typeof window.mahaSyncCompaniesRegistry === 'function'){
+      window.mahaSyncCompaniesRegistry('push');
+    }
     var rawFb = lsGet(FB_KEY, '').trim();
     var url = fbEndpoint('live_state');
     if(!url){
@@ -37245,33 +37404,60 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     });
   };
 
+  function refreshErpUiAfterPull(manual){
+    try{
+      if(typeof window.loadAll === 'function') window.loadAll();
+      if(typeof window.renderAll === 'function') window.renderAll();
+      if(typeof window.mahaApplyRoleBadge === 'function') window.mahaApplyRoleBadge();
+      if(manual){
+        say('☁️ Cloud se latest data व सभी कंपनियाँ सिंक हो गईं! पेज रिफ्रेश हो रहा है...');
+        setTimeout(function(){ try{ location.reload(); }catch(e){} }, 700);
+      }
+    }catch(e){}
+  }
+
   window.mahaCloudPull = function(manual){
     var url = fbEndpoint('live_state');
     if(!url || navigator.onLine === false){
+      initialPullDone = true;
       if(manual) say('Pehle Firebase URL save karein aur Internet ON rakhein.');
       return Promise.resolve(false);
     }
-    return fetch(url).then(function(r){
-      if(r.status === 401 && !fbSkipAuth){
-        fbSkipAuth = true;
-        return fetch(fbEndpoint('live_state', true));
-      }
-      return r;
-    }).then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function(res){
+    var regP = (typeof window.mahaSyncCompaniesRegistry === 'function')
+      ? window.mahaSyncCompaniesRegistry('pull') : Promise.resolve(false);
+
+    return Promise.all([
+      regP,
+      fetch(url).then(function(r){
+        if(r.status === 401 && !fbSkipAuth){
+          fbSkipAuth = true;
+          return fetch(fbEndpoint('live_state', true));
+        }
+        return r;
+      }).then(function(r){
+        if(!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
+    ]).then(function(both){
+      var regChanged = !!both[0];
+      var res = both[1];
+      initialPullDone = true;
       lsSet(ERR_KEY, '');
-      if(res && res.data && applyCloudSnapshot(res.data, res.dataset)){
+      var dataChanged = !!(res && res.data && applyCloudSnapshot(res.data, res.dataset));
+      if(dataChanged || regChanged){
         lsSet(LAST_KEY, String(Date.now()));
         lsSet(Q_KEY, '0');
         refreshNetPill();
-        if(manual) say('☁️ Cloud se latest data update ho gaya!');
+        refreshErpUiAfterPull(manual);
+        if(!manual && regChanged){
+          say('🏢 क्लाउड से आपकी सभी कंपनियाँ सिंक हो गईं!');
+        }
       } else if(manual){
-        say('☁️ Cloud par abhi koi naya data nahi hai.');
+        say('☁️ सभी कंपनियाँ व डेटा पहले से ही अपडेटेड हैं!');
       }
       return true;
     }).catch(function(e){
+      initialPullDone = true;
       lsSet(ERR_KEY, 'Pull Error: ' + (e && e.message ? e.message : 'Failed'));
       if(manual) say('⚠ ' + lsGet(ERR_KEY,''));
       return false;
@@ -37316,7 +37502,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     localStorage.setItem = function(k, v){
       if(window.__MAHA_RESETTING){ origSet(k, v); return; }
       origSet(k, v);
-      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaERP_)/.test(k)){
+      if(k && /^(CR::)?(erpC4_|erpC5_|mahaP20_|mahaMST10_|mahaNL_|mahaST_|mahaMS12_|mahaEI_|mahaTG_|mahaR8_|mahaA8_|mahaStd5_|mahaProdFood_|mahaEcom_|mahaERP_)/.test(k)){
         origSet(Q_KEY, '1');
         refreshNetPill();
         if(navigator.onLine !== false && normalizeFbUrl(lsGet(FB_KEY,''))){
@@ -37342,7 +37528,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
     body.innerHTML = '<div class="mp20-card">'
       + '<h3>Live Status: ' + (online ? '<span style="color:#0b7a4b">🟢 Online</span>' : '<span style="color:#c0392b">🔴 Offline (Local Save Active)</span>') + '</h3>'
-      + '<p class="mp20-sub">Last Cloud Sync: <b>' + (last ? new Date(Number(last)).toLocaleString('en-IN') : 'Not synced yet') + '</b> • Pending Queue: <b>' + (pend ? 'Yes (Will auto-sync)' : 'All Synced') + '</b></p>'
+      + '<p class="mp20-sub">Last Cloud Sync: <b>' + (last ? new Date(Number(last)).toLocaleString('en-IN') : 'Not synced yet') + '</b> • Pending Queue: <b>' + (pend ? 'Yes (Will auto-sync)' : 'All Synced') + '</b> • 🏢 Synced Companies: <b>' + (function(){ try{ var c=JSON.parse(rawLsGet(REG_KEY)||'[]'); return Array.isArray(c)?c.length:1; }catch(e){ return 1; } })() + '</b></p>'
       + (lastErr ? '<div style="margin-bottom:10px;padding:9px 11px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px"><b>⚠ Sync Status Note:</b> ' + escH(lastErr) + '</div>' : '')
       + '<div class="mp20-row">'
       + '<div><label>Firebase Realtime Database URL</label><input id="mcFbUrl" placeholder="https://maha-erp-c0801-default-rtdb.firebaseio.com" value="'+escH(fbUrl)+'"></div>'
@@ -37397,7 +37583,15 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       if(navigator.onLine !== false && lsGet(Q_KEY,'0')==='1' && normalizeFbUrl(lsGet(FB_KEY,''))) mahaCloudPush(false);
     }, 20000);
     startRealtimeStream();
-    if(navigator.onLine !== false){ setTimeout(function(){ mahaCloudPull(false); }, 1800); }
+    if(navigator.onLine !== false){
+      setTimeout(function(){
+        if(typeof window.mahaSyncCompaniesRegistry === 'function') window.mahaSyncCompaniesRegistry('pull');
+      }, 250);
+      setTimeout(function(){ mahaCloudPull(false); }, 900);
+      setTimeout(function(){ initialPullDone = true; }, 4500);
+    } else {
+      initialPullDone = true;
+    }
     if('serviceWorker' in navigator && /^https?:/.test(location.protocol)){
       navigator.serviceWorker.register('sw.js').catch(function(){});
     }
@@ -42222,8 +42416,13 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
     return [window.__MAHA_DEFAULT_COMP || { id:'COMP_MAIN', ns:'MAHA_CLEAN', name:'Maha Industries' }];
   }
   function saveCompanies(arr){
+    var now = Date.now();
+    (arr || []).forEach(function(c){ if(c && !c.updatedAt) c.updatedAt = now; });
     rs(REG_KEY, JSON.stringify(arr));
     mirrorRegistryToIdb(arr);
+    if(typeof window.mahaSyncCompaniesRegistry === 'function'){
+      window.mahaSyncCompaniesRegistry('push');
+    }
   }
   function getActiveCompany(){
     var list = getCompanies();
@@ -42739,6 +42938,7 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
     if(isNew){
       list.push(rec);
     } else {
+      rec.updatedAt = Date.now();
       var idx = list.findIndex(function(x){ return x.id === rec.id; });
       if(idx >= 0) list[idx] = rec; else list.push(rec);
     }
@@ -42855,7 +43055,11 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
     var target = listAll.find(function(c){ return c.id === id; });
     function runDelete(){
       var list = getCompanies().filter(function(c){ return c.id !== id; });
-      saveCompanies(list);
+      rs(REG_KEY, JSON.stringify(list));
+      mirrorRegistryToIdb(list);
+      if(typeof window.mahaSyncCompaniesRegistry === 'function'){
+        window.mahaSyncCompaniesRegistry('push', id);
+      }
       var afterPurge = function(){
         if(getActiveCompany().id === id){
           rs(ACT_KEY, 'COMP_MAIN');
@@ -43014,6 +43218,2589 @@ body[data-maha-theme="dark-slate"] #mahaMobBar{background:#020617!important;bord
     }catch(err){}
     return 'exit';
   };
+})();
+</script>
+
+
+<!-- ===== MAHA ONLINE SALE & MARKETPLACE HUB (Amazon / Flipkart / Meesho — Electric & Food) ===== -->
+<style id="mahaEcomCss">
+#mahaOnlineSaleOv{
+  display:none;position:fixed;inset:0;z-index:2147483625;
+  background:rgba(4,10,24,.84);backdrop-filter:blur(6px);
+  align-items:center;justify-content:center;padding:8px;
+}
+#mahaOnlineSaleOv.show{display:flex}
+.mec-shell{
+  width:min(1220px,99vw);height:min(94vh,880px);display:flex;flex-direction:column;
+  border-radius:16px;overflow:hidden;background:#f4f8fc;color:#0f2540;
+  border:1.5px solid rgba(56,189,248,.5);box-shadow:0 30px 90px rgba(0,0,0,.55);
+}
+html.maha-royal-theme .mec-shell{background:#0b1324;color:#edf2fa}
+.mec-head{
+  padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#071a33 0%,#0f3b5c 55%,#0d6e6e 100%);color:#fff;
+  border-bottom:2px solid #38bdf8;
+}
+.mec-head h2{margin:0;font-size:17px;font-weight:800;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.mec-head small{display:block;color:#bae6fd;font-size:11px;margin-top:2px}
+.mec-tabs{
+  display:flex;gap:6px;padding:9px 14px;overflow-x:auto;flex:none;
+  background:#e8f2fa;border-bottom:1px solid #cbdceb;
+}
+html.maha-royal-theme .mec-tabs{background:#111d36;border-color:#223456}
+.mec-tab{
+  border:1px solid #bfd4e8;background:#fff;color:#12385e;padding:8px 13px;border-radius:9px;
+  font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;transition:.15s;
+}
+html.maha-royal-theme .mec-tab{background:#172542;color:#dbeafe;border-color:#2b416b}
+.mec-tab.active{background:linear-gradient(135deg,#0284c7,#0d9488);color:#fff;border-color:#38bdf8;box-shadow:0 4px 12px rgba(2,132,199,.32)}
+.mec-stage{flex:1;overflow-y:auto;padding:14px 16px 26px}
+.mec-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:14px}
+.mec-kpi{
+  background:#fff;border:1px solid #d5e4f2;border-radius:12px;padding:11px 13px;
+  box-shadow:0 4px 12px rgba(15,37,64,.05);
+}
+html.maha-royal-theme .mec-kpi{background:#13203b;border-color:#243860}
+.mec-kpi small{display:block;font-size:11px;color:#5b7490;font-weight:600}
+html.maha-royal-theme .mec-kpi small{color:#94a3b8}
+.mec-kpi b{display:block;font-size:19px;margin-top:3px;font-weight:800}
+.mec-kpi span{display:block;font-size:10.5px;margin-top:2px;color:#64748b}
+.mec-card{
+  background:#fff;border:1px solid #d5e4f2;border-radius:12px;padding:14px;margin-bottom:14px;
+  box-shadow:0 4px 14px rgba(15,37,64,.05);
+}
+html.maha-royal-theme .mec-card{background:#13203b;border-color:#243860}
+.mec-card h3{margin:0 0 10px;font-size:14.5px;font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.mec-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px}
+.mec-f label{display:block;font-size:11.5px;font-weight:700;color:#335375;margin-bottom:4px}
+html.maha-royal-theme .mec-f label{color:#cbd5e1}
+.mec-f input,.mec-f select,.mec-f textarea{
+  width:100%;padding:8px 10px;border:1px solid #c4d7ea;border-radius:8px;font-size:13px;
+  background:#fff;color:#0f2540;outline:none;
+}
+html.maha-royal-theme .mec-f input,html.maha-royal-theme .mec-f select,html.maha-royal-theme .mec-f textarea{
+  background:#0c172d;color:#f1f5f9;border-color:#2c426d;
+}
+.mec-f input:focus,.mec-f select:focus{border-color:#0284c7;box-shadow:0 0 0 2px rgba(2,132,199,.18)}
+.mec-result-box{
+  background:linear-gradient(135deg,#08203e 0%,#0f3b5c 100%);color:#fff;
+  border-radius:12px;padding:14px;border:1.5px solid #38bdf8;margin-top:12px;
+}
+.mec-res-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-top:10px}
+.mec-res-item{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.15);border-radius:9px;padding:9px 11px}
+.mec-res-item small{display:block;font-size:10.5px;color:#bae6fd}
+.mec-res-item b{display:block;font-size:17px;margin-top:2px;color:#fff}
+.mec-tbl-wrap{overflow-x:auto;border:1px solid #d5e4f2;border-radius:10px}
+html.maha-royal-theme .mec-tbl-wrap{border-color:#243860}
+.mec-tbl{width:100%;border-collapse:collapse;font-size:12px;min-width:680px}
+.mec-tbl th{background:#0f2b4c;color:#f8fafc;padding:9px 8px;text-align:left;font-weight:700;white-space:nowrap}
+.mec-tbl td{padding:8px;border-bottom:1px solid #e2ecf5;vertical-align:middle}
+html.maha-royal-theme .mec-tbl td{border-color:#223456}
+.mec-tbl tr:hover td{background:rgba(2,132,199,.06)}
+.mec-badge{display:inline-block;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:700;white-space:nowrap}
+.mec-badge.ok{background:#dcfce7;color:#166534}
+.mec-badge.warn{background:#fef3c7;color:#92400e}
+.mec-badge.bad{background:#fee2e2;color:#991b1b}
+.mec-badge.info{background:#e0f2fe;color:#075985}
+.mec-badge.purp{background:#f3e8ff;color:#6b21a8}
+.mec-btn-sm{
+  border:1px solid #bfd4e8;background:#f8fbff;color:#0f2d4d;border-radius:6px;
+  padding:4px 8px;font-size:11px;font-weight:700;cursor:pointer;margin:1px 2px;
+}
+html.maha-royal-theme .mec-btn-sm{background:#1b2c4e;color:#e2e8f0;border-color:#334e7d}
+.mec-btn-sm.g{background:#059669;color:#fff;border-color:#059669}
+.mec-btn-sm.b{background:#0284c7;color:#fff;border-color:#0284c7}
+.mec-btn-sm.o{background:#d97706;color:#fff;border-color:#d97706}
+.mec-btn-sm.r{background:#dc2626;color:#fff;border-color:#dc2626}
+.mec-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center}
+.mec-filters input,.mec-filters select{padding:7px 9px;border:1px solid #c4d7ea;border-radius:8px;font-size:12px;background:#fff;color:#0f2540}
+html.maha-royal-theme .mec-filters input,html.maha-royal-theme .mec-filters select{background:#0c172d;color:#f1f5f9;border-color:#2c426d}
+.mec-plat-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:6px;font-weight:800;font-size:11px}
+.mec-plat-Amazon{background:#fff7ed;color:#c2410c;border:1px solid #fdba74}
+.mec-plat-Flipkart{background:#eff6ff;color:#1d4ed8;border:1px solid #93c5fd}
+.mec-plat-Meesho{background:#fdf2f8;color:#be185d;border:1px solid #f9a8d4}
+.mec-plat-Other{background:#f1f5f9;color:#334155;border:1px solid #cbd5e1}
+#mecSettlePop{
+  display:none;position:fixed;inset:0;z-index:2147483635;background:rgba(2,8,23,.72);
+  align-items:center;justify-content:center;padding:12px;
+}
+#mecSettlePop.show{display:flex}
+.mec-pop-card{
+  width:min(460px,96vw);background:#fff;color:#0f2540;border-radius:14px;padding:16px;
+  box-shadow:0 24px 60px rgba(0,0,0,.45);border:1.5px solid #38bdf8;
+}
+html.maha-royal-theme .mec-pop-card{background:#111d36;color:#f1f5f9}
+</style>
+
+<div id="mahaOnlineSaleOv" role="dialog" aria-label="Online Sale & Marketplace Hub">
+  <div class="mec-shell">
+    <div class="mec-head">
+      <div>
+        <h2>🌐 ऑनलाइन सेल व मार्केटप्लेस हब <span id="mecCompBadge" style="font-size:11px;background:rgba(255,255,255,.16);padding:3px 9px;border-radius:999px"></span></h2>
+        <small>Amazon • Flipkart • Meesho • JioMart • Blinkit — ⚡ Electric व 🌶️ Food आइटम प्राइसिंग कैलकुलेटर, डिस्पैच, स्टॉक व बैंक पेमेंट ट्रैकर</small>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <button type="button" class="btn primary" style="padding:6px 11px;font-size:12px;background:#0284c7" onclick="mecSwitchTab('autoimport')">📥 PDF / रिपोर्ट अपलोड</button>
+        <button type="button" class="btn primary" style="padding:6px 12px;font-size:12px;background:#10b981" onclick="mecSwitchTab('entry')">➕ नया ऑर्डर</button>
+        <button type="button" class="btn secondary" style="padding:6px 11px;font-size:13px;font-weight:800" onclick="closeMahaOnlineSale()">✕ बंद करें</button>
+      </div>
+    </div>
+    <div class="mec-tabs" id="mecTabsBar">
+      <button type="button" class="mec-tab active" data-t="dashboard" onclick="mecSwitchTab('dashboard')">📊 डैशबोर्ड व स्टॉक समरी</button>
+      <button type="button" class="mec-tab" data-t="calc" onclick="mecSwitchTab('calc')">🧮 प्राइसिंग व मार्जिन कैलकुलेटर</button>
+      <button type="button" class="mec-tab" data-t="entry" onclick="mecSwitchTab('entry')">➕ नया ऑर्डर एंट्री</button>
+      <button type="button" class="mec-tab" data-t="orders" onclick="mecSwitchTab('orders')">📦 सभी ऑर्डर व बैंक पेमेंट</button>
+      <button type="button" class="mec-tab" data-t="autoimport" onclick="mecSwitchTab('autoimport')" style="border-color:#0284c7;color:#0369a1">📥 PDF लेबल / पेमेंट रिपोर्ट</button>
+    </div>
+    <div class="mec-stage" id="mecStage"></div>
+  </div>
+</div>
+
+<!-- Quick Bank Settlement Popup -->
+<div id="mecSettlePop" role="dialog" aria-label="Bank Settlement Entry">
+  <div class="mec-pop-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <b style="font-size:15px">💰 बैंक अकाउंट पेमेंट अपडेट करें</b>
+      <button type="button" class="btn secondary" style="padding:3px 9px" onclick="mecCloseSettlePop()">✕</button>
+    </div>
+    <div id="mecSettleInfo" style="font-size:12px;background:#f0f9ff;color:#0c4a6e;padding:8px 10px;border-radius:8px;margin-bottom:10px"></div>
+    <div class="mec-grid">
+      <div class="mec-f"><label>पेमेंट स्टेटस</label>
+        <select id="mecPopPaySt">
+          <option value="Received">✅ अकाउंट में आ गया (Received)</option>
+          <option value="Pending">⏳ अभी बाकी है (Pending)</option>
+          <option value="Deducted">⚠️ कटा / Claimed</option>
+        </select>
+      </div>
+      <div class="mec-f"><label>अकाउंट में आए रुपये (₹)</label><input id="mecPopAmt" type="number" step="0.01"></div>
+      <div class="mec-f"><label>पेमेंट तारीख</label><input id="mecPopDate" type="date"></div>
+      <div class="mec-f"><label>बैंक अकाउंट</label><select id="mecPopBank"></select></div>
+      <div class="mec-f" style="grid-column:1/-1"><label>UTR / रेफरेंस नंबर / नोट</label><input id="mecPopUtr" placeholder="जैसे: UTR123456789 या Amazon Settlement #..."></div>
+    </div>
+    <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px">
+      <button type="button" class="btn secondary" onclick="mecCloseSettlePop()">रद्द करें</button>
+      <button type="button" class="btn primary" onclick="mecSaveSettlePop()">💾 पेमेंट सेव करें</button>
+    </div>
+  </div>
+</div>
+
+<script id="mahaOnlineSaleJs">
+(function(){
+  var ORD_KEY  = 'mahaEcom_orders_v1';
+  var CARD_KEY = 'mahaEcom_rateCards_v1';
+  var curTab   = 'dashboard';
+  var editOrdId = null;
+  var settleOrdId = null;
+
+  var PLATFORMS = ['Amazon', 'Flipkart', 'Meesho', 'JioMart', 'Blinkit / Zepto', 'BigBasket', 'Own Website / WhatsApp', 'Other'];
+
+  /* Realistic editable default charge presets per Platform + Category */
+  var PRESETS = {
+    'Amazon': {
+      'Electric': { comm: 10.5, fixed: 45, coll: 0, ship: 115, rtoPct: 12, retLoss: 135, gst: 18, pkg: 35, ads: 25 },
+      'Food':     { comm: 7.5,  fixed: 30, coll: 0, ship: 68,  rtoPct: 8,  retLoss: 85,  gst: 5,  pkg: 18, ads: 15 },
+      'Other':    { comm: 10,   fixed: 35, coll: 0, ship: 85,  rtoPct: 10, retLoss: 100, gst: 18, pkg: 25, ads: 20 }
+    },
+    'Flipkart': {
+      'Electric': { comm: 11,   fixed: 48, coll: 2, ship: 120, rtoPct: 14, retLoss: 145, gst: 18, pkg: 35, ads: 25 },
+      'Food':     { comm: 8,    fixed: 28, coll: 2, ship: 65,  rtoPct: 9,  retLoss: 80,  gst: 5,  pkg: 18, ads: 15 },
+      'Other':    { comm: 10,   fixed: 35, coll: 2, ship: 85,  rtoPct: 12, retLoss: 100, gst: 18, pkg: 25, ads: 20 }
+    },
+    'Meesho': {
+      'Electric': { comm: 0,    fixed: 0,  coll: 0, ship: 105, rtoPct: 18, retLoss: 130, gst: 18, pkg: 30, ads: 20 },
+      'Food':     { comm: 0,    fixed: 0,  coll: 0, ship: 62,  rtoPct: 12, retLoss: 75,  gst: 5,  pkg: 15, ads: 12 },
+      'Other':    { comm: 0,    fixed: 0,  coll: 0, ship: 75,  rtoPct: 15, retLoss: 90,  gst: 18, pkg: 20, ads: 15 }
+    },
+    'JioMart': {
+      'Electric': { comm: 8,    fixed: 25, coll: 1.5, ship: 95, rtoPct: 10, retLoss: 110, gst: 18, pkg: 30, ads: 15 },
+      'Food':     { comm: 6,    fixed: 15, coll: 1.5, ship: 55, rtoPct: 7,  retLoss: 65,  gst: 5,  pkg: 15, ads: 10 },
+      'Other':    { comm: 8,    fixed: 20, coll: 1.5, ship: 75, rtoPct: 10, retLoss: 85,  gst: 18, pkg: 20, ads: 15 }
+    },
+    'Blinkit / Zepto': {
+      'Electric': { comm: 15,   fixed: 20, coll: 0, ship: 45,  rtoPct: 4,  retLoss: 60,  gst: 18, pkg: 25, ads: 20 },
+      'Food':     { comm: 14,   fixed: 10, coll: 0, ship: 30,  rtoPct: 3,  retLoss: 40,  gst: 5,  pkg: 12, ads: 15 },
+      'Other':    { comm: 15,   fixed: 15, coll: 0, ship: 35,  rtoPct: 4,  retLoss: 50,  gst: 18, pkg: 18, ads: 15 }
+    },
+    'BigBasket': {
+      'Electric': { comm: 12,   fixed: 20, coll: 0, ship: 55,  rtoPct: 5,  retLoss: 70,  gst: 18, pkg: 25, ads: 15 },
+      'Food':     { comm: 12,   fixed: 10, coll: 0, ship: 35,  rtoPct: 4,  retLoss: 45,  gst: 5,  pkg: 12, ads: 12 },
+      'Other':    { comm: 12,   fixed: 15, coll: 0, ship: 45,  rtoPct: 5,  retLoss: 55,  gst: 18, pkg: 18, ads: 12 }
+    },
+    'Own Website / WhatsApp': {
+      'Electric': { comm: 0,    fixed: 0,  coll: 2, ship: 95,  rtoPct: 6,  retLoss: 110, gst: 18, pkg: 30, ads: 40 },
+      'Food':     { comm: 0,    fixed: 0,  coll: 2, ship: 60,  rtoPct: 4,  retLoss: 70,  gst: 5,  pkg: 15, ads: 25 },
+      'Other':    { comm: 0,    fixed: 0,  coll: 2, ship: 75,  rtoPct: 5,  retLoss: 85,  gst: 18, pkg: 20, ads: 30 }
+    },
+    'Other': {
+      'Electric': { comm: 10,   fixed: 30, coll: 1, ship: 100, rtoPct: 10, retLoss: 120, gst: 18, pkg: 30, ads: 20 },
+      'Food':     { comm: 7,    fixed: 20, coll: 1, ship: 60,  rtoPct: 7,  retLoss: 75,  gst: 5,  pkg: 15, ads: 12 },
+      'Other':    { comm: 9,    fixed: 25, coll: 1, ship: 80,  rtoPct: 10, retLoss: 95,  gst: 18, pkg: 20, ads: 15 }
+    }
+  };
+
+  /* Calculator persisted state */
+  var calcSt = {
+    mode: 'target', // 'target' | 'check'
+    platform: 'Amazon',
+    category: 'Electric',
+    itemName: '',
+    cost: 1200,
+    pkg: 35,
+    comm: 10.5,
+    fixed: 45,
+    coll: 0,
+    ship: 115,
+    gst: 18,
+    rtoPct: 12,
+    retLoss: 135,
+    ads: 25,
+    targetType: 'rs', // 'rs' | 'pct'
+    targetVal: 250,
+    checkPrice: 2199
+  };
+
+  /* Filter state for Orders tab */
+  var flt = { q:'', plat:'', cat:'', st:'', pay:'', from:'', to:'' };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(v){ var n = parseFloat(v); return isFinite(n) ? n : 0; }
+  function r2(v){ return Math.round((Number(v)||0) * 100) / 100; }
+  function inr(v){ var n = Math.round(Number(v)||0); try{ return '₹' + n.toLocaleString('en-IN'); }catch(e){ return '₹' + n; } }
+  function todayIso(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function say(m){ if(typeof toast === 'function') toast(m); }
+
+  function loadOrders(){
+    try{ var a = JSON.parse(localStorage.getItem(ORD_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function saveOrders(arr){
+    try{ localStorage.setItem(ORD_KEY, JSON.stringify(arr)); }catch(e){}
+  }
+  function loadCards(){
+    try{ var a = JSON.parse(localStorage.getItem(CARD_KEY) || '[]'); return Array.isArray(a) ? a : []; }catch(e){ return []; }
+  }
+  function saveCards(arr){
+    try{ localStorage.setItem(CARD_KEY, JSON.stringify(arr)); }catch(e){}
+  }
+
+  function getErpStockList(){
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      if(D && Array.isArray(D.stock)) return D.stock;
+      var s = JSON.parse(localStorage.getItem('erpC5_stock') || '[]');
+      return Array.isArray(s) ? s : [];
+    }catch(e){ return []; }
+  }
+  function getErpBanks(){
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      if(D && Array.isArray(D.banks)) return D.banks;
+      var b = JSON.parse(localStorage.getItem('erpC5_banks') || '[]');
+      return Array.isArray(b) ? b : [];
+    }catch(e){ return []; }
+  }
+  function findStockItem(name){
+    if(!name) return null;
+    var low = String(name).trim().toLowerCase();
+    return getErpStockList().find(function(x){ return x && String(x.name||'').trim().toLowerCase() === low; }) || null;
+  }
+  function adjustErpStock(itemName, deltaQty){
+    if(!itemName || !deltaQty) return false;
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      var arr = (D && Array.isArray(D.stock)) ? D.stock : getErpStockList();
+      var low = String(itemName).trim().toLowerCase();
+      var it = arr.find(function(x){ return x && String(x.name||'').trim().toLowerCase() === low; });
+      if(!it) return false;
+      it.qty = r2((Number(it.qty) || 0) + Number(deltaQty));
+      if(typeof saveMod === 'function'){ saveMod('stock'); }
+      else { localStorage.setItem('erpC5_stock', JSON.stringify(arr)); }
+      if(typeof afterData === 'function'){ try{ afterData(); }catch(e){} }
+      return true;
+    }catch(e){ return false; }
+  }
+
+  /* Core Math Engine: Exact Online Selling Price & Net Margin Calculator */
+  function computePricing(cfg){
+    var cost    = Math.max(0, num(cfg.cost));
+    var pkg     = Math.max(0, num(cfg.pkg));
+    var commPct = Math.max(0, num(cfg.comm));
+    var fixed   = Math.max(0, num(cfg.fixed));
+    var collPct = Math.max(0, num(cfg.coll));
+    var ship    = Math.max(0, num(cfg.ship));
+    var gstPct  = Math.max(0, num(cfg.gst));
+    var rtoPct  = Math.max(0, Math.min(85, num(cfg.rtoPct)));
+    var retLoss = Math.max(0, num(cfg.retLoss));
+    var ads     = Math.max(0, num(cfg.ads));
+
+    /* Return buffer spread across delivered orders:
+       If rtoPct = 15%, then for every 85 delivered orders there are 15 returns,
+       so return loss per delivered unit = (rtoPct / (100 - rtoPct)) * (retLoss + pkg) */
+    var retCostPerDelivered = rtoPct > 0 ? ((rtoPct / (100 - rtoPct)) * (retLoss + pkg)) : 0;
+
+    /* For a selling price P (GST-inclusive MRP/Listing Price):
+       - Product GST payable = P * gstPct / (100 + gstPct)
+       - Commission + Collection = P * (commPct + collPct) / 100
+       - Fixed + Shipping = fixed + ship
+       - GST on Marketplace Fees (18%) = 0.18 * (Commission + Collection + Fixed + Shipping)
+       - Total Panel Deductions = 1.18 * (P*(commPct+collPct)/100 + fixed + ship)
+       - Bank Settlement = P - Total Panel Deductions
+       - Net Profit = P - Total Panel Deductions - Product GST - cost - pkg - ads - retCostPerDelivered
+       Let feeRate = 1.18 * (commPct + collPct) / 100
+       Let gstRate = gstPct / (100 + gstPct)
+       Let keepFactor = 1 - feeRate - gstRate
+       Let fixedTotal = 1.18 * (fixed + ship) + cost + pkg + ads + retCostPerDelivered
+       Then Net Profit = P * keepFactor - fixedTotal
+    */
+    var feeRate    = 1.18 * (commPct + collPct) / 100;
+    var gstRate    = gstPct / (100 + gstPct);
+    var keepFactor = 1 - feeRate - gstRate;
+    var fixedFeesWithGst = 1.18 * (fixed + ship);
+    var baseFixedCost = fixedFeesWithGst + cost + pkg + ads + retCostPerDelivered;
+
+    var breakeven = keepFactor > 0.05 ? Math.ceil(baseFixedCost / keepFactor) : 0;
+    var sellingPrice = 0;
+
+    if(cfg.mode === 'check'){
+      sellingPrice = Math.max(0, num(cfg.checkPrice));
+    } else {
+      var tVal = Math.max(0, num(cfg.targetVal));
+      if(cfg.targetType === 'pct'){
+        // Target Net Profit = tVal% of Selling Price => P * (keepFactor - tVal/100) = baseFixedCost
+        var denom = keepFactor - (tVal / 100);
+        sellingPrice = denom > 0.03 ? Math.ceil(baseFixedCost / denom) : Math.ceil(breakeven * 1.35);
+      } else {
+        // Target Net Profit = tVal ₹
+        sellingPrice = keepFactor > 0.05 ? Math.ceil((baseFixedCost + tVal) / keepFactor) : 0;
+      }
+    }
+
+    var commAmt    = r2(sellingPrice * commPct / 100);
+    var collAmt    = r2(sellingPrice * collPct / 100);
+    var feeSub     = r2(commAmt + collAmt + fixed + ship);
+    var feeGst     = r2(feeSub * 0.18);
+    var totalPanel = r2(feeSub + feeGst);
+    var bankSettle = r2(sellingPrice - totalPanel);
+    var prodGst    = r2(sellingPrice * gstRate);
+    var totalOwn   = r2(cost + pkg + ads + retCostPerDelivered);
+    var netProfit  = r2(bankSettle - prodGst - totalOwn);
+    var marginPct  = sellingPrice > 0 ? r2((netProfit / sellingPrice) * 100) : 0;
+    var roiPct     = (cost + pkg) > 0 ? r2((netProfit / (cost + pkg)) * 100) : 0;
+
+    return {
+      sellingPrice: r2(sellingPrice),
+      breakeven: breakeven,
+      commAmt: commAmt,
+      collAmt: collAmt,
+      fixed: r2(fixed),
+      ship: r2(ship),
+      feeGst: feeGst,
+      totalPanel: totalPanel,
+      bankSettle: bankSettle,
+      prodGst: prodGst,
+      retCostPerDelivered: r2(retCostPerDelivered),
+      totalOwn: totalOwn,
+      netProfit: netProfit,
+      marginPct: marginPct,
+      roiPct: roiPct
+    };
+  }
+
+  function platChip(p){
+    var cls = (p==='Amazon'||p==='Flipkart'||p==='Meesho') ? ('mec-plat-' + p) : 'mec-plat-Other';
+    return '<span class="mec-plat-chip ' + cls + '">' + esc(p||'Other') + '</span>';
+  }
+  function statusBadge(st){
+    if(st==='Delivered') return '<span class="mec-badge ok">✅ Delivered</span>';
+    if(st==='Dispatched' || st==='In Transit') return '<span class="mec-badge info">🚚 ' + esc(st) + '</span>';
+    if(st==='RTO' || st==='Customer Return') return '<span class="mec-badge bad">↩️ ' + esc(st) + '</span>';
+    if(st==='Cancelled') return '<span class="mec-badge bad">✕ Cancelled</span>';
+    return '<span class="mec-badge warn">📦 ' + esc(st||'Pending') + '</span>';
+  }
+  function payBadge(p){
+    if(p==='Received') return '<span class="mec-badge ok">💰 अकाउंट में आ गया</span>';
+    if(p==='Deducted') return '<span class="mec-badge bad">⚠️ कटा / Claim</span>';
+    return '<span class="mec-badge warn">⏳ पैसा बाकी है</span>';
+  }
+
+  window.openMahaOnlineSale = function(tab){
+    curTab = tab || 'dashboard';
+    var ov = document.getElementById('mahaOnlineSaleOv');
+    if(!ov) return;
+    var cn = (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.name) || 'Maha Industries';
+    var cb = document.getElementById('mecCompBadge');
+    if(cb) cb.textContent = '🏢 ' + cn;
+    ov.classList.add('show');
+    renderTab();
+  };
+  window.closeMahaOnlineSale = function(){
+    var ov = document.getElementById('mahaOnlineSaleOv');
+    if(ov) ov.classList.remove('show');
+  };
+  window.mecSwitchTab = function(t){
+    curTab = t || 'dashboard';
+    if(t !== 'entry') editOrdId = null;
+    renderTab();
+  };
+
+  function renderTab(){
+    document.querySelectorAll('#mecTabsBar .mec-tab').forEach(function(b){
+      b.classList.toggle('active', b.getAttribute('data-t') === curTab);
+    });
+    if(curTab === 'dashboard') renderDashboard();
+    else if(curTab === 'calc') renderCalculator();
+    else if(curTab === 'entry') renderOrderForm();
+    else if(curTab === 'autoimport'){ if(typeof window.mecRenderAutoImport === 'function') window.mecRenderAutoImport(); }
+    else renderOrdersList();
+  }
+
+  /* ===================== TAB 1: DASHBOARD & ITEM-WISE SUMMARY ===================== */
+  function renderDashboard(){
+    var orders = loadOrders();
+    var td = todayIso();
+    var todayDispQty = 0, todayDispOrd = 0;
+    var totDispQty = 0, totDelQty = 0, totRetQty = 0, totOrders = orders.length;
+    var totExpectedSettle = 0, totBankRecv = 0, totBankPend = 0, totEstProfit = 0;
+
+    var itemMap = Object.create(null);
+    var platMap = Object.create(null);
+
+    orders.forEach(function(o){
+      var q = num(o.qty) || 1;
+      var val = num(o.totalVal) || (q * num(o.unitPrice));
+      var expS = num(o.expectedSettle);
+      var recA = (o.payStatus === 'Received') ? num(o.receivedAmt) : 0;
+      var isDisp = (o.status==='Dispatched' || o.status==='In Transit' || o.status==='Delivered' || o.status==='RTO' || o.status==='Customer Return');
+      var isDel  = (o.status==='Delivered');
+      var isRet  = (o.status==='RTO' || o.status==='Customer Return');
+      var isCanc = (o.status==='Cancelled');
+
+      if(isDisp && (o.dispatchDate === td || o.orderDate === td)){ todayDispQty += q; todayDispOrd++; }
+      if(isDisp) totDispQty += q;
+      if(isDel)  totDelQty += q;
+      if(isRet)  totRetQty += q;
+
+      if(!isCanc && !isRet){
+        totExpectedSettle += expS;
+        if(o.payStatus === 'Received') totBankRecv += recA;
+        else totBankPend += expS;
+      } else if(o.payStatus === 'Received'){
+        totBankRecv += recA;
+      }
+      var estP = isDel ? (num(o.estProfit) || 0) : (isRet ? -(num(o.returnLoss)||0) : 0);
+      totEstProfit += estP;
+
+      /* Item Aggregation */
+      var iKey = String(o.itemName || 'Unnamed Item').trim();
+      if(!itemMap[iKey]) itemMap[iKey] = { name:iKey, cat:o.category||'Other', todayDisp:0, totalDisp:0, delivered:0, returned:0, recv:0, pend:0, profit:0 };
+      var im = itemMap[iKey];
+      if(isDisp && (o.dispatchDate === td || o.orderDate === td)) im.todayDisp += q;
+      if(isDisp) im.totalDisp += q;
+      if(isDel)  im.delivered += q;
+      if(isRet)  im.returned += q;
+      if(o.payStatus === 'Received') im.recv += recA;
+      else if(!isCanc && !isRet) im.pend += expS;
+      im.profit += estP;
+
+      /* Platform Aggregation */
+      var pKey = o.platform || 'Other';
+      if(!platMap[pKey]) platMap[pKey] = { plat:pKey, orders:0, disp:0, del:0, ret:0, sales:0, fees:0, recv:0, pend:0, profit:0 };
+      var pm = platMap[pKey];
+      pm.orders++;
+      if(isDisp) pm.disp += q;
+      if(isDel)  pm.del += q;
+      if(isRet)  pm.ret += q;
+      if(!isCanc) pm.sales += val;
+      if(!isCanc) pm.fees += num(o.panelCharges);
+      if(o.payStatus === 'Received') pm.recv += recA;
+      else if(!isCanc && !isRet) pm.pend += expS;
+      pm.profit += estP;
+    });
+
+    var retRatio = totDispQty > 0 ? r2((totRetQty / totDispQty) * 100) : 0;
+
+    var itemRows = Object.keys(itemMap).sort().map(function(k){
+      var m = itemMap[k];
+      var stkObj = findStockItem(m.name);
+      var availStk = stkObj ? (num(stkObj.qty) + ' ' + (stkObj.f3||'Pcs')) : '— (Stock Master में नहीं)';
+      var rPct = m.totalDisp > 0 ? r2((m.returned / m.totalDisp) * 100) : 0;
+      return '<tr>'
+        + '<td><b>' + esc(m.name) + '</b><br><span style="font-size:10.5px;color:#64748b">' + (m.cat==='Electric'?'⚡ Electric':(m.cat==='Food'?'🌶️ Food':'📦 Other')) + '</span></td>'
+        + '<td><b>' + esc(availStk) + '</b></td>'
+        + '<td><b style="color:#0284c7">' + m.todayDisp + '</b></td>'
+        + '<td>' + m.totalDisp + '</td>'
+        + '<td style="color:#059669;font-weight:700">' + m.delivered + '</td>'
+        + '<td style="color:#dc2626;font-weight:700">' + m.returned + ' <small>(' + rPct + '%)</small></td>'
+        + '<td style="color:#059669;font-weight:700">' + inr(m.recv) + '</td>'
+        + '<td style="color:#d97706;font-weight:700">' + inr(m.pend) + '</td>'
+        + '<td style="font-weight:800;color:' + (m.profit>=0?'#059669':'#dc2626') + '">' + inr(m.profit) + '</td>'
+        + '</tr>';
+    }).join('');
+
+    var platRows = Object.keys(platMap).map(function(k){
+      var p = platMap[k];
+      var rPct = p.disp > 0 ? r2((p.ret / p.disp) * 100) : 0;
+      return '<tr>'
+        + '<td>' + platChip(p.plat) + '</td>'
+        + '<td><b>' + p.orders + '</b></td>'
+        + '<td>' + p.disp + '</td>'
+        + '<td style="color:#059669;font-weight:700">' + p.del + '</td>'
+        + '<td style="color:#dc2626;font-weight:700">' + p.ret + ' (' + rPct + '%)</td>'
+        + '<td>' + inr(p.sales) + '</td>'
+        + '<td style="color:#b45309">' + inr(p.fees) + '</td>'
+        + '<td style="color:#059669;font-weight:700">' + inr(p.recv) + '</td>'
+        + '<td style="color:#d97706;font-weight:700">' + inr(p.pend) + '</td>'
+        + '<td style="font-weight:800;color:' + (p.profit>=0?'#059669':'#dc2626') + '">' + inr(p.profit) + '</td>'
+        + '</tr>';
+    }).join('');
+
+    document.getElementById('mecStage').innerHTML = ''
+      + '<div class="mec-kpis">'
+      + '  <div class="mec-kpi"><small>🚚 आज डिस्पैच (Today)</small><b style="color:#0284c7">' + todayDispQty + ' Qty</b><span>' + todayDispOrd + ' ऑर्डर आज भेजे गए</span></div>'
+      + '  <div class="mec-kpi"><small>✅ कुल Delivered</small><b style="color:#059669">' + totDelQty + ' Qty</b><span>कुल डिस्पैच: ' + totDispQty + ' (' + totOrders + ' ऑर्डर)</span></div>'
+      + '  <div class="mec-kpi"><small>↩️ Return / RTO Ratio</small><b style="color:#dc2626">' + retRatio + '%</b><span>' + totRetQty + ' Qty वापस आई</span></div>'
+      + '  <div class="mec-kpi"><small>💰 बैंक में आ चुका पैसा</small><b style="color:#059669">' + inr(totBankRecv) + '</b><span>Received in Bank Account</span></div>'
+      + '  <div class="mec-kpi"><small>⏳ बैंक में आना बाकी</small><b style="color:#d97706">' + inr(totBankPend) + '</b><span>Pending Panel Settlement</span></div>'
+      + '  <div class="mec-kpi"><small>📈 अनुमानित नेट प्रॉफिट</small><b style="color:' + (totEstProfit>=0?'#059669':'#dc2626') + '">' + inr(totEstProfit) + '</b><span>Delivered &amp; Return के बाद</span></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>📦 आइटम-वाइज़ स्टॉक, आज का डिस्पैच, डिलीवरी व पेमेंट रिपोर्ट</span>'
+      + '    <div style="display:flex;gap:6px"><button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px" onclick="mecSwitchTab(\'calc\')">🧮 प्राइसिंग कैलकुलेटर</button><button type="button" class="btn primary" style="padding:5px 10px;font-size:11.5px" onclick="mecSwitchTab(\'entry\')">➕ ऑर्डर डालें</button></div>'
+      + '  </h3>'
+      + (itemRows
+          ? '<div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>आइटम का नाम</th><th>मेरे पास स्टॉक</th><th>आज डिस्पैच</th><th>कुल डिस्पैच</th><th>Delivered</th><th>RTO / Return</th><th>पैसा आया (₹)</th><th>पैसा बाकी (₹)</th><th>नेट प्रॉफिट</th></tr></thead><tbody>' + itemRows + '</tbody></table></div>'
+          : '<div style="text-align:center;padding:24px;color:#64748b">अभी कोई ऑनलाइन ऑर्डर दर्ज नहीं है। ऊपर <b>"➕ नया ऑर्डर"</b> या <b>"🧮 प्राइसिंग कैलकुलेटर"</b> से शुरुआत करें।</div>')
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>🌐 पैनल-वाइज़ रिपोर्ट (Amazon / Flipkart / Meesho)</span>'
+      + '    <button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px" onclick="mecExportCsv()">📥 Excel (CSV) डाउनलोड</button>'
+      + '  </h3>'
+      + (platRows
+          ? '<div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>ऑर्डर</th><th>डिस्पैच Qty</th><th>Delivered</th><th>Return / RTO</th><th>कुल सेल (₹)</th><th>पैनल चार्ज</th><th>बैंक में आया</th><th>बाकी पेमेंट</th><th>नेट प्रॉफिट</th></tr></thead><tbody>' + platRows + '</tbody></table></div>'
+          : '<div style="text-align:center;padding:18px;color:#64748b">ऑर्डर जोड़ते ही यहाँ Amazon, Flipkart, Meesho का पैनल-वाइज़ हिसाब दिखेगा।</div>')
+      + '</div>';
+  }
+
+  /* ===================== TAB 2: PANEL & ITEM PRICING CALCULATOR ===================== */
+  window.mecApplyPreset = function(){
+    var pl = (document.getElementById('mcPlat')||{}).value || calcSt.platform;
+    var ct = (document.getElementById('mcCat')||{}).value || calcSt.category;
+    calcSt.platform = pl;
+    calcSt.category = ct;
+    var pr = (PRESETS[pl] && PRESETS[pl][ct]) || PRESETS['Amazon']['Electric'];
+    calcSt.comm    = pr.comm;
+    calcSt.fixed   = pr.fixed;
+    calcSt.coll    = pr.coll;
+    calcSt.ship    = pr.ship;
+    calcSt.rtoPct  = pr.rtoPct;
+    calcSt.retLoss = pr.retLoss;
+    calcSt.gst     = pr.gst;
+    calcSt.pkg     = pr.pkg;
+    calcSt.ads     = pr.ads;
+    renderCalculator();
+    say('✅ ' + pl + ' (' + ct + ') के डिफ़ॉल्ट चार्जेज़ लोड हो गए — आप इन्हें बदल भी सकते हैं!');
+  };
+
+  window.mecCalcOnPickStock = function(sel){
+    var v = sel.value || '';
+    if(!v) return;
+    calcSt.itemName = v;
+    var it = findStockItem(v);
+    if(it){
+      if(num(it.rate) > 0) calcSt.cost = num(it.rate);
+      if(num(it.gst) >= 0) calcSt.gst = num(it.gst);
+    }
+    var inp = document.getElementById('mcItemName');
+    if(inp) inp.value = v;
+    var cIn = document.getElementById('mcCost');
+    if(cIn) cIn.value = calcSt.cost;
+    var gIn = document.getElementById('mcGst');
+    if(gIn) gIn.value = calcSt.gst;
+    mecRecalcLive();
+  };
+
+  window.mecCalcSetMode = function(m){
+    calcSt.mode = m;
+    renderCalculator();
+  };
+
+  window.mecRecalcLive = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+    calcSt.platform   = g('mcPlat') || calcSt.platform;
+    calcSt.category   = g('mcCat') || calcSt.category;
+    calcSt.itemName   = g('mcItemName');
+    calcSt.cost       = num(g('mcCost'));
+    calcSt.pkg        = num(g('mcPkg'));
+    calcSt.comm       = num(g('mcComm'));
+    calcSt.fixed      = num(g('mcFixed'));
+    calcSt.coll       = num(g('mcColl'));
+    calcSt.ship       = num(g('mcShip'));
+    calcSt.gst        = num(g('mcGst'));
+    calcSt.rtoPct     = num(g('mcRtoPct'));
+    calcSt.retLoss    = num(g('mcRetLoss'));
+    calcSt.ads        = num(g('mcAds'));
+    if(calcSt.mode === 'target'){
+      calcSt.targetType = g('mcTargetType') || 'rs';
+      calcSt.targetVal  = num(g('mcTargetVal'));
+    } else {
+      calcSt.checkPrice = num(g('mcCheckPrice'));
+    }
+
+    var res = computePricing(calcSt);
+    var box = document.getElementById('mcResultBox');
+    if(box){
+      var statusBadgeHtml = res.netProfit > 0
+        ? '<span class="mec-badge ok" style="font-size:12px">✅ फायदेमंद (Profit: ' + res.marginPct + '% | ROI: ' + res.roiPct + '%)</span>'
+        : '<span class="mec-badge bad" style="font-size:12px">⚠️ घाटा (Loss: ' + inr(res.netProfit) + ') — कीमत बढ़ाएं!</span>';
+      box.innerHTML = ''
+        + '<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
+        + '  <div><b style="font-size:15px">🎯 ' + esc(calcSt.platform) + ' • ' + esc(calcSt.itemName || 'Product') + ' का सटीक प्राइस व मार्जिन</b></div>'
+        + '  <div>' + statusBadgeHtml + '</div>'
+        + '</div>'
+        + '<div class="mec-res-grid">'
+        + '  <div class="mec-res-item" style="background:rgba(16,185,129,.22);border-color:#34d399"><small>🏷️ रखने योग्य सेलिंग प्राइस</small><b style="font-size:21px;color:#6ee7b7">' + inr(res.sellingPrice) + '</b></div>'
+        + '  <div class="mec-res-item"><small>🏦 बैंक अकाउंट में आएगा (Settlement)</small><b>' + inr(res.bankSettle) + '</b></div>'
+        + '  <div class="mec-res-item"><small>📉 कुल पैनल चार्ज (18% GST सहित)</small><b style="color:#fde68a">' + inr(res.totalPanel) + '</b></div>'
+        + '  <div class="mec-res-item"><small>↩️ रिटर्न/RTO रिस्क बफर (प्रति ऑर्डर)</small><b style="color:#fca5a5">' + inr(res.retCostPerDelivered) + '</b></div>'
+        + '  <div class="mec-res-item"><small>🧾 प्रोडक्ट GST (' + calcSt.gst + '%)</small><b>' + inr(res.prodGst) + '</b></div>'
+        + '  <div class="mec-res-item" style="background:' + (res.netProfit>=0?'rgba(56,189,248,.22)':'rgba(239,68,68,.28)') + '"><small>💵 शुद्ध नेट मार्जिन (Net Profit)</small><b style="font-size:20px;color:' + (res.netProfit>=0?'#7dd3fc':'#fca5a5') + '">' + inr(res.netProfit) + ' (' + res.marginPct + '%)</b></div>'
+        + '</div>'
+        + '<div style="font-size:11.5px;color:#cbd5e1;margin-top:10px;line-height:1.55">'
+        + '  • <b>Breakeven (न नफा न नुकसान कीमत):</b> ' + inr(res.breakeven) + ' &nbsp;|&nbsp; '
+        + '  <b>Commission:</b> ' + inr(res.commAmt) + ' &nbsp;|&nbsp; <b>Fixed:</b> ' + inr(res.fixed) + ' &nbsp;|&nbsp; <b>Collection:</b> ' + inr(res.collAmt) + ' &nbsp;|&nbsp; <b>Shipping:</b> ' + inr(res.ship) + ' &nbsp;|&nbsp; <b>Fee GST (18%):</b> ' + inr(res.feeGst)
+        + '</div>';
+    }
+
+    /* Update live 3-panel comparison table (Amazon vs Flipkart vs Meesho) */
+    var cmpEl = document.getElementById('mcCompareBody');
+    if(cmpEl){
+      var panels = ['Amazon', 'Flipkart', 'Meesho'];
+      cmpEl.innerHTML = panels.map(function(pl){
+        var pr = (PRESETS[pl] && PRESETS[pl][calcSt.category]) || PRESETS[pl]['Electric'];
+        var subCfg = Object.assign({}, calcSt, {
+          platform: pl,
+          comm: (pl === calcSt.platform) ? calcSt.comm : pr.comm,
+          fixed: (pl === calcSt.platform) ? calcSt.fixed : pr.fixed,
+          coll: (pl === calcSt.platform) ? calcSt.coll : pr.coll,
+          ship: (pl === calcSt.platform) ? calcSt.ship : pr.ship,
+          rtoPct: (pl === calcSt.platform) ? calcSt.rtoPct : pr.rtoPct,
+          retLoss: (pl === calcSt.platform) ? calcSt.retLoss : pr.retLoss
+        });
+        var r = computePricing(subCfg);
+        return '<tr>'
+          + '<td>' + platChip(pl) + '</td>'
+          + '<td>' + subCfg.comm + '% + ' + inr(subCfg.fixed) + '</td>'
+          + '<td>' + inr(subCfg.ship) + '</td>'
+          + '<td>' + subCfg.rtoPct + '% (' + inr(r.retCostPerDelivered) + ')</td>'
+          + '<td><b style="color:#0284c7">' + inr(r.sellingPrice) + '</b></td>'
+          + '<td>' + inr(r.totalPanel) + '</td>'
+          + '<td><b>' + inr(r.bankSettle) + '</b></td>'
+          + '<td style="font-weight:800;color:' + (r.netProfit>=0?'#059669':'#dc2626') + '">' + inr(r.netProfit) + ' (' + r.marginPct + '%)</td>'
+          + '</tr>';
+      }).join('');
+    }
+  };
+
+  window.mecSaveRateCard = function(){
+    mecRecalcLive();
+    var name = String(calcSt.itemName || '').trim();
+    if(!name){ say('कृपया पहले आइटम का नाम लिखें या चुनें।'); return; }
+    var res = computePricing(calcSt);
+    var cards = loadCards();
+    var rec = Object.assign({}, calcSt, {
+      id: 'RC_' + Date.now(),
+      itemName: name,
+      sellingPrice: res.sellingPrice,
+      totalPanel: res.totalPanel,
+      bankSettle: res.bankSettle,
+      netProfit: res.netProfit,
+      marginPct: res.marginPct,
+      retCostPerDelivered: res.retCostPerDelivered,
+      updatedAt: todayIso()
+    });
+    var idx = cards.findIndex(function(x){ return x.platform === rec.platform && x.itemName.toLowerCase() === name.toLowerCase(); });
+    if(idx >= 0){ rec.id = cards[idx].id; cards[idx] = rec; }
+    else cards.unshift(rec);
+    saveCards(cards);
+    say('✅ रेट कार्ड सेव हो गया: ' + rec.platform + ' — ' + name + ' (' + inr(rec.sellingPrice) + ')');
+    renderCalculator();
+  };
+
+  window.mecLoadRateCard = function(id){
+    var c = loadCards().find(function(x){ return x.id === id; });
+    if(!c) return;
+    Object.assign(calcSt, c);
+    renderCalculator();
+    say('🧮 रेट कार्ड कैलकुलेटर में लोड हो गया।');
+  };
+  window.mecDelRateCard = function(id){
+    var cards = loadCards().filter(function(x){ return x.id !== id; });
+    saveCards(cards);
+    renderCalculator();
+    say('रेट कार्ड हटाया गया।');
+  };
+  window.mecOrderFromCard = function(id){
+    var c = loadCards().find(function(x){ return x.id === id; });
+    if(!c) return;
+    editOrdId = null;
+    curTab = 'entry';
+    renderOrderForm(c);
+  };
+
+  function renderCalculator(){
+    var stk = getErpStockList();
+    var cards = loadCards();
+    var stkOpts = '<option value="">-- ERP स्टॉक से आइटम चुनें (या नीचे नाम लिखें) --</option>'
+      + stk.map(function(x){ return '<option value="' + esc(x.name) + '"' + (x.name===calcSt.itemName?' selected':'') + '>' + esc(x.name) + ' (स्टॉक: ' + num(x.qty) + ' ' + esc(x.f3||'Pcs') + ')</option>'; }).join('');
+
+    var savedHtml = cards.length ? cards.map(function(c){
+      return '<tr>'
+        + '<td>' + platChip(c.platform) + '</td>'
+        + '<td><b>' + esc(c.itemName) + '</b><br><small style="color:#64748b">' + (c.category==='Electric'?'⚡ Electric':(c.category==='Food'?'🌶️ Food':'📦 Other')) + '</small></td>'
+        + '<td>' + inr(c.cost) + '</td>'
+        + '<td><b style="color:#0284c7">' + inr(c.sellingPrice) + '</b></td>'
+        + '<td>' + inr(c.totalPanel) + '</td>'
+        + '<td>' + c.rtoPct + '%</td>'
+        + '<td><b>' + inr(c.bankSettle) + '</b></td>'
+        + '<td style="font-weight:800;color:' + (c.netProfit>=0?'#059669':'#dc2626') + '">' + inr(c.netProfit) + ' (' + c.marginPct + '%)</td>'
+        + '<td style="white-space:nowrap">'
+        + '  <button type="button" class="mec-btn-sm b" onclick="mecLoadRateCard(\'' + esc(c.id) + '\')">🧮 लोड</button>'
+        + '  <button type="button" class="mec-btn-sm g" onclick="mecOrderFromCard(\'' + esc(c.id) + '\')">📦 ऑर्डर</button>'
+        + '  <button type="button" class="mec-btn-sm r" onclick="mecDelRateCard(\'' + esc(c.id) + '\')">🗑️</button>'
+        + '</td></tr>';
+    }).join('') : '<tr><td colspan="9" style="text-align:center;color:#64748b;padding:16px">अभी कोई रेट कार्ड सेव नहीं है। ऊपर कैलकुलेट करके <b>"💾 रेट कार्ड सेव करें"</b> दबाएं।</td></tr>';
+
+    document.getElementById('mecStage').innerHTML = ''
+      + '<div class="mec-card">'
+      + '  <h3><span>🧮 पैनल व आइटम-वाइज़ प्राइसिंग और प्रॉफिट मार्जिन कैलकुलेटर</span>'
+      + '    <div style="display:flex;gap:6px;flex-wrap:wrap">'
+      + '      <button type="button" class="btn ' + (calcSt.mode==='target'?'primary':'secondary') + '" style="padding:5px 10px;font-size:11.5px" onclick="mecCalcSetMode(\'target\')">🎯 कीमत निकालें (Target Profit)</button>'
+      + '      <button type="button" class="btn ' + (calcSt.mode==='check'?'primary':'secondary') + '" style="padding:5px 10px;font-size:11.5px" onclick="mecCalcSetMode(\'check\')">🔍 मार्जिन चेक करें (Selling Price)</button>'
+      + '    </div>'
+      + '  </h3>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>ऑनलाइन पैनल (Platform)</label><select id="mcPlat" onchange="mecApplyPreset()">' + PLATFORMS.map(function(p){ return '<option' + (p===calcSt.platform?' selected':'') + '>' + esc(p) + '</option>'; }).join('') + '</select></div>'
+      + '    <div class="mec-f"><label>कैटेगरी (Category)</label><select id="mcCat" onchange="mecApplyPreset()"><option value="Electric"' + (calcSt.category==='Electric'?' selected':'') + '>⚡ Electric Item (Fan / LED / Appliance)</option><option value="Food"' + (calcSt.category==='Food'?' selected':'') + '>🌶️ Food / Grocery Item (Masala / Namkeen)</option><option value="Other"' + (calcSt.category==='Other'?' selected':'') + '>📦 Other Item</option></select></div>'
+      + '    <div class="mec-f"><label>ERP स्टॉक से चुनें</label><select onchange="mecCalcOnPickStock(this)">' + stkOpts + '</select></div>'
+      + '    <div class="mec-f"><label>आइटम का नाम (Item Name) *</label><input id="mcItemName" value="' + esc(calcSt.itemName) + '" placeholder="जैसे: BLDC Ceiling Fan / Chana Masala 500g" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>प्रोडक्ट लागत / खरीद मूल्य (₹)</label><input id="mcCost" type="number" step="0.5" value="' + calcSt.cost + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>पैकिंग खर्च (Box/Poly/Label ₹)</label><input id="mcPkg" type="number" step="0.5" value="' + calcSt.pkg + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>पैनल कमीशन / Referral (%)</label><input id="mcComm" type="number" step="0.1" value="' + calcSt.comm + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>Fixed / Closing Fee (₹)</label><input id="mcFixed" type="number" step="1" value="' + calcSt.fixed + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>Collection / Gateway Fee (%)</label><input id="mcColl" type="number" step="0.1" value="' + calcSt.coll + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>शिपिंग चार्ज (Forward Shipping ₹)</label><input id="mcShip" type="number" step="1" value="' + calcSt.ship + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>प्रोडक्ट GST (%)</label><select id="mcGst" onchange="mecRecalcLive()">' + [0,5,12,18,28].map(function(g){ return '<option value="' + g + '"' + (num(calcSt.gst)===g?' selected':'') + '>' + g + '% GST</option>'; }).join('') + '</select></div>'
+      + '    <div class="mec-f"><label>अनुमानित Return + RTO Ratio (%)</label><input id="mcRtoPct" type="number" step="0.5" value="' + calcSt.rtoPct + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>प्रति Return/RTO नुकसान व रिवर्स शिपिंग (₹)</label><input id="mcRetLoss" type="number" step="1" value="' + calcSt.retLoss + '" oninput="mecRecalcLive()"></div>'
+      + '    <div class="mec-f"><label>Ads / Marketing खर्च प्रति ऑर्डर (₹)</label><input id="mcAds" type="number" step="1" value="' + calcSt.ads + '" oninput="mecRecalcLive()"></div>'
+      + (calcSt.mode === 'target'
+          ? '<div class="mec-f"><label>टारगेट प्रॉफिट का प्रकार</label><select id="mcTargetType" onchange="mecRecalcLive()"><option value="rs"' + (calcSt.targetType==='rs'?' selected':'') + '>₹ रुपये में नेट प्रॉफिट</option><option value="pct"' + (calcSt.targetType==='pct'?' selected':'') + '>% प्रतिशत में नेट मार्जिन</option></select></div>'
+            + '<div class="mec-f"><label>चाहिए नेट प्रॉफिट (' + (calcSt.targetType==='pct'?'%':'₹') + ')</label><input id="mcTargetVal" type="number" step="1" value="' + calcSt.targetVal + '" oninput="mecRecalcLive()"></div>'
+          : '<div class="mec-f"><label>अपनी सेलिंग प्राइस डालें (₹)</label><input id="mcCheckPrice" type="number" step="1" value="' + calcSt.checkPrice + '" oninput="mecRecalcLive()"></div>')
+      + '  </div>'
+      + '  <div id="mcResultBox" class="mec-result-box"></div>'
+      + '  <div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:10px">'
+      + '    <button type="button" class="btn secondary" onclick="mecApplyPreset()">🔄 पैनल डिफ़ॉल्ट रीसेट</button>'
+      + '    <button type="button" class="btn primary" onclick="mecSaveRateCard()">💾 यह रेट कार्ड सेव करें</button>'
+      + '  </div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>⚖️ Amazon vs Flipkart vs Meesho — लाइव तुलना (इसी आइटम के लिए)</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>कमीशन + फिक्स्ड</th><th>शिपिंग</th><th>Return/RTO रिस्क</th><th>सेलिंग प्राइस</th><th>कुल पैनल चार्ज</th><th>बैंक में आएगा</th><th>नेट प्रॉफिट</th></tr></thead><tbody id="mcCompareBody"></tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>💾 सेव किए गए आइटम रेट कार्ड्स (' + cards.length + ')</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>आइटम</th><th>लागत</th><th>सेलिंग प्राइस</th><th>पैनल चार्ज</th><th>Return %</th><th>बैंक सेटलमेंट</th><th>नेट प्रॉफिट</th><th>एक्शन</th></tr></thead><tbody>' + savedHtml + '</tbody></table></div>'
+      + '</div>';
+    mecRecalcLive();
+  }
+
+  /* ===================== TAB 3: NEW / EDIT ONLINE ORDER ENTRY ===================== */
+  window.mecOrdSyncTotals = function(){
+    var q = Math.max(1, num((document.getElementById('moQty')||{}).value));
+    var up = Math.max(0, num((document.getElementById('moUnitPrice')||{}).value));
+    var ch = Math.max(0, num((document.getElementById('moCharges')||{}).value));
+    var tot = r2(q * up);
+    var exp = r2(Math.max(0, tot - ch));
+    var tEl = document.getElementById('moTotalVal'); if(tEl) tEl.value = tot;
+    var eEl = document.getElementById('moExpSettle'); if(eEl) eEl.value = exp;
+    var iName = (document.getElementById('moItemName')||{}).value || '';
+    var stk = findStockItem(iName);
+    var sb = document.getElementById('moStockInfo');
+    if(sb){
+      sb.innerHTML = stk
+        ? ('📦 ERP में अभी उपलब्ध स्टॉक: <b style="color:#059669">' + num(stk.qty) + ' ' + esc(stk.f3||'Pcs') + '</b>')
+        : 'ℹ️ यह आइटम ERP Stock Master में नहीं है (ऑर्डर फिर भी सेव होगा)';
+    }
+  };
+
+  window.mecOrdPickRateCard = function(sel){
+    var id = sel.value;
+    if(!id) return;
+    var c = loadCards().find(function(x){ return x.id === id; });
+    if(!c) return;
+    var setV = function(eid, val){ var el = document.getElementById(eid); if(el) el.value = val; };
+    setV('moPlat', c.platform);
+    setV('moCat', c.category);
+    setV('moItemName', c.itemName);
+    setV('moUnitPrice', c.sellingPrice);
+    var q = Math.max(1, num((document.getElementById('moQty')||{}).value));
+    setV('moCharges', r2(c.totalPanel * q));
+    setV('moEstProfit', r2(c.netProfit * q));
+    setV('moRetLoss', r2((num(c.retLoss) + num(c.pkg)) * q));
+    mecOrdSyncTotals();
+    say('✅ रेट कार्ड से प्राइस और पैनल चार्जेज़ भर गए!');
+  };
+
+  window.mecOrdPickStock = function(sel){
+    var v = sel.value || '';
+    if(!v) return;
+    var el = document.getElementById('moItemName'); if(el) el.value = v;
+    var it = findStockItem(v);
+    if(it && num(it.sell) > 0){
+      var up = document.getElementById('moUnitPrice');
+      if(up && !num(up.value)) up.value = num(it.sell);
+    }
+    mecOrdSyncTotals();
+  };
+
+  window.mecSaveOrder = function(){
+    var g = function(id){ var el = document.getElementById(id); return el ? el.value : ''; };
+    var itemName = String(g('moItemName') || '').trim();
+    if(!itemName){ say('आइटम का नाम ज़रूरी है!'); return; }
+    var qty = Math.max(1, num(g('moQty')));
+    var unitPrice = Math.max(0, num(g('moUnitPrice')));
+    var totalVal = r2(qty * unitPrice);
+    var charges = Math.max(0, num(g('moCharges')));
+    var expSettle = num(g('moExpSettle'));
+    var status = g('moStatus') || 'Pending';
+    var payStatus = g('moPayStatus') || 'Pending';
+    var recvAmt = payStatus === 'Received' ? (num(g('moRecvAmt')) || expSettle) : num(g('moRecvAmt'));
+    var autoDeduct = !!(document.getElementById('moAutoStock') && document.getElementById('moAutoStock').checked);
+
+    var orders = loadOrders();
+    var prev = editOrdId ? orders.find(function(x){ return x.id === editOrdId; }) : null;
+    var stockDeducted = prev ? !!prev.stockDeducted : false;
+
+    /* Auto-deduct ERP stock when Dispatched / Delivered / In Transit if checkbox is ON and not already deducted */
+    var isOutStatus = (status==='Dispatched' || status==='In Transit' || status==='Delivered');
+    if(autoDeduct && isOutStatus && !stockDeducted){
+      if(adjustErpStock(itemName, -qty)) stockDeducted = true;
+    }
+
+    var rec = {
+      id: prev ? prev.id : ('ECO-' + Date.now().toString().slice(-6)),
+      orderDate: g('moOrderDate') || todayIso(),
+      dispatchDate: g('moDispatchDate') || (isOutStatus ? todayIso() : ''),
+      platform: g('moPlat') || 'Amazon',
+      orderNo: String(g('moOrderNo') || '').trim() || ('ORD-' + Date.now().toString().slice(-5)),
+      awb: String(g('moAwb') || '').trim(),
+      courier: String(g('moCourier') || '').trim(),
+      category: g('moCat') || 'Electric',
+      itemName: itemName,
+      qty: qty,
+      unitPrice: unitPrice,
+      totalVal: totalVal,
+      panelCharges: charges,
+      expectedSettle: expSettle,
+      estProfit: num(g('moEstProfit')),
+      returnLoss: num(g('moRetLoss')),
+      customer: String(g('moCust') || '').trim(),
+      city: String(g('moCity') || '').trim(),
+      payMode: g('moPayMode') || 'Prepaid',
+      status: status,
+      payStatus: payStatus,
+      receivedAmt: recvAmt,
+      settleDate: g('moSettleDate') || (payStatus==='Received' ? todayIso() : ''),
+      utr: String(g('moUtr') || '').trim(),
+      bankName: g('moBank') || '',
+      remarks: String(g('moRemarks') || '').trim(),
+      stockDeducted: stockDeducted,
+      restocked: prev ? !!prev.restocked : false
+    };
+
+    if(prev){
+      var idx = orders.findIndex(function(x){ return x.id === prev.id; });
+      if(idx >= 0) orders[idx] = rec; else orders.unshift(rec);
+    } else {
+      orders.unshift(rec);
+    }
+    saveOrders(orders);
+    editOrdId = null;
+    say('✅ ऑनलाइन ऑर्डर "' + rec.orderNo + '" सेव हो गया!' + (stockDeducted && !prev ? ' (ERP स्टॉक ऑटो-अपडेट)' : ''));
+    curTab = 'orders';
+    renderTab();
+  };
+
+  function renderOrderForm(prefillCard){
+    var orders = loadOrders();
+    var o = editOrdId ? (orders.find(function(x){ return x.id === editOrdId; }) || {}) : {};
+    if(prefillCard && !editOrdId){
+      o = {
+        platform: prefillCard.platform,
+        category: prefillCard.category,
+        itemName: prefillCard.itemName,
+        qty: 1,
+        unitPrice: prefillCard.sellingPrice,
+        panelCharges: prefillCard.totalPanel,
+        expectedSettle: prefillCard.bankSettle,
+        estProfit: prefillCard.netProfit,
+        returnLoss: r2(num(prefillCard.retLoss) + num(prefillCard.pkg))
+      };
+    }
+    var stk = getErpStockList();
+    var cards = loadCards();
+    var banks = getErpBanks();
+    var cardOpts = '<option value="">-- सेव्ड रेट कार्ड से ऑटो-भरें (Optional) --</option>'
+      + cards.map(function(c){ return '<option value="' + esc(c.id) + '">' + esc(c.platform + ' • ' + c.itemName + ' (' + inr(c.sellingPrice) + ')') + '</option>'; }).join('');
+    var stkOpts = '<option value="">-- ERP स्टॉक आइटम चुनें --</option>'
+      + stk.map(function(x){ return '<option value="' + esc(x.name) + '"' + (x.name===o.itemName?' selected':'') + '>' + esc(x.name) + ' (उपलब्ध: ' + num(x.qty) + ' ' + esc(x.f3||'Pcs') + ')</option>'; }).join('');
+    var bankOpts = '<option value="">-- बैंक चुनें --</option>'
+      + banks.map(function(b){ var lbl = b.name + (b.f2 ? (' (' + String(b.f2).slice(-4) + ')') : ''); return '<option value="' + esc(lbl) + '"' + (lbl===o.bankName?' selected':'') + '>' + esc(lbl) + '</option>'; }).join('');
+
+    document.getElementById('mecStage').innerHTML = ''
+      + '<div class="mec-card">'
+      + '  <h3><span>' + (editOrdId ? ('✏️ ऑर्डर एडिट करें — ' + esc(o.orderNo||'')) : '➕ नया ऑनलाइन ऑर्डर एंट्री (Amazon / Flipkart / Meesho)') + '</span><button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px;background:#e0f2fe;color:#0369a1;border-color:#7dd3fc" onclick="mecSwitchTab(\'autoimport\')">📄 Shipping / Billing PDF से ऑटो-भरें</button></h3>'
+      + '  <div style="margin-bottom:10px;padding:9px 11px;background:#eef6ff;border:1px solid #bfdbfe;border-radius:9px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">'
+      + '    <b style="font-size:12px;color:#1e3a8a">⚡ क्विक फ़िल:</b>'
+      + '    <select style="flex:1;min-width:210px;padding:6px 8px;border-radius:7px;border:1px solid #93c5fd" onchange="mecOrdPickRateCard(this)">' + cardOpts + '</select>'
+      + '    <span id="moStockInfo" style="font-size:12px;color:#0f2540"></span>'
+      + '  </div>'
+      + '  <div class="mec-grid">'
+      + '    <div class="mec-f"><label>ऑर्डर तारीख</label><input id="moOrderDate" type="date" value="' + esc(o.orderDate || todayIso()) + '"></div>'
+      + '    <div class="mec-f"><label>डिस्पैच तारीख</label><input id="moDispatchDate" type="date" value="' + esc(o.dispatchDate || todayIso()) + '"></div>'
+      + '    <div class="mec-f"><label>ऑनलाइन पैनल *</label><select id="moPlat">' + PLATFORMS.map(function(p){ return '<option' + (p===(o.platform||'Amazon')?' selected':'') + '>' + esc(p) + '</option>'; }).join('') + '</select></div>'
+      + '    <div class="mec-f"><label>कैटेगरी</label><select id="moCat"><option value="Electric"' + ((o.category||'Electric')==='Electric'?' selected':'') + '>⚡ Electric Item</option><option value="Food"' + (o.category==='Food'?' selected':'') + '>🌶️ Food Item</option><option value="Other"' + (o.category==='Other'?' selected':'') + '>📦 Other</option></select></div>'
+      + '    <div class="mec-f"><label>Order ID / Sub-Order ID</label><input id="moOrderNo" value="' + esc(o.orderNo||'') + '" placeholder="जैसे: OD432198765 / 404-123456"></div>'
+      + '    <div class="mec-f"><label>AWB / Tracking No.</label><input id="moAwb" value="' + esc(o.awb||'') + '" placeholder="ट्रैकिंग नंबर"></div>'
+      + '    <div class="mec-f"><label>कूरियर (Courier)</label><input id="moCourier" value="' + esc(o.courier||'') + '" placeholder="Delhivery / Ekart / ATS / XpressBees"></div>'
+      + '    <div class="mec-f"><label>ERP स्टॉक से चुनें</label><select onchange="mecOrdPickStock(this)">' + stkOpts + '</select></div>'
+      + '    <div class="mec-f"><label>आइटम का नाम *</label><input id="moItemName" value="' + esc(o.itemName||'') + '" placeholder="जैसे: BLDC Fan 1200mm / Masala" oninput="mecOrdSyncTotals()"></div>'
+      + '    <div class="mec-f"><label>मात्रा (Qty) *</label><input id="moQty" type="number" min="1" value="' + (o.qty||1) + '" oninput="mecOrdSyncTotals()"></div>'
+      + '    <div class="mec-f"><label>सेलिंग प्राइस / यूनिट (₹)</label><input id="moUnitPrice" type="number" step="0.5" value="' + (o.unitPrice||0) + '" oninput="mecOrdSyncTotals()"></div>'
+      + '    <div class="mec-f"><label>कुल ऑर्डर मूल्य (₹)</label><input id="moTotalVal" type="number" readonly value="' + (o.totalVal||0) + '" style="background:#f1f5f9;font-weight:700"></div>'
+      + '    <div class="mec-f"><label>कुल पैनल + शिपिंग चार्ज (₹)</label><input id="moCharges" type="number" step="0.5" value="' + (o.panelCharges||0) + '" oninput="mecOrdSyncTotals()"></div>'
+      + '    <div class="mec-f"><label>अनुमानित बैंक सेटलमेंट (₹)</label><input id="moExpSettle" type="number" step="0.5" value="' + (o.expectedSettle||0) + '" style="font-weight:700;color:#059669"></div>'
+      + '    <div class="mec-f"><label>अनुमानित नेट प्रॉफिट (₹)</label><input id="moEstProfit" type="number" step="0.5" value="' + (o.estProfit||0) + '"></div>'
+      + '    <div class="mec-f"><label>रिटर्न होने पर नुकसान (₹)</label><input id="moRetLoss" type="number" step="0.5" value="' + (o.returnLoss||0) + '"></div>'
+      + '    <div class="mec-f"><label>कस्टमर का नाम</label><input id="moCust" value="' + esc(o.customer||'') + '" placeholder="Customer Name"></div>'
+      + '    <div class="mec-f"><label>शहर (City)</label><input id="moCity" value="' + esc(o.city||'') + '" placeholder="Delhi / Noida / Agra"></div>'
+      + '    <div class="mec-f"><label>पेमेंट मोड</label><select id="moPayMode"><option' + (o.payMode==='Prepaid'?' selected':'') + '>Prepaid</option><option' + (o.payMode==='COD'?' selected':'') + '>COD</option></select></div>'
+      + '    <div class="mec-f"><label>ऑर्डर स्टेटस (Delivery Status)</label><select id="moStatus">'
+      +      ['Pending','Dispatched','In Transit','Delivered','RTO','Customer Return','Cancelled'].map(function(s){ return '<option' + (s===(o.status||'Dispatched')?' selected':'') + '>' + s + '</option>'; }).join('')
+      + '    </select></div>'
+      + '    <div class="mec-f"><label>बैंक पेमेंट स्टेटस</label><select id="moPayStatus"><option value="Pending"' + ((o.payStatus||'Pending')==='Pending'?' selected':'') + '>⏳ पैसा बाकी है (Pending)</option><option value="Received"' + (o.payStatus==='Received'?' selected':'') + '>✅ अकाउंट में आ गया (Received)</option><option value="Deducted"' + (o.payStatus==='Deducted'?' selected':'') + '>⚠️ कटा / Claimed</option></select></div>'
+      + '    <div class="mec-f"><label>अकाउंट में आए रुपये (₹)</label><input id="moRecvAmt" type="number" step="0.5" value="' + (o.receivedAmt||0) + '"></div>'
+      + '    <div class="mec-f"><label>पेमेंट आने की तारीख</label><input id="moSettleDate" type="date" value="' + esc(o.settleDate||'') + '"></div>'
+      + '    <div class="mec-f"><label>बैंक अकाउंट</label><select id="moBank">' + bankOpts + '</select></div>'
+      + '    <div class="mec-f"><label>UTR / सेटलमेंट रेफ.</label><input id="moUtr" value="' + esc(o.utr||'') + '" placeholder="UTR / Settlement ID"></div>'
+      + '    <div class="mec-f"><label>रिमार्क्स / नोट</label><input id="moRemarks" value="' + esc(o.remarks||'') + '" placeholder="कोई विशेष जानकारी"></div>'
+      + '  </div>'
+      + '  <div style="margin-top:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">'
+      + '    <label style="display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;cursor:pointer"><input id="moAutoStock" type="checkbox" checked style="width:16px;height:16px"> 🚚 Dispatched / Delivered होने पर ERP स्टॉक से ऑटो-घटाएं</label>'
+      + '    <div style="display:flex;gap:8px">'
+      + '      <button type="button" class="btn secondary" onclick="mecSwitchTab(\'orders\')">रद्द करें</button>'
+      + '      <button type="button" class="btn primary" onclick="mecSaveOrder()">💾 ऑर्डर सेव करें</button>'
+      + '    </div>'
+      + '  </div>'
+      + '</div>';
+    mecOrdSyncTotals();
+  }
+
+  /* ===================== TAB 4: ALL ORDERS & BANK SETTLEMENT TRACKER ===================== */
+  window.mecUpdateFilter = function(k, v){
+    flt[k] = v;
+    renderOrdersList();
+  };
+
+  window.mecQuickStatus = function(id, nextSt){
+    var orders = loadOrders();
+    var o = orders.find(function(x){ return x.id === id; });
+    if(!o) return;
+    o.status = nextSt;
+    if(nextSt === 'Dispatched' && !o.dispatchDate) o.dispatchDate = todayIso();
+    if((nextSt === 'Dispatched' || nextSt === 'Delivered') && !o.stockDeducted){
+      if(adjustErpStock(o.itemName, -num(o.qty))) o.stockDeducted = true;
+    }
+    saveOrders(orders);
+    say('✅ ऑर्डर "' + o.orderNo + '" → ' + nextSt + ' अपडेट हो गया!');
+    renderOrdersList();
+  };
+
+  window.mecRestockOrder = function(id){
+    var orders = loadOrders();
+    var o = orders.find(function(x){ return x.id === id; });
+    if(!o || o.restocked) return;
+    if(adjustErpStock(o.itemName, num(o.qty))){
+      o.restocked = true;
+      saveOrders(orders);
+      say('✅ ' + o.qty + ' Qty "' + o.itemName + '" वापस ERP स्टॉक में जुड़ गई!');
+      renderOrdersList();
+    } else {
+      say('ℹ️ यह आइटम ERP Stock Master में नहीं मिला।');
+    }
+  };
+
+  window.mecEditOrder = function(id){
+    editOrdId = id;
+    curTab = 'entry';
+    renderTab();
+  };
+
+  window.mecDeleteOrder = function(id){
+    var orders = loadOrders().filter(function(x){ return x.id !== id; });
+    saveOrders(orders);
+    say('ऑर्डर हटाया गया।');
+    renderOrdersList();
+  };
+
+  window.mecOpenSettlePop = function(id){
+    var o = loadOrders().find(function(x){ return x.id === id; });
+    if(!o) return;
+    settleOrdId = id;
+    document.getElementById('mecSettleInfo').innerHTML = '<b>' + esc(o.platform) + ' • ' + esc(o.orderNo) + '</b> — ' + esc(o.itemName) + ' (Qty: ' + o.qty + ')<br>अनुमानित सेटलमेंट: <b>' + inr(o.expectedSettle) + '</b>';
+    document.getElementById('mecPopPaySt').value = o.payStatus === 'Pending' ? 'Received' : o.payStatus;
+    document.getElementById('mecPopAmt').value = o.receivedAmt || o.expectedSettle || 0;
+    document.getElementById('mecPopDate').value = o.settleDate || todayIso();
+    document.getElementById('mecPopUtr').value = o.utr || '';
+    var banks = getErpBanks();
+    var sel = document.getElementById('mecPopBank');
+    sel.innerHTML = '<option value="">-- बैंक चुनें --</option>'
+      + banks.map(function(b){ var lbl = b.name + (b.f2 ? (' (' + String(b.f2).slice(-4) + ')') : ''); return '<option value="' + esc(lbl) + '"' + (lbl===o.bankName?' selected':'') + '>' + esc(lbl) + '</option>'; }).join('');
+    document.getElementById('mecSettlePop').classList.add('show');
+  };
+  window.mecCloseSettlePop = function(){
+    document.getElementById('mecSettlePop').classList.remove('show');
+    settleOrdId = null;
+  };
+  window.mecSaveSettlePop = function(){
+    if(!settleOrdId) return;
+    var orders = loadOrders();
+    var o = orders.find(function(x){ return x.id === settleOrdId; });
+    if(!o) return;
+    o.payStatus   = document.getElementById('mecPopPaySt').value;
+    o.receivedAmt = num(document.getElementById('mecPopAmt').value);
+    o.settleDate  = document.getElementById('mecPopDate').value || todayIso();
+    o.bankName    = document.getElementById('mecPopBank').value || '';
+    o.utr         = String(document.getElementById('mecPopUtr').value || '').trim();
+    saveOrders(orders);
+    mecCloseSettlePop();
+    say('💰 बैंक पेमेंट अपडेट हो गया (' + o.orderNo + ')!');
+    renderOrdersList();
+  };
+
+  function getFilteredOrders(){
+    var q = String(flt.q || '').trim().toLowerCase();
+    return loadOrders().filter(function(o){
+      if(flt.plat && o.platform !== flt.plat) return false;
+      if(flt.cat  && o.category !== flt.cat) return false;
+      if(flt.st   && o.status !== flt.st) return false;
+      if(flt.pay  && o.payStatus !== flt.pay) return false;
+      if(flt.from && (o.orderDate||'') < flt.from) return false;
+      if(flt.to   && (o.orderDate||'') > flt.to) return false;
+      if(q){
+        var hay = (o.orderNo + ' ' + o.itemName + ' ' + o.customer + ' ' + o.awb + ' ' + o.city + ' ' + o.utr).toLowerCase();
+        if(hay.indexOf(q) === -1) return false;
+      }
+      return true;
+    });
+  }
+
+  window.mecExportCsv = function(){
+    var list = getFilteredOrders();
+    if(!list.length){ say('एक्सपोर्ट करने के लिए कोई ऑर्डर नहीं है।'); return; }
+    var head = ['OrderDate','DispatchDate','Platform','Category','OrderNo','AWB','Courier','ItemName','Qty','UnitPrice','TotalValue','PanelCharges','ExpectedSettlement','OrderStatus','PaymentStatus','ReceivedInBank','Difference','SettlementDate','Bank','UTR','Customer','City'];
+    var rows = [head.join(',')];
+    list.forEach(function(o){
+      var diff = o.payStatus==='Received' ? r2(num(o.receivedAmt) - num(o.expectedSettle)) : 0;
+      var vals = [o.orderDate,o.dispatchDate,o.platform,o.category,o.orderNo,o.awb,o.courier,o.itemName,o.qty,o.unitPrice,o.totalVal,o.panelCharges,o.expectedSettle,o.status,o.payStatus,o.receivedAmt,diff,o.settleDate,o.bankName,o.utr,o.customer,o.city];
+      rows.push(vals.map(function(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + rows.join('\r\n')], { type:'text/csv;charset=utf-8' });
+    var u = URL.createObjectURL(blob);
+    var a = document.createElement('a');
+    a.href = u;
+    a.download = 'Online_Orders_' + todayIso() + '.csv';
+    document.body.appendChild(a); a.click();
+    setTimeout(function(){ a.remove(); URL.revokeObjectURL(u); }, 1000);
+    say('📥 ऑनलाइन ऑर्डर Excel (CSV) डाउनलोड हो गई!');
+  };
+
+  function renderOrdersList(){
+    var list = getFilteredOrders();
+    var rowsHtml = list.length ? list.map(function(o){
+      var diff = (o.payStatus === 'Received') ? r2(num(o.receivedAmt) - num(o.expectedSettle)) : 0;
+      var diffHtml = (o.payStatus === 'Received' && diff !== 0)
+        ? ('<br><small style="color:' + (diff<0?'#dc2626':'#059669') + ';font-weight:700">' + (diff<0?'कम आया: ':'अधिक: ') + inr(diff) + '</small>')
+        : '';
+      var isRet = (o.status==='RTO' || o.status==='Customer Return');
+      return '<tr>'
+        + '<td style="white-space:nowrap"><b>' + esc(o.orderDate) + '</b><br><small style="color:#64748b">Disp: ' + esc(o.dispatchDate||'—') + '</small></td>'
+        + '<td>' + platChip(o.platform) + '<br><small style="font-weight:700">' + esc(o.orderNo) + '</small>' + (o.awb ? '<br><small style="color:#64748b">AWB: ' + esc(o.awb) + '</small>' : '') + '</td>'
+        + '<td><b>' + esc(o.itemName) + '</b><br><small style="color:#64748b">' + (o.category==='Electric'?'⚡ Electric':(o.category==='Food'?'🌶️ Food':'📦 Other')) + ' • Qty: <b>' + o.qty + '</b></small>' + (o.customer ? '<br><small>' + esc(o.customer) + (o.city?', '+esc(o.city):'') + '</small>' : '') + '</td>'
+        + '<td style="white-space:nowrap"><b>' + inr(o.totalVal) + '</b><br><small style="color:#b45309">चार्ज: ' + inr(o.panelCharges) + '</small><br><small style="color:#0284c7">अनुमानित: ' + inr(o.expectedSettle) + '</small></td>'
+        + '<td>' + statusBadge(o.status) + (o.stockDeducted ? '<br><small style="color:#059669">✓ स्टॉक घटा</small>' : '') + (o.restocked ? '<br><small style="color:#0284c7">↩️ री-स्टॉक</small>' : '') + '</td>'
+        + '<td>' + payBadge(o.payStatus) + (o.payStatus==='Received' ? ('<br><b>' + inr(o.receivedAmt) + '</b>' + diffHtml + (o.utr ? '<br><small style="color:#64748b">UTR: ' + esc(o.utr) + '</small>' : '')) : '') + '</td>'
+        + '<td style="white-space:nowrap">'
+        + (o.status==='Pending' ? '<button type="button" class="mec-btn-sm b" onclick="mecQuickStatus(\'' + esc(o.id) + '\',\'Dispatched\')">🚚 Dispatch</button>' : '')
+        + ((o.status==='Dispatched'||o.status==='In Transit'||o.status==='Pending') ? '<button type="button" class="mec-btn-sm g" onclick="mecQuickStatus(\'' + esc(o.id) + '\',\'Delivered\')">✅ Delivered</button>' : '')
+        + (!isRet && o.status!=='Cancelled' ? '<button type="button" class="mec-btn-sm o" onclick="mecQuickStatus(\'' + esc(o.id) + '\',\'RTO\')">↩️ RTO</button>' : '')
+        + (isRet && !o.restocked ? '<button type="button" class="mec-btn-sm b" onclick="mecRestockOrder(\'' + esc(o.id) + '\')">📦 री-स्टॉक</button>' : '')
+        + '<button type="button" class="mec-btn-sm g" onclick="mecOpenSettlePop(\'' + esc(o.id) + '\')">💰 पेमेंट</button>'
+        + '<button type="button" class="mec-btn-sm" onclick="mecEditOrder(\'' + esc(o.id) + '\')">✏️</button>'
+        + '<button type="button" class="mec-btn-sm r" onclick="mecDeleteOrder(\'' + esc(o.id) + '\')">🗑️</button>'
+        + '</td></tr>';
+    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#64748b;padding:24px">कोई ऑनलाइन ऑर्डर नहीं मिला। ऊपर <b>"➕ नया ऑर्डर"</b> दबाकर ऑर्डर जोड़ें।</td></tr>';
+
+    document.getElementById('mecStage').innerHTML = ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📦 सभी ऑनलाइन ऑर्डर, डिस्पैच व बैंक पेमेंट ट्रैकर (' + list.length + ')</span>'
+      + '    <div style="display:flex;gap:6px"><button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px" onclick="mecExportCsv()">📥 Excel (CSV)</button><button type="button" class="btn primary" style="padding:5px 10px;font-size:11.5px" onclick="mecSwitchTab(\'entry\')">➕ नया ऑर्डर</button></div>'
+      + '  </h3>'
+      + '  <div class="mec-filters">'
+      + '    <input placeholder="🔍 Order ID, आइटम, कस्टमर, AWB खोजें..." value="' + esc(flt.q) + '" oninput="mecUpdateFilter(\'q\',this.value)" style="flex:1;min-width:190px">'
+      + '    <select onchange="mecUpdateFilter(\'plat\',this.value)"><option value="">सभी पैनल</option>' + PLATFORMS.map(function(p){ return '<option' + (p===flt.plat?' selected':'') + '>' + esc(p) + '</option>'; }).join('') + '</select>'
+      + '    <select onchange="mecUpdateFilter(\'cat\',this.value)"><option value="">सभी कैटेगरी</option><option value="Electric"' + (flt.cat==='Electric'?' selected':'') + '>⚡ Electric</option><option value="Food"' + (flt.cat==='Food'?' selected':'') + '>🌶️ Food</option></select>'
+      + '    <select onchange="mecUpdateFilter(\'st\',this.value)"><option value="">सभी स्टेटस</option>' + ['Pending','Dispatched','In Transit','Delivered','RTO','Customer Return','Cancelled'].map(function(s){ return '<option' + (s===flt.st?' selected':'') + '>' + s + '</option>'; }).join('') + '</select>'
+      + '    <select onchange="mecUpdateFilter(\'pay\',this.value)"><option value="">बैंक पेमेंट (सभी)</option><option value="Pending"' + (flt.pay==='Pending'?' selected':'') + '>⏳ पैसा बाकी है</option><option value="Received"' + (flt.pay==='Received'?' selected':'') + '>✅ अकाउंट में आ गया</option><option value="Deducted"' + (flt.pay==='Deducted'?' selected':'') + '>⚠️ कटा / Claimed</option></select>'
+      + '  </div>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>तारीख</th><th>पैनल / Order ID</th><th>आइटम व कस्टमर</th><th>रकम व सेटलमेंट</th><th>डिलीवरी स्टेटस</th><th>बैंक पेमेंट</th><th>त्वरित एक्शन</th></tr></thead><tbody>' + rowsHtml + '</tbody></table></div>'
+      + '</div>';
+  }
+})();
+</script>
+
+
+<!-- ===== MAHA ONLINE SALE: AUTO-IMPORT (PDF LABELS, PANEL SHEETS, PAYMENT RECONCILIATION & REPORTS) ===== -->
+<style id="mahaEcomImportCss">
+.mec-subtabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.mec-stab{
+  border:1.5px solid #bfd4e8;background:#fff;color:#12385e;padding:7px 12px;border-radius:9px;
+  font-size:12px;font-weight:700;cursor:pointer;transition:.15s;
+}
+html.maha-royal-theme .mec-stab{background:#121e36;border-color:#263b60;color:#cbd5e1}
+.mec-stab.active{background:linear-gradient(135deg,#0369a1,#0f766e);color:#fff;border-color:transparent;box-shadow:0 3px 10px rgba(3,105,161,.25)}
+.mec-dropzone{
+  border:2px dashed #38bdf8;border-radius:12px;padding:18px 14px;text-align:center;
+  background:linear-gradient(135deg,#f0f9ff,#ecfdf5);cursor:pointer;transition:.15s;margin-bottom:12px;
+}
+html.maha-royal-theme .mec-dropzone{background:linear-gradient(135deg,#0f223d,#0d2a2a);border-color:#0284c7}
+.mec-dropzone:hover{border-color:#0284c7;transform:translateY(-1px)}
+.mec-dropzone h4{margin:0 0 4px;font-size:14px;font-weight:800;color:#0c4a6e}
+html.maha-royal-theme .mec-dropzone h4{color:#7dd3fc}
+.mec-dropzone p{margin:0;font-size:11.5px;color:#475569}
+html.maha-royal-theme .mec-dropzone p{color:#94a3b8}
+.mec-prog{padding:10px 12px;border-radius:9px;background:#e0f2fe;color:#075985;font-size:12px;font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+html.maha-royal-theme .mec-prog{background:#12294a;color:#7dd3fc}
+.mec-in-sm{width:100%;min-width:85px;padding:4px 6px;border-radius:6px;border:1px solid #cbd5e1;font-size:11.5px;background:#fff;color:#0f172a}
+html.maha-royal-theme .mec-in-sm{background:#0b1324;border-color:#334155;color:#f1f5f9}
+.mec-recon-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:10px 0;padding:10px;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0}
+html.maha-royal-theme .mec-recon-bar{background:#0f192e;border-color:#233554}
+</style>
+
+<script id="mahaOnlineSaleImportJs">
+(function(){
+  var ORD_KEY  = 'mahaEcom_orders_v1';
+  var CARD_KEY = 'mahaEcom_rateCards_v1';
+  var PLATFORMS = ['Amazon','Flipkart','Meesho','JioMart','Blinkit / Zepto','BigBasket','Own Website / WhatsApp','Other'];
+
+  var subTab = 'pdf'; // 'pdf' | 'ordersheet' | 'payment' | 'report'
+  var pdfState = { busy:false, msg:'', rows:[], defStatus:'Dispatched', deductStock:true, platHint:'AUTO', useAi:true };
+  var ordSheetState = { busy:false, msg:'', rows:[], fileName:'', detectedPlat:'', deductStock:true };
+  var payState = { busy:false, msg:'', fileName:'', detectedPlat:'', rows:[], bankName:'', createMissing:false, summary:null };
+  var repFlt = { plat:'', cat:'', from:'', to:'' };
+
+  function esc(s){ return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];}); }
+  function num(v){
+    if(typeof v === 'number') return isFinite(v) ? v : 0;
+    var s = String(v==null?'':v).replace(/[₹,\s]/g,'').replace(/INR/gi,'').trim();
+    var m = s.match(/-?\d+(?:\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+  function r2(v){ return Math.round((Number(v)||0)*100)/100; }
+  function inr(v){ var n = Math.round(Number(v)||0); try{ return '₹' + n.toLocaleString('en-IN'); }catch(e){ return '₹' + n; } }
+  function todayIso(){ var d = new Date(); return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function say(m){ if(typeof toast === 'function') toast(m); }
+
+  function loadOrders(){ try{ var a = JSON.parse(localStorage.getItem(ORD_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+  function saveOrders(arr){ try{ localStorage.setItem(ORD_KEY, JSON.stringify(arr)); }catch(e){} }
+  function loadCards(){ try{ var a = JSON.parse(localStorage.getItem(CARD_KEY)||'[]'); return Array.isArray(a)?a:[]; }catch(e){ return []; } }
+
+  function getOrdNo(o){ return String((o && (o.orderNo || o.orderId)) || '').trim(); }
+  function getOrdTotal(o){ return num(o && (o.totalVal != null ? o.totalVal : o.sellPrice)); }
+  function getOrdExp(o){ return num(o && (o.expectedSettle != null ? o.expectedSettle : o.expectedNet)); }
+  function getOrdCharges(o){ return num(o && (o.panelCharges != null ? o.panelCharges : (num(o.panelFee)+num(o.shipFee)+num(o.gstFee)))); }
+  function getOrdSettleDate(o){ return String((o && (o.settleDate || o.payDate)) || ''); }
+
+  function getErpStockList(){
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      if(D && Array.isArray(D.stock)) return D.stock;
+      var s = JSON.parse(localStorage.getItem('erpC5_stock') || '[]');
+      return Array.isArray(s) ? s : [];
+    }catch(e){ return []; }
+  }
+  function getErpBanks(){
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      if(D && Array.isArray(D.banks)) return D.banks;
+      var b = JSON.parse(localStorage.getItem('erpC5_banks') || '[]');
+      return Array.isArray(b) ? b : [];
+    }catch(e){ return []; }
+  }
+  function findStockFuzzy(name, sku){
+    var list = getErpStockList();
+    if(!list.length) return null;
+    var q1 = String(name||'').trim().toLowerCase();
+    var q2 = String(sku||'').trim().toLowerCase();
+    var exact = list.find(function(x){
+      var n = String(x && x.name || '').trim().toLowerCase();
+      return (q1 && n === q1) || (q2 && n === q2);
+    });
+    if(exact) return exact;
+    if(q1.length >= 4){
+      var partial = list.find(function(x){
+        var n = String(x && x.name || '').trim().toLowerCase();
+        return n && (q1.indexOf(n) !== -1 || n.indexOf(q1) !== -1);
+      });
+      if(partial) return partial;
+    }
+    return null;
+  }
+  function adjustStockQty(itemName, delta){
+    if(!itemName || !delta) return false;
+    try{
+      var D = (typeof REALDB !== 'undefined' && REALDB) || (typeof db !== 'undefined' ? db : null);
+      var low = String(itemName).trim().toLowerCase();
+      var changed = false;
+      if(D && Array.isArray(D.stock)){
+        var it = D.stock.find(function(x){ return x && String(x.name||'').trim().toLowerCase() === low; });
+        if(it){ it.qty = Math.max(0, r2(num(it.qty) + delta)); changed = true; }
+      }
+      if(changed){
+        if(typeof save === 'function') save('stock');
+        else if(D && Array.isArray(D.stock)) localStorage.setItem('erpC5_stock', JSON.stringify(D.stock));
+      }
+      return changed;
+    }catch(e){ return false; }
+  }
+  function getGeminiKey(){
+    try{
+      var k = localStorage.getItem('mahaAI_geminiKey') || '';
+      if(k) return k.trim();
+      if(window.__MAHA_RAW_LS_GET){
+        var rk = window.__MAHA_RAW_LS_GET.call(localStorage, 'mahaAI_geminiKey') || '';
+        if(rk) return rk.trim();
+      }
+    }catch(e){}
+    return '';
+  }
+
+  function detectCategory(itemName){
+    var s = String(itemName||'').toLowerCase();
+    if(/(fan|bldc|ceiling|table|pedestal|exhaust|cooler|motor|wire|led|bulb|switch|heater|iron|mixer|grinder|geyser|inverter|stabilizer|solar|applianc|electric|volt|watt|12v|dc\b|ac\b|copper|regulator|capacitor|pump)/.test(s)) return 'Electric';
+    if(/(masala|haldi|mirch|dhania|garam|spice|namkeen|bhujia|sev|snack|atta|besan|flour|dal|chawal|rice|oil|ghee|pickle|achar|papad|food|tea|chai|coffee|chutney|hing|jeera|powder|biscuit|sweet|mithai|honey|sugar|salt|kg|gm|gram)/.test(s)) return 'Food';
+    var cn = String((window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.name) || '').toLowerCase();
+    if(cn.indexOf('fan') !== -1 || cn.indexOf('elec') !== -1) return 'Electric';
+    if(cn.indexOf('food') !== -1 || cn.indexOf('masala') !== -1) return 'Food';
+    return 'Electric';
+  }
+  function detectPlatformFromText(txt){
+    var s = String(txt||'').toLowerCase();
+    if(/amazon\.in|amazon seller|easy ship|atspl|amazon transportation|\b40[0-9]-\d{7}-\d{7}\b|\b171-\d{7}-\d{7}\b/.test(s)) return 'Amazon';
+    if(/flipkart|ekart|e-kart|instakart|\bod\d{15,20}\b/.test(s)) return 'Flipkart';
+    if(/meesho|fashnear|valmo|sub order no|fold here|\b\d{10,16}_\d{1,3}\b/.test(s)) return 'Meesho';
+    if(/jiomart|reliance retail/.test(s)) return 'JioMart';
+    if(/blinkit|zepto|grofers/.test(s)) return 'Blinkit / Zepto';
+    if(/bigbasket|supermarket grocery/.test(s)) return 'BigBasket';
+    return 'Other';
+  }
+  function normalizeDate(raw){
+    if(!raw) return todayIso();
+    var s = String(raw).trim();
+    if(/^\d{4}-\d{2}-\d{2}/.test(s)) return s.slice(0,10);
+    if(/^\d{5}(\.\d+)?$/.test(s)){
+      var serial = parseFloat(s);
+      if(serial > 40000 && serial < 60000){
+        var dt = new Date((serial - 25569) * 86400 * 1000);
+        if(!isNaN(dt.getTime())) return dt.toISOString().slice(0,10);
+      }
+    }
+    var m1 = s.match(/(\d{1,2})[\/\-\.](\d{1,2})[\/\-\.](\d{2,4})/);
+    if(m1){
+      var d = m1[1].padStart(2,'0'), mo = m1[2].padStart(2,'0'), y = m1[3].length===2 ? ('20'+m1[3]) : m1[3];
+      if(parseInt(mo,10) > 12){ var tmp = d; d = mo; mo = tmp; }
+      return y + '-' + mo + '-' + d;
+    }
+    var dt2 = new Date(s);
+    if(!isNaN(dt2.getTime()) && dt2.getFullYear() > 2015 && dt2.getFullYear() < 2040){
+      return dt2.getFullYear() + '-' + String(dt2.getMonth()+1).padStart(2,'0') + '-' + String(dt2.getDate()).padStart(2,'0');
+    }
+    return todayIso();
+  }
+  function normOrderId(id){
+    return String(id||'').trim().replace(/^['"#\s]+|['"\s]+$/g,'').toUpperCase();
+  }
+  function matchRateCard(platform, itemName){
+    var cards = loadCards();
+    if(!cards.length) return null;
+    var low = String(itemName||'').trim().toLowerCase();
+    return cards.find(function(c){
+      return c.platform === platform && c.itemName && (String(c.itemName).trim().toLowerCase() === low || low.indexOf(String(c.itemName).trim().toLowerCase()) !== -1);
+    }) || null;
+  }
+  function estimateChargesForRow(row){
+    var qty = Math.max(1, num(row.qty) || 1);
+    var totalVal = num(row.totalVal);
+    var card = matchRateCard(row.platform, row.itemName);
+    var stItem = findStockFuzzy(row.itemName, row.sku);
+    var panelCharges = 0, expectedSettle = 0, estProfit = 0, returnLoss = 0;
+
+    if(card && num(card.totalPanel) > 0){
+      panelCharges = r2(num(card.totalPanel) * qty);
+      expectedSettle = totalVal > 0 ? r2(Math.max(0, totalVal - panelCharges)) : r2(num(card.bankSettle) * qty);
+      estProfit = r2(num(card.netProfit) * qty);
+      returnLoss = r2((num(card.retLoss) + num(card.pkg)) * qty);
+    } else if(totalVal > 0){
+      var commPct = row.platform==='Meesho' ? 0 : (row.platform==='Flipkart' ? 11 : (row.platform==='Amazon' ? 10 : 8));
+      var fixed = row.platform==='Meesho' ? 0 : 35;
+      var ship = row.category==='Food' ? 65 : 110;
+      var baseFee = (totalVal * commPct / 100) + ((fixed + ship) * qty);
+      panelCharges = r2(baseFee * 1.18);
+      expectedSettle = r2(Math.max(0, totalVal - panelCharges));
+      var costTotal = stItem ? r2(num(stItem.rate) * qty) : 0;
+      estProfit = costTotal > 0 ? r2(expectedSettle - costTotal) : 0;
+      returnLoss = r2((row.category==='Food' ? 95 : 155) * qty);
+    }
+    return {
+      unitPrice: qty ? r2(totalVal / qty) : r2(totalVal),
+      totalVal: r2(totalVal),
+      panelCharges: panelCharges,
+      expectedSettle: expectedSettle,
+      estProfit: estProfit,
+      returnLoss: returnLoss,
+      matchedStock: stItem ? stItem.name : ''
+    };
+  }
+
+  /* ===================== PDF.js + OFFLINE PDF TEXT EXTRACTOR ===================== */
+  function loadPdfJs(){
+    if(window.pdfjsLib) return Promise.resolve(window.pdfjsLib);
+    if(typeof navigator !== 'undefined' && navigator.onLine === false) return Promise.resolve(null);
+    return new Promise(function(resolve){
+      var done = false;
+      var tm = setTimeout(function(){ if(!done){ done = true; resolve(null); } }, 8000);
+      var s = document.createElement('script');
+      s.src = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
+      s.onload = function(){
+        if(done) return;
+        done = true; clearTimeout(tm);
+        try{
+          if(window.pdfjsLib){
+            window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+          }
+        }catch(e){}
+        resolve(window.pdfjsLib || null);
+      };
+      s.onerror = function(){ if(!done){ done = true; clearTimeout(tm); resolve(null); } };
+      document.head.appendChild(s);
+    });
+  }
+
+  async function extractPdfTextOffline(arrayBuffer){
+    var bytes = new Uint8Array(arrayBuffer);
+    var raw = '';
+    for(var i=0;i<bytes.length;i++) raw += String.fromCharCode(bytes[i]);
+    var chunks = [];
+    var streamRe = /stream\r?\n([\s\S]*?)\r?\nendstream/g;
+    var m;
+    while((m = streamRe.exec(raw)) !== null){
+      var body = m[1];
+      var textBlock = body;
+      if(typeof DecompressionStream !== 'undefined'){
+        try{
+          var u8 = new Uint8Array(body.length);
+          for(var j=0;j<body.length;j++) u8[j] = body.charCodeAt(j) & 0xff;
+          var ds = new DecompressionStream('deflate');
+          var w = ds.writable.getWriter();
+          w.write(u8); w.close();
+          var buf = await new Response(ds.readable).arrayBuffer();
+          textBlock = new TextDecoder('latin1').decode(buf);
+        }catch(e){}
+      }
+      var extracted = [];
+      var tjRe = /\(([^()\\]*(?:\\.[^()\\]*)*)\)\s*Tj|\[([^\]]+)\]\s*TJ/g;
+      var tm2;
+      while((tm2 = tjRe.exec(textBlock)) !== null){
+        if(tm2[1]){
+          extracted.push(tm2[1].replace(/\\([()\\])/g,'$1').replace(/\\n/g,'\n'));
+        } else if(tm2[2]){
+          var parts = tm2[2].match(/\(([^()\\]*(?:\\.[^()\\]*)*)\)/g) || [];
+          extracted.push(parts.map(function(p){ return p.slice(1,-1).replace(/\\([()\\])/g,'$1'); }).join(''));
+        }
+      }
+      if(extracted.length) chunks.push(extracted.join(' '));
+    }
+    return chunks.length ? [chunks.join('\n')] : [];
+  }
+
+  async function extractPdfPages(file){
+    var ab = await file.arrayBuffer();
+    var lib = await loadPdfJs();
+    if(lib){
+      try{
+        var pdf = await lib.getDocument({ data: ab.slice(0) }).promise;
+        var pages = [];
+        for(var p=1; p<=pdf.numPages; p++){
+          var page = await pdf.getPage(p);
+          var tc = await page.getTextContent();
+          var lines = [];
+          var lastY = null, curLine = '';
+          (tc.items || []).forEach(function(it){
+            var y = it.transform ? Math.round(it.transform[5]) : 0;
+            if(lastY !== null && Math.abs(y - lastY) > 4){
+              if(curLine.trim()) lines.push(curLine.trim());
+              curLine = '';
+            }
+            curLine += (curLine ? ' ' : '') + (it.str || '');
+            lastY = y;
+          });
+          if(curLine.trim()) lines.push(curLine.trim());
+          pages.push(lines.join('\n'));
+        }
+        return pages;
+      }catch(e){
+        console.warn('PDF.js fallback:', e);
+      }
+    }
+    return await extractPdfTextOffline(ab);
+  }
+
+  /* ===================== SMART SHIPPING / BILLING LABEL PARSER ===================== */
+  function parseLabelPageText(text, platHint){
+    if(!text || text.trim().length < 25) return null;
+    var clean = text.replace(/\r/g,'');
+    var plat = (platHint && platHint !== 'AUTO') ? platHint : detectPlatformFromText(clean);
+
+    var orderNo = '';
+    var mAmz = clean.match(/\b(40\d-\d{7}-\d{7}|171-\d{7}-\d{7}|40\d-\d{6,8}-\d{6,8})\b/);
+    var mFlp = clean.match(/\b(OD\d{15,22})\b/i);
+    var mMee = clean.match(/\b(\d{10,16}_\d{1,3})\b/);
+    var mGen = clean.match(/(?:Order\s*(?:ID|No\.?|Number)|Sub\s*Order\s*(?:ID|No\.?))\s*[:#\-]?\s*([A-Z0-9\-_]{6,28})/i);
+    if(mAmz){ orderNo = mAmz[1]; if(plat==='Other') plat='Amazon'; }
+    else if(mFlp){ orderNo = mFlp[1].toUpperCase(); if(plat==='Other') plat='Flipkart'; }
+    else if(mMee){ orderNo = mMee[1]; if(plat==='Other') plat='Meesho'; }
+    else if(mGen){ orderNo = mGen[1].trim(); }
+
+    var awb = '';
+    var mAwb = clean.match(/(?:AWB(?:\s*No\.?|\s*Number)?|Tracking\s*(?:ID|No\.?)|Waybill)\s*[:#\-]?\s*([A-Z0-9]{8,22})/i);
+    if(mAwb) awb = mAwb[1].trim();
+    else {
+      var mEk = clean.match(/\b(FMPC\d{8,14}|FMPP\d{8,14}|MYEP\d{8,14})\b/i);
+      if(mEk) awb = mEk[1].toUpperCase();
+    }
+
+    var courier = '';
+    var mCour = clean.match(/\b(Delhivery|Xpressbees|Shadowfax|Ekart|E-Kart|Blue\s*Dart|Ecom\s*Express|Valmo|ATS|Amazon\s*Transportation|DTDC|India\s*Post)\b/i);
+    if(mCour) courier = mCour[1];
+
+    var orderDate = todayIso();
+    var mDate = clean.match(/(?:Order\s*Date|Invoice\s*Date|Ordered\s*On|Date)\s*[:\-]?\s*(\d{1,2}[\/\-\.]\d{1,2}[\/\-\.]\d{2,4}|\d{4}-\d{2}-\d{2}|\d{1,2}\s+[A-Za-z]{3,9}\s+\d{2,4})/i);
+    if(mDate) orderDate = normalizeDate(mDate[1]);
+
+    var payMode = /\b(COD|Cash\s*on\s*Delivery|Collect\s*Cash)\b/i.test(clean) ? 'COD' : 'Prepaid';
+
+    var totalVal = 0;
+    var mTot = clean.match(/(?:Grand\s*Total|Invoice\s*Total|Total\s*Amount|Total\s*Value|COD\s*Amount|Collect\s*Cash|Net\s*Amount|Total)\s*[:\-]?\s*(?:Rs\.?|INR|₹)?\s*([\d,]+(?:\.\d{1,2})?)/i);
+    if(mTot) totalVal = num(mTot[1]);
+    if(!totalVal){
+      var allPrices = clean.match(/(?:₹|Rs\.?|INR)\s*([\d,]+(?:\.\d{1,2})?)/gi) || [];
+      var maxP = 0;
+      allPrices.forEach(function(p){ var v = num(p); if(v > maxP && v < 250000) maxP = v; });
+      totalVal = maxP;
+    }
+
+    var qty = 1;
+    var mQty = clean.match(/(?:Qty|Quantity|Total\s*Qty|Units)\s*[:\-]?\s*(\d{1,3})\b/i);
+    if(mQty){ var qv = parseInt(mQty[1],10); if(qv > 0 && qv < 500) qty = qv; }
+
+    var sku = '';
+    var mSku = clean.match(/(?:SKU(?:\s*ID|\s*Code)?|FSN|ASIN)\s*[:\-]?\s*([A-Z0-9\-_]{3,32})/i);
+    if(mSku) sku = mSku[1].trim();
+
+    var itemName = '';
+    var mItem = clean.match(/(?:Product\s*Details|Product\s*Name|Item\s*Description|Description|Title|Product)\s*[:\-]?\s*\n?([^\n]{5,110})/i);
+    if(mItem) itemName = mItem[1].replace(/\s{2,}/g,' ').trim();
+    if(!itemName || /^(qty|size|color|sku|hsn|tax|gst|price|total|gross)/i.test(itemName)){
+      var stList = getErpStockList();
+      var lowClean = clean.toLowerCase();
+      var foundSt = stList.find(function(x){ return x && x.name && x.name.length > 3 && lowClean.indexOf(String(x.name).toLowerCase()) !== -1; });
+      if(foundSt) itemName = foundSt.name;
+      else if(sku) itemName = sku;
+    }
+
+    var customer = '';
+    var mCust = clean.match(/(?:Customer\s*(?:Name|Address)|Ship\s*To|Deliver\s*To|Billing\s*Address|Buyer)\s*[:\-]?\s*\n?\s*([A-Za-z][A-Za-z\s\.]{2,42})/i);
+    if(mCust) customer = mCust[1].split('\n')[0].trim();
+
+    var city = '';
+    var mPin = clean.match(/([A-Za-z\s]{3,28})[,\-\s]+(\d{6})\b/);
+    if(mPin) city = (mPin[1].trim().split(/\s+/).slice(-2).join(' ') + ' ' + mPin[2]).trim();
+
+    if(!orderNo && !awb && !totalVal) return null;
+    if(!orderNo) orderNo = 'LBL-' + Math.floor(100000 + Math.random()*900000);
+
+    var cat = detectCategory(itemName || clean.slice(0,300));
+    return {
+      sel: true,
+      orderNo: orderNo,
+      platform: plat,
+      category: cat,
+      orderDate: orderDate,
+      itemName: itemName || (cat==='Food' ? 'Food Item' : 'Electric Item'),
+      sku: sku,
+      qty: qty,
+      totalVal: r2(totalVal),
+      payMode: payMode,
+      awb: awb,
+      courier: courier,
+      customer: customer,
+      city: city
+    };
+  }
+
+  async function extractWithGemini(file, platHint){
+    var key = getGeminiKey();
+    if(!key) return null;
+    var b64 = await new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result||'').split(',')[1] || ''); };
+      fr.onerror = rej;
+      fr.readAsDataURL(file);
+    });
+    if(!b64) return null;
+    var mime = file.type || (file.name.toLowerCase().endsWith('.pdf') ? 'application/pdf' : 'image/jpeg');
+    var prompt = 'You are an Indian e-commerce shipping/billing label extractor (Amazon, Flipkart, Meesho, JioMart, Blinkit, BigBasket). '
+      + 'Extract ALL distinct orders from this shipping label / billing invoice document. Merge shipping label + tax invoice pages that share the same Order ID into ONE order object. '
+      + 'Return ONLY a valid JSON array (no markdown, no explanation) where each element has exact keys: '
+      + 'orderNo (string), platform (one of: Amazon, Flipkart, Meesho, JioMart, Blinkit / Zepto, BigBasket, Own Website / WhatsApp, Other), '
+      + 'orderDate (YYYY-MM-DD), itemName (string), sku (string), qty (number), totalVal (number, invoice/total amount in INR), '
+      + 'payMode ("COD" or "Prepaid"), awb (string), courier (string), customer (string), city (string with pincode if present), category ("Electric" or "Food" or "Other").'
+      + (platHint && platHint !== 'AUTO' ? (' Hint: platform is likely ' + platHint + '.') : '');
+
+    var model = 'gemini-2.5-flash';
+    try{ var cm = sessionStorage.getItem('mahaAI_gemModel'); if(cm) model = cm.replace(/^models\//,''); }catch(e){}
+    var resp = await fetch('https://generativelanguage.googleapis.com/v1beta/models/' + encodeURIComponent(model) + ':generateContent?key=' + encodeURIComponent(key), {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: prompt }, { inline_data: { mime_type: mime, data: b64 } }] }],
+        generationConfig: { temperature: 0.1 }
+      })
+    });
+    if(!resp.ok) return null;
+    var data = await resp.json();
+    var txt = (data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts)
+      ? data.candidates[0].content.parts.map(function(p){ return p.text||''; }).join('\n') : '';
+    var jm = txt.match(/\[[\s\S]*\]/);
+    if(!jm) return null;
+    var arr = JSON.parse(jm[0]);
+    if(!Array.isArray(arr)) return null;
+    return arr.map(function(o){
+      return {
+        sel: true,
+        orderNo: String(o.orderNo||o.orderId||'').trim() || ('LBL-' + Math.floor(100000+Math.random()*900000)),
+        platform: PLATFORMS.indexOf(o.platform)>=0 ? o.platform : detectPlatformFromText(o.platform||o.orderNo),
+        category: (o.category==='Food'||o.category==='Electric'||o.category==='Other') ? o.category : detectCategory(o.itemName),
+        orderDate: normalizeDate(o.orderDate),
+        itemName: String(o.itemName||'').trim() || 'Online Item',
+        sku: String(o.sku||'').trim(),
+        qty: Math.max(1, num(o.qty)||1),
+        totalVal: r2(num(o.totalVal != null ? o.totalVal : o.sellPrice)),
+        payMode: o.payMode === 'COD' ? 'COD' : 'Prepaid',
+        awb: String(o.awb||'').trim(),
+        courier: String(o.courier||'').trim(),
+        customer: String(o.customer||'').trim(),
+        city: String(o.city||'').trim()
+      };
+    });
+  }
+
+  function mergeByOrderNo(rows){
+    var map = Object.create(null);
+    var out = [];
+    rows.forEach(function(r){
+      var k = normOrderId(r.orderNo);
+      if(k && map[k]){
+        var ex = map[k];
+        if(!ex.awb && r.awb) ex.awb = r.awb;
+        if(!ex.courier && r.courier) ex.courier = r.courier;
+        if(!ex.totalVal && r.totalVal) ex.totalVal = r.totalVal;
+        if((!ex.itemName || ex.itemName==='Electric Item' || ex.itemName==='Food Item') && r.itemName) ex.itemName = r.itemName;
+        if(!ex.sku && r.sku) ex.sku = r.sku;
+        if(!ex.customer && r.customer) ex.customer = r.customer;
+        if(!ex.city && r.city) ex.city = r.city;
+        if(r.qty > ex.qty) ex.qty = r.qty;
+      } else {
+        if(k) map[k] = r;
+        out.push(r);
+      }
+    });
+    return out;
+  }
+
+  window.mecHandleLabelFiles = async function(input){
+    var files = Array.from(input.files || []);
+    if(!files.length) return;
+    pdfState.busy = true;
+    pdfState.msg = '📄 ' + files.length + ' फ़ाइलें पढ़ी जा रही हैं... कृपया प्रतीक्षा करें';
+    renderAutoImport();
+
+    var allExtracted = [];
+    var hasKey = !!getGeminiKey();
+    for(var i=0; i<files.length; i++){
+      var f = files[i];
+      var isPdf = f.name.toLowerCase().endsWith('.pdf') || f.type === 'application/pdf';
+      pdfState.msg = '📄 पढ़ रहे हैं (' + (i+1) + '/' + files.length + '): ' + f.name;
+      renderAutoImport();
+
+      var got = null;
+      if(pdfState.useAi && hasKey && f.size <= 14*1024*1024){
+        try{
+          pdfState.msg = '✨ Gemini AI से स्मार्ट रीडिंग (' + (i+1) + '/' + files.length + '): ' + f.name;
+          renderAutoImport();
+          got = await extractWithGemini(f, pdfState.platHint);
+        }catch(e){ console.warn('Gemini label extract error:', e); }
+      }
+      if(!got || !got.length){
+        if(isPdf){
+          var pages = await extractPdfPages(f);
+          got = [];
+          pages.forEach(function(pt){
+            var parsed = parseLabelPageText(pt, pdfState.platHint);
+            if(parsed) got.push(parsed);
+          });
+        }
+      }
+      if(got && got.length) allExtracted = allExtracted.concat(got);
+    }
+
+    allExtracted = mergeByOrderNo(allExtracted);
+    var existing = loadOrders();
+    var exSet = Object.create(null);
+    existing.forEach(function(o){ var k = getOrdNo(o); if(k) exSet[normOrderId(k)] = true; });
+
+    allExtracted.forEach(function(r){
+      var est = estimateChargesForRow(r);
+      r.unitPrice = est.unitPrice;
+      r.panelCharges = est.panelCharges;
+      r.expectedSettle = est.expectedSettle;
+      r.estProfit = est.estProfit;
+      r.returnLoss = est.returnLoss;
+      r.matchedStock = est.matchedStock;
+      r.isDup = !!exSet[normOrderId(r.orderNo)];
+      if(r.isDup) r.sel = false;
+    });
+
+    pdfState.rows = allExtracted;
+    pdfState.busy = false;
+    pdfState.msg = allExtracted.length
+      ? ('✅ ' + allExtracted.length + ' ऑर्डर सफलतापूर्वक पढ़ लिए गए! नीचे जांचें और सेव करें।')
+      : ('⚠️ PDF/इमेज से टेक्स्ट नहीं मिल सका। स्कैन्ड लेबल के लिए Maha AI सेटिंग्स में Gemini API Key डालें या CSV/Excel रिपोर्ट अपलोड करें।');
+    input.value = '';
+    renderAutoImport();
+  };
+
+  window.mecUpdatePdfRow = function(idx, field, val){
+    if(!pdfState.rows[idx]) return;
+    if(field === 'sel') pdfState.rows[idx].sel = !!val;
+    else if(field === 'qty' || field === 'totalVal') pdfState.rows[idx][field] = num(val);
+    else pdfState.rows[idx][field] = val;
+    if(field === 'totalVal' || field === 'qty' || field === 'platform'){
+      var est = estimateChargesForRow(pdfState.rows[idx]);
+      pdfState.rows[idx].unitPrice = est.unitPrice;
+      pdfState.rows[idx].panelCharges = est.panelCharges;
+      pdfState.rows[idx].expectedSettle = est.expectedSettle;
+      pdfState.rows[idx].estProfit = est.estProfit;
+    }
+  };
+
+  window.mecSavePdfImport = function(){
+    var selRows = pdfState.rows.filter(function(r){ return r.sel; });
+    if(!selRows.length){ say('⚠️ सेव करने के लिए कम से कम 1 ऑर्डर चुनें'); return; }
+    var orders = loadOrders();
+    var added = 0, updated = 0, deducted = 0;
+    selRows.forEach(function(r){
+      var nid = normOrderId(r.orderNo);
+      var exIdx = orders.findIndex(function(o){ return normOrderId(getOrdNo(o)) === nid; });
+      var qty = Math.max(1, num(r.qty)||1);
+      if(exIdx >= 0){
+        orders[exIdx].awb = r.awb || orders[exIdx].awb;
+        orders[exIdx].courier = r.courier || orders[exIdx].courier;
+        if(num(r.totalVal) > 0){
+          orders[exIdx].totalVal = r2(num(r.totalVal));
+          orders[exIdx].unitPrice = r2(num(r.totalVal)/qty);
+        }
+        orders[exIdx].customer = r.customer || orders[exIdx].customer;
+        orders[exIdx].city = r.city || orders[exIdx].city;
+        updated++;
+      } else {
+        var didDeduct = false;
+        if(pdfState.deductStock && (r.matchedStock || r.itemName)){
+          didDeduct = adjustStockQty(r.matchedStock || r.itemName, -qty);
+          if(didDeduct) deducted++;
+        }
+        orders.unshift({
+          id: 'ECO-' + Date.now().toString().slice(-6) + Math.floor(Math.random()*90+10),
+          orderDate: r.orderDate || todayIso(),
+          dispatchDate: pdfState.defStatus === 'Dispatched' ? todayIso() : '',
+          platform: r.platform || 'Amazon',
+          orderNo: r.orderNo,
+          awb: r.awb || '',
+          courier: r.courier || '',
+          category: r.category || detectCategory(r.itemName),
+          itemName: r.matchedStock || r.itemName,
+          qty: qty,
+          unitPrice: r2(num(r.unitPrice) || (num(r.totalVal)/qty)),
+          totalVal: r2(num(r.totalVal)),
+          panelCharges: r2(num(r.panelCharges)),
+          expectedSettle: r2(num(r.expectedSettle)),
+          estProfit: r2(num(r.estProfit)),
+          returnLoss: r2(num(r.returnLoss)),
+          customer: r.customer || '',
+          city: r.city || '',
+          payMode: r.payMode || 'Prepaid',
+          status: pdfState.defStatus || 'Dispatched',
+          payStatus: 'Pending',
+          receivedAmt: 0,
+          settleDate: '',
+          utr: '',
+          bankName: '',
+          notes: 'Auto-imported from Shipping/Billing Label PDF',
+          stockDeducted: didDeduct,
+          restocked: false
+        });
+        added++;
+      }
+    });
+    saveOrders(orders);
+    pdfState.rows = [];
+    pdfState.msg = '✅ इम्पोर्ट पूरा: ' + added + ' नए ऑर्डर जुड़े' + (updated ? (', ' + updated + ' अपडेट हुए') : '') + (deducted ? (', ' + deducted + ' का स्टॉक घटाया गया') : '') + '!';
+    say('✅ ' + added + ' ऑनलाइन ऑर्डर ऑटो-इम्पोर्ट हो गए!');
+    renderAutoImport();
+  };
+
+  /* ===================== CSV / EXCEL UNIVERSAL PARSER ===================== */
+  function parseCsvText(txt){
+    var text = String(txt||'').replace(/^\uFEFF/,'');
+    var firstLine = text.split(/\r?\n/)[0] || '';
+    var delim = (firstLine.split('\t').length > firstLine.split(',').length) ? '\t' : ',';
+    var rows = [], cur = [], val = '', inQ = false;
+    for(var i=0;i<text.length;i++){
+      var ch = text[i], nx = text[i+1];
+      if(inQ){
+        if(ch === '"' && nx === '"'){ val += '"'; i++; }
+        else if(ch === '"'){ inQ = false; }
+        else val += ch;
+      } else {
+        if(ch === '"'){ inQ = true; }
+        else if(ch === delim){ cur.push(val.trim()); val = ''; }
+        else if(ch === '\r' && nx === '\n'){ cur.push(val.trim()); rows.push(cur); cur = []; val = ''; i++; }
+        else if(ch === '\n' || ch === '\r'){ cur.push(val.trim()); rows.push(cur); cur = []; val = ''; }
+        else val += ch;
+      }
+    }
+    if(val.length || cur.length){ cur.push(val.trim()); rows.push(cur); }
+    return rows.filter(function(r){ return r.some(function(c){ return c !== ''; }); });
+  }
+
+  async function readSpreadsheetFile(file){
+    var name = file.name.toLowerCase();
+    if(name.endsWith('.csv') || name.endsWith('.tsv') || name.endsWith('.txt')){
+      var t = await file.text();
+      return parseCsvText(t);
+    }
+    if(typeof loadXLSX === 'function'){
+      var X = await loadXLSX();
+      if(X){
+        var ab = await file.arrayBuffer();
+        var wb = X.read(ab, { type: 'array' });
+        var bestRows = [];
+        wb.SheetNames.forEach(function(sn){
+          var ws = wb.Sheets[sn];
+          var arr = X.utils.sheet_to_json(ws, { header: 1, defval: '' });
+          if(arr.length > bestRows.length) bestRows = arr;
+        });
+        return bestRows.filter(function(r){ return Array.isArray(r) && r.some(function(c){ return String(c||'').trim() !== ''; }); });
+      }
+    }
+    var fallbackTxt = await file.text();
+    return parseCsvText(fallbackTxt);
+  }
+
+  function findHeaderRow(matrix){
+    var bestIdx = 0, bestScore = -1;
+    var lim = Math.min(matrix.length, 20);
+    for(var i=0;i<lim;i++){
+      var line = (matrix[i]||[]).map(function(c){ return String(c||'').toLowerCase(); }).join(' | ');
+      var sc = 0;
+      if(/order\s*(id|no|number|item)|sub\s*order/.test(line)) sc += 5;
+      if(/sku|product|item|title|description/.test(line)) sc += 3;
+      if(/settlement|payout|total|amount|price|invoice|bank|neft|utr/.test(line)) sc += 3;
+      if(/status|date|qty|quantity|awb|tracking/.test(line)) sc += 2;
+      if(sc > bestScore){ bestScore = sc; bestIdx = i; }
+    }
+    return bestIdx;
+  }
+
+  function findCol(headers, patterns){
+    for(var p=0; p<patterns.length; p++){
+      var re = patterns[p];
+      for(var i=0;i<headers.length;i++){
+        if(re.test(headers[i])) return i;
+      }
+    }
+    return -1;
+  }
+
+  function mapPanelStatus(raw){
+    var s = String(raw||'').toLowerCase();
+    if(/rto|undelivered|return to origin|rejected by customer/.test(s)) return 'RTO';
+    if(/customer\s*return|returned|return\s*delivered|refund/.test(s)) return 'Customer Return';
+    if(/cancel/.test(s)) return 'Cancelled';
+    if(/deliver/.test(s)) return 'Delivered';
+    if(/in\s*transit|out\s*for\s*delivery/.test(s)) return 'In Transit';
+    if(/ship|dispatch|ready\s*to\s*ship|manifest|handover/.test(s)) return 'Dispatched';
+    return 'Pending';
+  }
+
+  /* ===================== SUB-TAB 2: BULK ORDER SHEET UPLOAD ===================== */
+  window.mecHandleOrderSheet = async function(input){
+    var f = input.files && input.files[0];
+    if(!f) return;
+    ordSheetState.busy = true;
+    ordSheetState.fileName = f.name;
+    ordSheetState.msg = '📊 शीट पढ़ी जा रही है: ' + f.name;
+    renderAutoImport();
+    try{
+      var matrix = await readSpreadsheetFile(f);
+      if(matrix.length < 2){
+        ordSheetState.busy = false;
+        ordSheetState.msg = '⚠️ फ़ाइल में कोई डेटा रो नहीं मिली।';
+        renderAutoImport(); return;
+      }
+      var hIdx = findHeaderRow(matrix);
+      var headers = matrix[hIdx].map(function(c){ return String(c||'').trim().toLowerCase(); });
+      var hdrJoined = headers.join(' ') + ' ' + f.name.toLowerCase();
+      var plat = detectPlatformFromText(hdrJoined);
+      if(plat === 'Other'){
+        if(headers.some(function(h){ return /sub\s*order/.test(h); })) plat = 'Meesho';
+        else if(headers.some(function(h){ return /order\s*item\s*id|fsn/.test(h); })) plat = 'Flipkart';
+        else if(headers.some(function(h){ return /amazon|asin|fulfillment/.test(h); })) plat = 'Amazon';
+      }
+
+      var cOrd  = findCol(headers, [/sub\s*order\s*(no|id|number)/, /^amazon.?order.?id$/, /^order\s*(id|no|number)$/, /order\s*(id|no|number|item)/]);
+      var cItem = findCol(headers, [/product\s*name/, /item\s*name/, /product\s*title/, /title/, /product/, /description/, /sku/]);
+      var cSku  = findCol(headers, [/^sku/, /merchant.?sku/, /seller.?sku/, /fsn/, /asin/]);
+      var cQty  = findCol(headers, [/^qty$/, /quantity/, /units/]);
+      var cPrice= findCol(headers, [/invoice\s*(amount|total|value)/, /selling\s*price/, /supplier\s*(listed|discounted)\s*price/, /item.?price/, /order\s*amount/, /total\s*price/, /final\s*price/, /price/, /amount/]);
+      var cDate = findCol(headers, [/order\s*date/, /purchase.?date/, /created/, /dispatch\s*date/, /date/]);
+      var cStat = findCol(headers, [/reason\s*for\s*credit/, /order\s*(status|state)/, /item\s*status/, /shipment\s*status/, /status/]);
+      var cAwb  = findCol(headers, [/awb/, /tracking/, /waybill/]);
+      var cCust = findCol(headers, [/customer\s*name/, /buyer\s*name/, /recipient/, /customer/]);
+      var cCity = findCol(headers, [/city/, /state/, /pincode/, /postal/]);
+      var cPlat = findCol(headers, [/platform/, /channel/, /marketplace/, /panel/]);
+
+      if(cOrd === -1){
+        ordSheetState.busy = false;
+        ordSheetState.msg = '⚠️ शीट में "Order ID / Sub Order No" कॉलम नहीं मिला। सही पैनल ऑर्डर रिपोर्ट अपलोड करें।';
+        renderAutoImport(); return;
+      }
+
+      var existing = loadOrders();
+      var exMap = Object.create(null);
+      existing.forEach(function(o){ var k = getOrdNo(o); if(k) exMap[normOrderId(k)] = o; });
+
+      var parsed = [];
+      for(var r=hIdx+1; r<matrix.length; r++){
+        var row = matrix[r];
+        if(!row || !row.length) continue;
+        var oid = String(row[cOrd]||'').trim();
+        if(!oid || oid.length < 4 || /^(total|grand|summary)/i.test(oid)) continue;
+        var item = cItem >= 0 ? String(row[cItem]||'').trim() : '';
+        var sku = cSku >= 0 ? String(row[cSku]||'').trim() : '';
+        var qty = cQty >= 0 ? (Math.max(1, num(row[cQty])||1)) : 1;
+        var price = cPrice >= 0 ? num(row[cPrice]) : 0;
+        var dt = cDate >= 0 ? normalizeDate(row[cDate]) : todayIso();
+        var st = cStat >= 0 ? mapPanelStatus(row[cStat]) : 'Dispatched';
+        var awb = cAwb >= 0 ? String(row[cAwb]||'').trim() : '';
+        var cust = cCust >= 0 ? String(row[cCust]||'').trim() : '';
+        var city = cCity >= 0 ? String(row[cCity]||'').trim() : '';
+        var rowPlat = (cPlat >= 0 && row[cPlat]) ? detectPlatformFromText(row[cPlat]) : plat;
+        if(rowPlat === 'Other' && plat !== 'Other') rowPlat = plat;
+        var cat = detectCategory(item || sku);
+        var obj = {
+          sel: true,
+          orderNo: oid,
+          platform: rowPlat,
+          category: cat,
+          orderDate: dt,
+          itemName: item || sku || 'Online Item',
+          sku: sku,
+          qty: qty,
+          totalVal: r2(price),
+          status: st,
+          awb: awb,
+          customer: cust,
+          city: city,
+          isUpdate: !!exMap[normOrderId(oid)]
+        };
+        var est = estimateChargesForRow(obj);
+        obj.unitPrice = est.unitPrice;
+        obj.panelCharges = est.panelCharges;
+        obj.expectedSettle = est.expectedSettle;
+        obj.estProfit = est.estProfit;
+        obj.returnLoss = est.returnLoss;
+        obj.matchedStock = est.matchedStock;
+        parsed.push(obj);
+      }
+
+      ordSheetState.rows = parsed;
+      ordSheetState.detectedPlat = plat;
+      ordSheetState.busy = false;
+      var newC = parsed.filter(function(x){ return !x.isUpdate; }).length;
+      var updC = parsed.length - newC;
+      ordSheetState.msg = '✅ ' + parsed.length + ' ऑर्डर मिले (' + newC + ' नए + ' + updC + ' पुराने अपडेट होंगे) • पैनल: ' + plat;
+    }catch(err){
+      ordSheetState.busy = false;
+      ordSheetState.msg = '⚠️ फ़ाइल पढ़ने में त्रुटि: ' + (err && err.message || err);
+    }
+    input.value = '';
+    renderAutoImport();
+  };
+
+  window.mecSaveOrderSheet = function(){
+    var sel = ordSheetState.rows.filter(function(r){ return r.sel; });
+    if(!sel.length){ say('⚠️ कम से कम 1 ऑर्डर चुनें'); return; }
+    var orders = loadOrders();
+    var added = 0, updated = 0;
+    sel.forEach(function(r){
+      var nid = normOrderId(r.orderNo);
+      var idx = orders.findIndex(function(o){ return normOrderId(getOrdNo(o)) === nid; });
+      if(idx >= 0){
+        orders[idx].status = r.status || orders[idx].status;
+        if(r.awb) orders[idx].awb = r.awb;
+        if(r.totalVal > 0){
+          orders[idx].totalVal = r.totalVal;
+          orders[idx].unitPrice = r.unitPrice;
+        }
+        if(r.customer && !orders[idx].customer) orders[idx].customer = r.customer;
+        if(r.city && !orders[idx].city) orders[idx].city = r.city;
+        updated++;
+      } else {
+        var didDeduct = false;
+        if(ordSheetState.deductStock && (r.status === 'Dispatched' || r.status === 'Delivered' || r.status === 'In Transit')){
+          didDeduct = adjustStockQty(r.matchedStock || r.itemName, -r.qty);
+        }
+        orders.unshift({
+          id: 'ECO-' + Date.now().toString().slice(-6) + Math.floor(Math.random()*90+10),
+          orderDate: r.orderDate,
+          dispatchDate: (r.status==='Dispatched'||r.status==='Delivered') ? r.orderDate : '',
+          platform: r.platform || 'Amazon',
+          orderNo: r.orderNo,
+          awb: r.awb,
+          courier: '',
+          category: r.category,
+          itemName: r.matchedStock || r.itemName,
+          qty: r.qty,
+          unitPrice: r.unitPrice,
+          totalVal: r.totalVal,
+          panelCharges: r.panelCharges,
+          expectedSettle: r.expectedSettle,
+          estProfit: r.estProfit,
+          returnLoss: r.returnLoss,
+          customer: r.customer,
+          city: r.city,
+          payMode: 'Prepaid',
+          status: r.status,
+          payStatus: 'Pending',
+          receivedAmt: 0,
+          settleDate: '',
+          utr: '',
+          bankName: '',
+          notes: 'Imported from ' + (ordSheetState.fileName || 'Panel Order Sheet'),
+          stockDeducted: didDeduct,
+          restocked: false
+        });
+        added++;
+      }
+    });
+    saveOrders(orders);
+    ordSheetState.rows = [];
+    ordSheetState.msg = '✅ सेव पूरा: ' + added + ' नए ऑर्डर जुड़े, ' + updated + ' ऑर्डर स्टेटस अपडेट हुए!';
+    say('✅ ' + added + ' नए + ' + updated + ' अपडेट सेव हुए!');
+    renderAutoImport();
+  };
+
+  /* ===================== SUB-TAB 3: PAYMENT / SETTLEMENT RECONCILIATION ===================== */
+  window.mecHandlePaymentFile = async function(input){
+    var f = input.files && input.files[0];
+    if(!f) return;
+    payState.busy = true;
+    payState.fileName = f.name;
+    payState.msg = '💰 पेमेंट रिपोर्ट पढ़ी और ऑर्डर ID से मैच की जा रही है: ' + f.name;
+    renderAutoImport();
+
+    try{
+      var matrix = [];
+      if(f.name.toLowerCase().endsWith('.pdf')){
+        var pages = await extractPdfPages(f);
+        var fullTxt = pages.join('\n');
+        matrix.push(['Order ID','Settlement Amount','UTR','Date','Status']);
+        fullTxt.split('\n').forEach(function(ln){
+          var om = ln.match(/\b(40\d-\d{7}-\d{7}|OD\d{15,22}|\d{10,16}_\d{1,3})\b/i);
+          if(om){
+            var nums = ln.match(/-?\d[\d,]*(?:\.\d{1,2})?/g) || [];
+            var amt = 0;
+            for(var k=nums.length-1; k>=0; k--){
+              var v = num(nums[k]);
+              if(Math.abs(v) < 200000 && nums[k].length < 11){ amt = v; break; }
+            }
+            var dm = ln.match(/\d{1,2}[\/\-]\d{1,2}[\/\-]\d{2,4}|\d{4}-\d{2}-\d{2}/);
+            matrix.push([om[1], amt, '', dm ? dm[0] : todayIso(), amt < 0 ? 'Deducted' : 'Received']);
+          }
+        });
+      } else {
+        matrix = await readSpreadsheetFile(f);
+      }
+
+      if(matrix.length < 2){
+        payState.busy = false;
+        payState.msg = '⚠️ पेमेंट शीट में कोई डेटा नहीं मिला। Amazon / Flipkart / Meesho की Payment CSV या Excel फ़ाइल अपलोड करें।';
+        renderAutoImport(); return;
+      }
+
+      var hIdx = findHeaderRow(matrix);
+      var headers = matrix[hIdx].map(function(c){ return String(c||'').trim().toLowerCase(); });
+      var plat = detectPlatformFromText(headers.join(' ') + ' ' + f.name.toLowerCase());
+      if(plat === 'Other'){
+        if(headers.some(function(h){ return /sub\s*order|final\s*settlement\s*amount/.test(h); })) plat = 'Meesho';
+        else if(headers.some(function(h){ return /neft\s*id|bank\s*settlement\s*value|order\s*item\s*id/.test(h); })) plat = 'Flipkart';
+        else if(headers.some(function(h){ return /settlement.?id|selling.?fees|fba.?fees|^total$/.test(h); })) plat = 'Amazon';
+      }
+
+      var cOrd  = findCol(headers, [/sub\s*order\s*(no|id|number)/, /^order\s*(id|no|number)$/, /order\s*item\s*id/, /order\s*(id|no|number)/]);
+      var cNet  = findCol(headers, [/final\s*settlement\s*amount/, /bank\s*settlement\s*value/, /settlement\s*(value|amount)/, /net\s*(payout|settlement|amount)/, /^total$/, /total\s*(settlement|payout|amount)/, /amount\s*settled/, /credited/, /payout/, /amount/]);
+      var cFee  = findCol(headers, [/marketplace\s*fee/, /selling\s*fees?/, /commission/, /total\s*deduction/, /total\s*fees?/, /fixed\s*fee/]);
+      var cShip = findCol(headers, [/shipping\s*(charge|fee)/, /fba\s*fees?/, /reverse\s*shipping/, /delivery\s*charge/]);
+      var cUtr  = findCol(headers, [/utr/, /neft\s*(id|no|ref)/, /settlement\s*(id|ref)/, /transaction\s*(id|ref)/, /reference/]);
+      var cDate = findCol(headers, [/payment\s*date/, /settlement\s*date/, /credit\s*date/, /date/]);
+      var cType = findCol(headers, [/transaction\s*type/, /order\s*status/, /live\s*order\s*status/, /type/, /reason/]);
+      var cItem = findCol(headers, [/product\s*name/, /sku/, /description/, /item/]);
+
+      if(cOrd === -1 || cNet === -1){
+        payState.busy = false;
+        payState.msg = '⚠️ इस फ़ाइल में Order ID या Settlement Amount कॉलम नहीं मिला। कृपया पैनल से डाउनलोड की गई Payment / Settlement CSV या Excel अपलोड करें।';
+        renderAutoImport(); return;
+      }
+
+      var agg = Object.create(null);
+      for(var r=hIdx+1; r<matrix.length; r++){
+        var row = matrix[r];
+        if(!row || !row.length) continue;
+        var rawId = String(row[cOrd]||'').trim();
+        if(!rawId || rawId.length < 4 || /^(total|grand|summary|n\/a|-)$/i.test(rawId)) continue;
+        var nid = normOrderId(rawId);
+        if(!agg[nid]){
+          agg[nid] = { orderNo: rawId, netAmt: 0, chargesAmt: 0, utr: '', settleDate: '', txType: '', itemHint: '' };
+        }
+        var a = agg[nid];
+        a.netAmt = r2(a.netAmt + num(row[cNet]));
+        if(cFee >= 0) a.chargesAmt = r2(a.chargesAmt + Math.abs(num(row[cFee])));
+        if(cShip >= 0) a.chargesAmt = r2(a.chargesAmt + Math.abs(num(row[cShip])));
+        if(cUtr >= 0 && row[cUtr] && !a.utr) a.utr = String(row[cUtr]).trim();
+        if(cDate >= 0 && row[cDate] && !a.settleDate) a.settleDate = normalizeDate(row[cDate]);
+        if(cType >= 0 && row[cType]) a.txType = String(row[cType]).trim();
+        if(cItem >= 0 && row[cItem] && !a.itemHint) a.itemHint = String(row[cItem]).trim();
+      }
+
+      var orders = loadOrders();
+      var ordMap = Object.create(null);
+      orders.forEach(function(o){ var k = getOrdNo(o); if(k) ordMap[normOrderId(k)] = o; });
+
+      var reconRows = [];
+      var cntMatch=0, cntShort=0, cntExcess=0, cntDeduct=0, cntUnmatched=0;
+      var totSheetPayout = 0, totShortLoss = 0;
+
+      Object.keys(agg).forEach(function(nid){
+        var a = agg[nid];
+        var eo = ordMap[nid] || null;
+        totSheetPayout = r2(totSheetPayout + a.netAmt);
+        var exp = eo ? getOrdExp(eo) : 0;
+        var diff = eo ? r2(a.netAmt - exp) : 0;
+        var bucket = 'unmatched';
+        if(!eo){
+          bucket = 'unmatched';
+          cntUnmatched++;
+        } else if(a.netAmt < 0){
+          bucket = 'deducted';
+          cntDeduct++;
+          totShortLoss = r2(totShortLoss + Math.abs(a.netAmt));
+        } else if(diff < -5){
+          bucket = 'short';
+          cntShort++;
+          totShortLoss = r2(totShortLoss + Math.abs(diff));
+        } else if(diff > 5){
+          bucket = 'excess';
+          cntExcess++;
+        } else {
+          bucket = 'matched';
+          cntMatch++;
+        }
+        reconRows.push({
+          orderNo: eo ? getOrdNo(eo) : a.orderNo,
+          erpId: eo ? eo.id : '',
+          platform: eo ? eo.platform : plat,
+          itemName: eo ? eo.itemName : (a.itemHint || 'Unmatched Panel Order'),
+          erpStatus: eo ? eo.status : 'Not in ERP',
+          expectedSettle: exp,
+          actualNet: a.netAmt,
+          diff: diff,
+          chargesAmt: a.chargesAmt,
+          utr: a.utr,
+          settleDate: a.settleDate || todayIso(),
+          txType: a.txType,
+          bucket: bucket
+        });
+      });
+
+      var pendingDel = orders.filter(function(o){
+        return o.status === 'Delivered' && o.payStatus !== 'Received' && !agg[normOrderId(getOrdNo(o))];
+      });
+
+      payState.rows = reconRows;
+      payState.detectedPlat = plat;
+      payState.summary = {
+        totalRows: reconRows.length,
+        matched: cntMatch,
+        short: cntShort,
+        excess: cntExcess,
+        deducted: cntDeduct,
+        unmatched: cntUnmatched,
+        pendingDel: pendingDel.length,
+        totSheetPayout: totSheetPayout,
+        totShortLoss: totShortLoss
+      };
+      var banks = getErpBanks();
+      if(!payState.bankName && banks.length) payState.bankName = banks[0].name || '';
+      payState.busy = false;
+      payState.msg = '✅ पेमेंट मैचिंग पूरी! ' + (cntMatch+cntShort+cntExcess+cntDeduct) + ' ऑर्डर ERP से मैच हुए, ' + cntUnmatched + ' अनमैच्ड मिले।';
+    }catch(err){
+      payState.busy = false;
+      payState.msg = '⚠️ पेमेंट फ़ाइल पढ़ने में समस्या: ' + (err && err.message || err);
+    }
+    input.value = '';
+    renderAutoImport();
+  };
+
+  window.mecApplyPaymentRecon = function(){
+    if(!payState.rows.length){ say('⚠️ पहले पेमेंट रिपोर्ट अपलोड करें'); return; }
+    var orders = loadOrders();
+    var ordMap = Object.create(null);
+    orders.forEach(function(o){ var k = getOrdNo(o); if(k) ordMap[normOrderId(k)] = o; });
+
+    var updated = 0, created = 0;
+    payState.rows.forEach(function(r){
+      var nid = normOrderId(r.orderNo);
+      var eo = ordMap[nid];
+      if(eo){
+        eo.payStatus = r.actualNet < 0 ? 'Deducted' : 'Received';
+        eo.receivedAmt = r2(r.actualNet);
+        if(r.chargesAmt > 0) eo.panelCharges = r2(r.chargesAmt);
+        if(r.utr) eo.utr = r.utr;
+        eo.settleDate = r.settleDate || todayIso();
+        if(payState.bankName) eo.bankName = payState.bankName;
+        if(eo.status === 'Pending' || eo.status === 'Dispatched' || eo.status === 'In Transit'){
+          if(/rto/i.test(r.txType)) eo.status = 'RTO';
+          else if(/return|refund/i.test(r.txType)) eo.status = 'Customer Return';
+          else if(r.actualNet > 0) eo.status = 'Delivered';
+        }
+        updated++;
+      } else if(payState.createMissing){
+        var cat = detectCategory(r.itemName);
+        var gross = r2(Math.max(0, r.actualNet + r.chargesAmt));
+        orders.unshift({
+          id: 'ECO-' + Date.now().toString().slice(-6) + Math.floor(Math.random()*90+10),
+          orderDate: r.settleDate || todayIso(),
+          dispatchDate: r.settleDate || todayIso(),
+          platform: r.platform || payState.detectedPlat || 'Other',
+          orderNo: r.orderNo,
+          awb: '',
+          courier: '',
+          category: cat,
+          itemName: r.itemName || 'Panel Order',
+          qty: 1,
+          unitPrice: gross,
+          totalVal: gross,
+          panelCharges: r2(r.chargesAmt),
+          expectedSettle: r2(Math.max(0, r.actualNet)),
+          estProfit: 0,
+          returnLoss: 0,
+          customer: '',
+          city: '',
+          payMode: 'Prepaid',
+          status: r.actualNet < 0 ? 'RTO' : 'Delivered',
+          payStatus: r.actualNet < 0 ? 'Deducted' : 'Received',
+          receivedAmt: r2(r.actualNet),
+          settleDate: r.settleDate || todayIso(),
+          utr: r.utr || '',
+          bankName: payState.bankName || '',
+          notes: 'Auto-created from Payment Sheet (' + (payState.fileName||'') + ')',
+          stockDeducted: false,
+          restocked: false
+        });
+        created++;
+      }
+    });
+
+    saveOrders(orders);
+    say('💰 ' + updated + ' ऑर्डर का बैंक पेमेंट अपडेट हुआ' + (created ? (' + ' + created + ' नए जुड़े') : '') + '!');
+    payState.msg = '✅ पेमेंट सेव हो गया! ' + updated + ' ऑर्डर के बैंक सेटलमेंट अपडेट हुए' + (created ? (', ' + created + ' नए ऑर्डर जुड़े') : '') + '।';
+    renderAutoImport();
+  };
+
+  /* ===================== SUB-TAB 4: PANEL-WISE REPORT BUILDER & EXPORT ===================== */
+  function getFilteredReportOrders(){
+    return loadOrders().filter(function(o){
+      if(repFlt.plat && o.platform !== repFlt.plat) return false;
+      if(repFlt.cat && o.category !== repFlt.cat) return false;
+      if(repFlt.from && (o.orderDate||'') < repFlt.from) return false;
+      if(repFlt.to && (o.orderDate||'') > repFlt.to) return false;
+      return true;
+    });
+  }
+
+  window.mecExportReconReportCsv = function(){
+    var list = getFilteredReportOrders();
+    if(!list.length){ say('⚠️ एक्सपोर्ट के लिए कोई ऑर्डर नहीं मिला'); return; }
+    var hdr = ['Order Date','Platform','Category','Order ID','Item Name','Qty','Sale Value','Panel Charges','Expected Bank Settle','Delivery Status','Payment Status','Actual Bank Credited','Short/Excess Diff','Est Profit','UTR','Settle Date','Bank Account'];
+    var lines = [hdr.join(',')];
+    list.forEach(function(o){
+      var tv = getOrdTotal(o), ch = getOrdCharges(o), exp = getOrdExp(o);
+      var diff = o.payStatus==='Received' ? r2(num(o.receivedAmt)-exp) : (o.status==='Delivered' ? -r2(exp) : 0);
+      lines.push([
+        o.orderDate, o.platform, o.category, getOrdNo(o), o.itemName, o.qty,
+        tv, ch, exp, o.status, o.payStatus, num(o.receivedAmt), diff, num(o.estProfit),
+        o.utr||'', getOrdSettleDate(o), o.bankName||''
+      ].map(function(v){ return '"' + String(v==null?'':v).replace(/"/g,'""') + '"'; }).join(','));
+    });
+    var blob = new Blob(['\uFEFF' + lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Online_Sale_Reconciliation_Report_' + todayIso() + '.csv';
+    document.body.appendChild(a); a.click(); a.remove();
+    say('📥 पैनल रिकॉन्सिलिएशन रिपोर्ट (Excel/CSV) डाउनलोड हो गई!');
+  };
+
+  window.mecPrintReconReport = function(){
+    var list = getFilteredReportOrders();
+    if(!list.length){ say('⚠️ प्रिंट करने के लिए कोई डेटा नहीं है'); return; }
+    var compName = (window.__MAHA_ACTIVE_COMP && window.__MAHA_ACTIVE_COMP.name) || 'Maha Industries';
+    var pm = Object.create(null);
+    var totSale=0, totExp=0, totRecv=0, totPend=0, totShort=0;
+    list.forEach(function(o){
+      var p = o.platform || 'Other';
+      if(!pm[p]) pm[p] = { n:0, del:0, ret:0, sale:0, exp:0, recv:0, pend:0, short:0 };
+      var tv = getOrdTotal(o), exp = getOrdExp(o);
+      pm[p].n++;
+      if(o.status==='Delivered') pm[p].del++;
+      if(o.status==='RTO'||o.status==='Customer Return') pm[p].ret++;
+      pm[p].sale += tv; pm[p].exp += exp;
+      totSale += tv; totExp += exp;
+      if(o.payStatus==='Received'){
+        pm[p].recv += num(o.receivedAmt); totRecv += num(o.receivedAmt);
+        var d = num(o.receivedAmt) - exp;
+        if(d < -5){ pm[p].short += Math.abs(d); totShort += Math.abs(d); }
+      } else if(o.status !== 'RTO' && o.status !== 'Customer Return' && o.status !== 'Cancelled'){
+        pm[p].pend += exp; totPend += exp;
+      }
+    });
+    var pRows = Object.keys(pm).map(function(p){
+      var x = pm[p];
+      var rp = x.n ? Math.round((x.ret/x.n)*100) : 0;
+      return '<tr><td><b>'+esc(p)+'</b></td><td>'+x.n+'</td><td>'+x.del+'</td><td>'+x.ret+' ('+rp+'%)</td><td>'+inr(x.sale)+'</td><td>'+inr(x.exp)+'</td><td style="color:#047857"><b>'+inr(x.recv)+'</b></td><td style="color:#b45309"><b>'+inr(x.pend)+'</b></td><td style="color:#b91c1c"><b>'+inr(x.short)+'</b></td></tr>';
+    }).join('');
+    var oRows = list.slice(0,200).map(function(o){
+      var exp = getOrdExp(o);
+      var d = o.payStatus==='Received' ? r2(num(o.receivedAmt)-exp) : 0;
+      return '<tr><td>'+esc(o.orderDate)+'</td><td>'+esc(o.platform)+'</td><td><b>'+esc(getOrdNo(o))+'</b></td><td>'+esc(o.itemName)+' (×'+o.qty+')</td><td>'+inr(getOrdTotal(o))+'</td><td>'+inr(exp)+'</td><td>'+esc(o.status)+'</td><td>'+esc(o.payStatus)+'</td><td>'+inr(o.receivedAmt)+'</td><td style="color:'+(d<-5?'#b91c1c':'#047857')+'">'+(o.payStatus==='Received'?inr(d):'—')+'</td></tr>';
+    }).join('');
+
+    var w = window.open('', '_blank', 'width=1024,height=760');
+    if(!w){ say('⚠️ पॉपअप ब्लॉक है — कृपया ब्राउज़र में पॉपअप अनुमति दें'); return; }
+    w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Online Sale Report - '+esc(compName)+'</title>'
+      + '<style>body{font-family:system-ui,Arial,sans-serif;padding:18px;color:#0f172a}h1{margin:0;font-size:20px;color:#0c4a6e}p.sub{margin:4px 0 14px;color:#475569;font-size:12px}'
+      + '.kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}.kpi{border:1px solid #cbd5e1;border-radius:8px;padding:8px;background:#f8fafc}.kpi span{font-size:10px;color:#64748b;display:block}.kpi b{font-size:16px}'
+      + 'table{width:100%;border-collapse:collapse;font-size:11.5px;margin-bottom:16px}th,td{border:1px solid #cbd5e1;padding:6px 7px;text-align:left}th{background:#0f2540;color:#fff}@media print{button{display:none}}</style></head><body>'
+      + '<div style="display:flex;justify-content:space-between;align-items:center"><div><h1>🌐 Online Sale & Bank Settlement Report — '+esc(compName)+'</h1>'
+      + '<p class="sub">तारीख: '+todayIso()+' • पैनल: '+(repFlt.plat||'सभी')+' • कैटेगरी: '+(repFlt.cat||'सभी')+' • कुल ऑर्डर: '+list.length+'</p></div>'
+      + '<button onclick="window.print()" style="padding:8px 14px;background:#0284c7;color:#fff;border:none;border-radius:7px;font-weight:700;cursor:pointer">🖨️ Print / Save PDF</button></div>'
+      + '<div class="kpis"><div class="kpi"><span>कुल सेल</span><b>'+inr(totSale)+'</b></div><div class="kpi"><span>अनुमानित सेटलमेंट</span><b>'+inr(totExp)+'</b></div><div class="kpi"><span>बैंक में मिला</span><b style="color:#047857">'+inr(totRecv)+'</b></div><div class="kpi"><span>बैंक पेमेंट बाकी</span><b style="color:#b45309">'+inr(totPend)+'</b></div><div class="kpi"><span>कम मिला (Claim)</span><b style="color:#b91c1c">'+inr(totShort)+'</b></div></div>'
+      + '<h3>पैनल-वाइज़ समरी</h3><table><thead><tr><th>पैनल</th><th>ऑर्डर</th><th>Delivered</th><th>RTO/Return</th><th>Gross Sale</th><th>Expected Net</th><th>Bank Credited</th><th>Pending Bank</th><th>Short/Claim</th></tr></thead><tbody>'+pRows+'</tbody></table>'
+      + '<h3>ऑर्डर-वाइज़ पेमेंट रिकॉन्सिलिएशन (Top 200)</h3><table><thead><tr><th>तारीख</th><th>पैनल</th><th>Order ID</th><th>आइटम</th><th>Sale</th><th>Expected</th><th>Delivery</th><th>Payment</th><th>Bank Recv</th><th>Diff</th></tr></thead><tbody>'+oRows+'</tbody></table>'
+      + '</body></html>');
+    w.document.close();
+  };
+
+  /* ===================== UI RENDERER FOR TAB 5 ===================== */
+  window.mecSwitchSubTab = function(st){ subTab = st; renderAutoImport(); };
+  window.mecSetPdfOpt = function(k, v){ pdfState[k] = v; renderAutoImport(); };
+  window.mecSetOrdSheetOpt = function(k, v){ ordSheetState[k] = v; renderAutoImport(); };
+  window.mecSetPayOpt = function(k, v){ payState[k] = v; renderAutoImport(); };
+  window.mecSetRepFlt = function(k, v){ repFlt[k] = v; renderAutoImport(); };
+
+  function renderSubPdf(){
+    var hasKey = !!getGeminiKey();
+    var previewHtml = '';
+    if(pdfState.rows.length){
+      var selCount = pdfState.rows.filter(function(r){ return r.sel; }).length;
+      var trs = pdfState.rows.map(function(r, idx){
+        return '<tr style="'+(r.isDup?'opacity:.65;background:#fef3c7':'')+'">'
+          + '<td><input type="checkbox" '+(r.sel?'checked':'')+' onchange="mecUpdatePdfRow('+idx+',\'sel\',this.checked)"></td>'
+          + '<td><select class="mec-in-sm" onchange="mecUpdatePdfRow('+idx+',\'platform\',this.value)">' + PLATFORMS.map(function(p){ return '<option'+(p===r.platform?' selected':'')+'>'+esc(p)+'</option>'; }).join('') + '</select>'
+          + (r.isDup ? '<div style="font-size:10px;color:#b45309;font-weight:700">⚠️ पहले से मौजूद</div>' : '') + '</td>'
+          + '<td><input class="mec-in-sm" value="'+esc(r.orderNo)+'" onchange="mecUpdatePdfRow('+idx+',\'orderNo\',this.value)"><br><small style="color:#64748b">AWB: '+esc(r.awb||'—')+'</small></td>'
+          + '<td><input class="mec-in-sm" value="'+esc(r.itemName)+'" onchange="mecUpdatePdfRow('+idx+',\'itemName\',this.value)" style="min-width:150px">'
+          + (r.matchedStock ? '<div style="font-size:10px;color:#047857;font-weight:700">🔗 स्टॉक लिंक: '+esc(r.matchedStock)+'</div>' : '') + '</td>'
+          + '<td><input class="mec-in-sm" type="number" min="1" value="'+r.qty+'" style="width:55px;min-width:55px" onchange="mecUpdatePdfRow('+idx+',\'qty\',this.value)"></td>'
+          + '<td><input class="mec-in-sm" type="number" value="'+r.totalVal+'" style="width:82px" onchange="mecUpdatePdfRow('+idx+',\'totalVal\',this.value)"></td>'
+          + '<td><small>Expected: <b style="color:#047857">'+inr(r.expectedSettle)+'</b><br>'+esc(r.customer||'—')+' '+esc(r.city||'')+'</small></td>'
+          + '</tr>';
+      }).join('');
+
+      previewHtml = ''
+        + '<div class="mec-recon-bar">'
+        + '  <label style="font-size:12px;font-weight:700">डिफ़ॉल्ट स्टेटस: <select class="mec-in-sm" style="width:auto;display:inline-block" onchange="mecSetPdfOpt(\'defStatus\',this.value)">'
+        + '    <option value="Dispatched"'+(pdfState.defStatus==='Dispatched'?' selected':'')+'>🚚 Dispatched (आज निकला)</option>'
+        + '    <option value="Pending"'+(pdfState.defStatus==='Pending'?' selected':'')+'>📦 Pending (पैक हो रहा)</option>'
+        + '  </select></label>'
+        + '  <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" '+(pdfState.deductStock?'checked':'')+' onchange="mecSetPdfOpt(\'deductStock\',this.checked)"> ERP स्टॉक से ऑटो घटाएं</label>'
+        + '  <button type="button" class="btn primary" style="margin-left:auto;background:#059669" onclick="mecSavePdfImport()">✅ चुने हुए ('+selCount+') ऑर्डर सेव करें</button>'
+        + '</div>'
+        + '<div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>✓</th><th>पैनल</th><th>Order ID / AWB</th><th>आइटम / SKU</th><th>Qty</th><th>Sale ₹</th><th>सेटलमेंट / कस्टमर</th></tr></thead><tbody>'+trs+'</tbody></table></div>';
+    }
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📄 Shipping Label / Billing Invoice PDF से ऑटो ऑर्डर एंट्री</span>'
+      + '    <span style="font-size:11px;color:#0369a1">'+(hasKey ? '✨ Gemini AI + PDF रीडर चालू' : '📄 ऑटो PDF टेक्स्ट रीडर चालू')+'</span>'
+      + '  </h3>'
+      + '  <div class="mec-recon-bar" style="margin-top:0">'
+      + '    <label style="font-size:12px;font-weight:700">पैनल चुनें: <select class="mec-in-sm" style="width:auto;display:inline-block" onchange="mecSetPdfOpt(\'platHint\',this.value)">'
+      + '      <option value="AUTO"'+(pdfState.platHint==='AUTO'?' selected':'')+'>🔍 ऑटो-डिटेक्ट (Amazon / Flipkart / Meesho)</option>'
+      + PLATFORMS.map(function(p){ return '<option value="'+esc(p)+'"'+(pdfState.platHint===p?' selected':'')+'>'+esc(p)+'</option>'; }).join('')
+      + '    </select></label>'
+      + '    <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" '+(pdfState.useAi?'checked':'')+' onchange="mecSetPdfOpt(\'useAi\',this.checked)"> ✨ AI स्मार्ट रीड (स्कैन्ड लेबल व मल्टी-पेज के लिए)</label>'
+      + '  </div>'
+      + '  <label class="mec-dropzone" style="display:block">'
+      + '    <input type="file" accept=".pdf,image/*" multiple style="display:none" onchange="mecHandleLabelFiles(this)">'
+      + '    <h4>📤 Shipping Label या Billing Invoice PDF / फोटो यहाँ चुनें (1 या एक साथ कई फ़ाइलें)</h4>'
+      + '    <p>Amazon, Flipkart, Meesho के 10-50 पेज के बल्क लेबल PDF भी एक बार में ऑटो-रीड हो जाएंगे — Order ID, AWB, आइटम, Qty, कस्टमर और रेट अपने आप भर जाएंगे!</p>'
+      + '  </label>'
+      + (pdfState.msg ? '<div class="mec-prog">' + esc(pdfState.msg) + '</div>' : '')
+      + previewHtml
+      + '</div>';
+  }
+
+  function renderSubOrderSheet(){
+    var previewHtml = '';
+    if(ordSheetState.rows.length){
+      var trs = ordSheetState.rows.slice(0,150).map(function(r){
+        return '<tr>'
+          + '<td>'+(r.isUpdate ? '<span class="mec-badge info">🔄 अपडेट</span>' : '<span class="mec-badge ok">🆕 नया</span>')+'</td>'
+          + '<td><b>'+esc(r.platform)+'</b><br><small>'+esc(r.orderDate)+'</small></td>'
+          + '<td><b>'+esc(r.orderNo)+'</b>'+(r.awb?'<br><small>AWB: '+esc(r.awb)+'</small>':'')+'</td>'
+          + '<td>'+esc(r.itemName)+' <b>×'+r.qty+'</b></td>'
+          + '<td><b>'+inr(r.totalVal)+'</b><br><small>Exp: '+inr(r.expectedSettle)+'</small></td>'
+          + '<td>'+esc(r.status)+'</td>'
+          + '</tr>';
+      }).join('');
+      previewHtml = ''
+        + '<div class="mec-recon-bar">'
+        + '  <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" '+(ordSheetState.deductStock?'checked':'')+' onchange="mecSetOrdSheetOpt(\'deductStock\',this.checked)"> नए डिस्पैच ऑर्डर का ERP स्टॉक ऑटो घटाएं</label>'
+        + '  <button type="button" class="btn primary" style="margin-left:auto;background:#059669" onclick="mecSaveOrderSheet()">✅ सभी '+ordSheetState.rows.length+' ऑर्डर सेव / अपडेट करें</button>'
+        + '</div>'
+        + '<div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>एक्शन</th><th>पैनल / तारीख</th><th>Order ID</th><th>आइटम</th><th>रकम</th><th>स्टेटस</th></tr></thead><tbody>'+trs+'</tbody></table></div>';
+    }
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📋 पैनल ऑर्डर / डिस्पैच / रिटर्न रिपोर्ट अपलोड (CSV / Excel)</span></h3>'
+      + '  <label class="mec-dropzone" style="display:block">'
+      + '    <input type="file" accept=".csv,.xlsx,.xls,.tsv" style="display:none" onchange="mecHandleOrderSheet(this)">'
+      + '    <h4>📊 Amazon / Flipkart / Meesho Order Report (CSV / Excel) अपलोड करें</h4>'
+      + '    <p>नए ऑर्डर ऑटो-एंट्री हो जाएंगे और पुराने ऑर्डर का Delivery / RTO / Return स्टेटस एक क्लिक में अपडेट हो जाएगा (कोई डुप्लीकेट नहीं बनेगा)!</p>'
+      + '  </label>'
+      + (ordSheetState.msg ? '<div class="mec-prog">' + esc(ordSheetState.msg) + '</div>' : '')
+      + previewHtml
+      + '</div>';
+  }
+
+  function renderSubPayment(){
+    var banks = getErpBanks();
+    var bankOpts = '<option value="">-- बैंक चुनें (वैकल्पिक) --</option>' + banks.map(function(b){
+      return '<option value="'+esc(b.name)+'"'+(payState.bankName===b.name?' selected':'')+'>'+esc(b.name)+'</option>';
+    }).join('');
+
+    var resHtml = '';
+    if(payState.summary){
+      var s = payState.summary;
+      var bBadge = function(b){
+        if(b==='matched') return '<span class="mec-badge ok">✅ पूरा मिला</span>';
+        if(b==='short') return '<span class="mec-badge bad">⚠️ कम मिला (Claim)</span>';
+        if(b==='excess') return '<span class="mec-badge info">💙 अधिक मिला</span>';
+        if(b==='deducted') return '<span class="mec-badge bad">🔻 कटा / RTO Loss</span>';
+        return '<span class="mec-badge warn">🆕 ERP में नहीं मिला</span>';
+      };
+      var trs = payState.rows.slice(0,200).map(function(r){
+        return '<tr>'
+          + '<td>'+bBadge(r.bucket)+'</td>'
+          + '<td><b>'+esc(r.platform)+'</b><br><small>'+esc(r.settleDate)+'</small></td>'
+          + '<td><b>'+esc(r.orderNo)+'</b>'+(r.utr?'<br><small style="color:#64748b">UTR: '+esc(r.utr)+'</small>':'')+'</td>'
+          + '<td>'+esc(r.itemName)+'<br><small>ERP: '+esc(r.erpStatus)+'</small></td>'
+          + '<td>'+inr(r.expectedSettle)+'</td>'
+          + '<td><b style="color:'+(r.actualNet>=0?'#047857':'#b91c1c')+'">'+inr(r.actualNet)+'</b></td>'
+          + '<td><b style="color:'+(r.diff<-5?'#b91c1c':(r.diff>5?'#0284c7':'#047857'))+'">'+(r.erpId ? ((r.diff>=0?'+':'')+inr(r.diff)) : '—')+'</b></td>'
+          + '</tr>';
+      }).join('');
+
+      resHtml = ''
+        + '<div class="mec-kpi-grid">'
+        + '  <div class="mec-kpi green"><div class="k-lbl">शीट कुल बैंक पेआउट</div><div class="k-val">'+inr(s.totSheetPayout)+'</div><div class="k-sub">'+s.totalRows+' ऑर्डर ID मिले</div></div>'
+        + '  <div class="mec-kpi"><div class="k-lbl">पूरा पैसा मैच (Matched)</div><div class="k-val">'+s.matched+'</div><div class="k-sub">अधिक: '+s.excess+'</div></div>'
+        + '  <div class="mec-kpi red"><div class="k-lbl">कम मिला / कटा (Claim)</div><div class="k-val">'+(s.short+s.deducted)+'</div><div class="k-sub">कुल अंतर: '+inr(s.totShortLoss)+'</div></div>'
+        + '  <div class="mec-kpi warn"><div class="k-lbl">Delivered पर पेमेंट बाकी</div><div class="k-val">'+s.pendingDel+'</div><div class="k-sub">अनमैच्ड शीट ऑर्डर: '+s.unmatched+'</div></div>'
+        + '</div>'
+        + '<div class="mec-recon-bar">'
+        + '  <label style="font-size:12px;font-weight:700">बैंक खाता: <select class="mec-in-sm" style="width:auto;display:inline-block" onchange="mecSetPayOpt(\'bankName\',this.value)">'+bankOpts+'</select></label>'
+        + '  <label style="font-size:12px;font-weight:700;display:flex;align-items:center;gap:5px"><input type="checkbox" '+(payState.createMissing?'checked':'')+' onchange="mecSetPayOpt(\'createMissing\',this.checked)"> अनमैच्ड ('+s.unmatched+') ऑर्डर भी ERP में ऑटो जोड़ें</label>'
+        + '  <button type="button" class="btn primary" style="margin-left:auto;background:#059669" onclick="mecApplyPaymentRecon()">💰 सभी पेमेंट ERP में सेव करें</button>'
+        + '</div>'
+        + '<div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>मैच स्टेटस</th><th>पैनल / तारीख</th><th>Order ID / UTR</th><th>आइटम</th><th>Expected ₹</th><th>बैंक में आया ₹</th><th>अंतर (Diff)</th></tr></thead><tbody>'+trs+'</tbody></table></div>';
+    }
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>💰 पैनल पेमेंट / सेटलमेंट रिपोर्ट अपलोड व ऑटो-मैचिंग (Order ID से बैंक मिलान)</span></h3>'
+      + '  <label class="mec-dropzone" style="display:block">'
+      + '    <input type="file" accept=".csv,.xlsx,.xls,.tsv,.pdf" style="display:none" onchange="mecHandlePaymentFile(this)">'
+      + '    <h4>🏦 Amazon / Flipkart / Meesho Payment Settlement Sheet (CSV / Excel / PDF) अपलोड करें</h4>'
+      + '    <p>सॉफ्टवेयर हर Order ID के सामने अपने आप चेक करेगा कि कितना पैसा बैंक में आया, कितना कम आया (Claim के लिए) और किन Delivered ऑर्डर का पैसा अभी बाकी है!</p>'
+      + '  </label>'
+      + (payState.msg ? '<div class="mec-prog">' + esc(payState.msg) + '</div>' : '')
+      + resHtml
+      + '</div>';
+  }
+
+  function renderSubReport(){
+    var list = getFilteredReportOrders();
+    var pm = Object.create(null);
+    var pendingOrders = [];
+    var shortOrders = [];
+    var totSale=0, totExp=0, totRecv=0, totPend=0, totShort=0;
+
+    list.forEach(function(o){
+      var p = o.platform || 'Other';
+      if(!pm[p]) pm[p] = { n:0, del:0, ret:0, sale:0, fees:0, exp:0, recv:0, pend:0, short:0, profit:0 };
+      var tv = getOrdTotal(o), fees = getOrdCharges(o), exp = getOrdExp(o);
+      pm[p].n++;
+      if(o.status==='Delivered') pm[p].del++;
+      if(o.status==='RTO'||o.status==='Customer Return') pm[p].ret++;
+      pm[p].sale += tv; pm[p].fees += fees; pm[p].exp += exp;
+      totSale += tv; totExp += exp;
+
+      if(o.payStatus==='Received'){
+        pm[p].recv += num(o.receivedAmt);
+        totRecv += num(o.receivedAmt);
+        var diff = r2(num(o.receivedAmt) - exp);
+        if(diff < -5){
+          pm[p].short += Math.abs(diff);
+          totShort += Math.abs(diff);
+          shortOrders.push({ o:o, diff:diff });
+        }
+        pm[p].profit += num(o.estProfit);
+      } else if(o.status !== 'RTO' && o.status !== 'Customer Return' && o.status !== 'Cancelled'){
+        pm[p].pend += exp;
+        totPend += exp;
+        if(o.status === 'Delivered' || o.status === 'Dispatched'){
+          pendingOrders.push(o);
+        }
+      }
+    });
+
+    var pRows = Object.keys(pm).length ? Object.keys(pm).map(function(p){
+      var x = pm[p];
+      var rp = x.n ? Math.round((x.ret/x.n)*100) : 0;
+      return '<tr><td><b>'+esc(p)+'</b></td><td>'+x.n+'</td><td>'+x.del+'</td><td>'+x.ret+' ('+rp+'%)</td><td>'+inr(x.sale)+'</td><td>'+inr(x.fees)+'</td><td>'+inr(x.exp)+'</td><td style="color:#047857"><b>'+inr(x.recv)+'</b></td><td style="color:#b45309"><b>'+inr(x.pend)+'</b></td><td style="color:#b91c1c"><b>'+inr(x.short)+'</b></td><td style="color:'+(x.profit>=0?'#047857':'#b91c1c')+'"><b>'+inr(x.profit)+'</b></td></tr>';
+    }).join('') : '<tr><td colspan="11" style="text-align:center;color:#64748b;padding:18px">इस फ़िल्टर में कोई ऑनलाइन ऑर्डर नहीं है।</td></tr>';
+
+    var pendRows = pendingOrders.length ? pendingOrders.slice(0,50).map(function(o){
+      return '<tr><td>'+esc(o.orderDate)+'</td><td><b>'+esc(o.platform)+'</b></td><td><b>'+esc(getOrdNo(o))+'</b></td><td>'+esc(o.itemName)+' (×'+o.qty+')</td><td>'+esc(o.status)+'</td><td style="color:#b45309"><b>'+inr(getOrdExp(o))+'</b></td><td><button type="button" class="mec-btn-sm g" onclick="mecOpenSettlePop(\''+esc(o.id)+'\')">💰 पेमेंट डालें</button></td></tr>';
+    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#047857;padding:14px">🎉 कोई बकाया पेमेंट नहीं है!</td></tr>';
+
+    var shortRows = shortOrders.length ? shortOrders.slice(0,50).map(function(x){
+      var o = x.o;
+      return '<tr><td>'+esc(getOrdSettleDate(o)||o.orderDate)+'</td><td><b>'+esc(o.platform)+'</b></td><td><b>'+esc(getOrdNo(o))+'</b></td><td>'+esc(o.itemName)+'</td><td>'+inr(getOrdExp(o))+'</td><td>'+inr(o.receivedAmt)+'</td><td style="color:#b91c1c"><b>'+inr(x.diff)+'</b></td></tr>';
+    }).join('') : '<tr><td colspan="7" style="text-align:center;color:#047857;padding:14px">🎉 किसी भी ऑर्डर में कम पेमेंट नहीं मिला!</td></tr>';
+
+    return ''
+      + '<div class="mec-card">'
+      + '  <h3><span>📊 पैनल-वाइज़ रिपोर्ट व बैंक रिकॉन्सिलिएशन बिल्डर</span>'
+      + '    <div style="display:flex;gap:6px">'
+      + '      <button type="button" class="btn secondary" style="padding:5px 10px;font-size:11.5px" onclick="mecExportReconReportCsv()">📥 Excel (CSV) रिपोर्ट</button>'
+      + '      <button type="button" class="btn primary" style="padding:5px 10px;font-size:11.5px" onclick="mecPrintReconReport()">🖨️ प्रिंट / PDF रिपोर्ट</button>'
+      + '    </div>'
+      + '  </h3>'
+      + '  <div class="mec-filters">'
+      + '    <select onchange="mecSetRepFlt(\'plat\',this.value)"><option value="">सभी पैनल</option>' + PLATFORMS.map(function(p){ return '<option'+(repFlt.plat===p?' selected':'')+'>'+esc(p)+'</option>'; }).join('') + '</select>'
+      + '    <select onchange="mecSetRepFlt(\'cat\',this.value)"><option value="">सभी कैटेगरी</option><option value="Electric"'+(repFlt.cat==='Electric'?' selected':'')+'>⚡ Electric</option><option value="Food"'+(repFlt.cat==='Food'?' selected':'')+'>🌶️ Food</option></select>'
+      + '    <input type="date" value="'+esc(repFlt.from)+'" onchange="mecSetRepFlt(\'from\',this.value)" title="From Date">'
+      + '    <input type="date" value="'+esc(repFlt.to)+'" onchange="mecSetRepFlt(\'to\',this.value)" title="To Date">'
+      + '  </div>'
+      + '  <div class="mec-kpi-grid">'
+      + '    <div class="mec-kpi"><div class="k-lbl">कुल ऑनलाइन सेल</div><div class="k-val">'+inr(totSale)+'</div><div class="k-sub">'+list.length+' ऑर्डर</div></div>'
+      + '    <div class="mec-kpi green"><div class="k-lbl">बैंक में प्राप्त</div><div class="k-val">'+inr(totRecv)+'</div><div class="k-sub">अनुमानित: '+inr(totExp)+'</div></div>'
+      + '    <div class="mec-kpi warn"><div class="k-lbl">बैंक पेमेंट बाकी</div><div class="k-val">'+inr(totPend)+'</div><div class="k-sub">'+pendingOrders.length+' ऑर्डर पेंडिंग</div></div>'
+      + '    <div class="mec-kpi red"><div class="k-lbl">कम पेमेंट (Claim)</div><div class="k-val">'+inr(totShort)+'</div><div class="k-sub">'+shortOrders.length+' ऑर्डर पर क्लेम</div></div>'
+      + '  </div>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>पैनल</th><th>ऑर्डर</th><th>Delivered</th><th>RTO/Ret</th><th>Sale</th><th>Fees</th><th>Expected</th><th>Bank Recv</th><th>Pending</th><th>Short/Claim</th><th>Est Profit</th></tr></thead><tbody>'+pRows+'</tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>⏳ जिन ऑर्डर का पैसा अभी बैंक में नहीं आया ('+pendingOrders.length+')</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>तारीख</th><th>पैनल</th><th>Order ID</th><th>आइटम</th><th>स्टेटस</th><th>बाकी रकम</th><th>एक्शन</th></tr></thead><tbody>'+pendRows+'</tbody></table></div>'
+      + '</div>'
+      + '<div class="mec-card">'
+      + '  <h3><span>⚠️ कम पेमेंट / क्लेम करने लायक ऑर्डर ('+shortOrders.length+')</span></h3>'
+      + '  <div class="mec-tbl-wrap"><table class="mec-tbl"><thead><tr><th>तारीख</th><th>पैनल</th><th>Order ID</th><th>आइटम</th><th>Expected</th><th>Bank Recv</th><th>कम मिला (Loss)</th></tr></thead><tbody>'+shortRows+'</tbody></table></div>'
+      + '</div>';
+  }
+
+  function renderAutoImport(){
+    var st = document.getElementById('mecStage');
+    if(!st) return;
+    var nav = '<div class="mec-subtabs">'
+      + '<button type="button" class="mec-stab'+(subTab==='pdf'?' active':'')+'" onclick="mecSwitchSubTab(\'pdf\')">📄 1. Shipping / Billing PDF अपलोड</button>'
+      + '<button type="button" class="mec-stab'+(subTab==='ordersheet'?' active':'')+'" onclick="mecSwitchSubTab(\'ordersheet\')">📋 2. पैनल ऑर्डर शीट (CSV/Excel)</button>'
+      + '<button type="button" class="mec-stab'+(subTab==='payment'?' active':'')+'" onclick="mecSwitchSubTab(\'payment\')">💰 3. पेमेंट शीट ऑटो-मैचिंग</button>'
+      + '<button type="button" class="mec-stab'+(subTab==='report'?' active':'')+'" onclick="mecSwitchSubTab(\'report\')">📊 4. पैनल रिपोर्ट व क्लेम लिस्ट</button>'
+      + '</div>';
+    var body = '';
+    if(subTab === 'pdf') body = renderSubPdf();
+    else if(subTab === 'ordersheet') body = renderSubOrderSheet();
+    else if(subTab === 'payment') body = renderSubPayment();
+    else body = renderSubReport();
+    st.innerHTML = nav + body;
+  }
+
+  window.mecRenderAutoImport = renderAutoImport;
 })();
 </script>
 
