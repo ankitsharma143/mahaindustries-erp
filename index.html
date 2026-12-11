@@ -37082,6 +37082,9 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 (function(){
   var FB_KEY   = 'mahaCloud_fbUrl';
   var SEC_KEY  = 'mahaCloud_fbAuth';
+  var MODE_KEY = 'mahaCloud_mode';
+  var GD_URL   = 'mahaCloud_gdUrl';
+  var GD_TOK   = 'mahaCloud_gdToken';
   var DEFAULT_FB_URL  = 'https://maha-erp-c0801-default-rtdb.firebaseio.com';
   var DEFAULT_FB_AUTH = '';
   try{
@@ -37284,11 +37287,19 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
   /* Push a single company's isolated snapshot to its own Firebase path */
   function pushCompanyNs(ns){
-    var urlBuilder = function(noAuth){ return fbEndpointForNs(ns, 'live_state', noAuth); };
-    if(!urlBuilder(false)) return Promise.resolve(false);
     var snap = collectErpDataForNs(ns);
     if(!Object.keys(snap).length) return Promise.resolve(false);
     var payload = { dataset: ns, deviceId: MY_DEVICE_ID, updatedAt: Date.now(), device: navigator.userAgent.slice(0,48), data: snap };
+    if(getSyncMode() === 'gdrive'){
+      if(!getGdUrl()) return Promise.resolve(false);
+      return gdRequest('put', ns + '_live', payload).then(function(){
+        clearNsDirty(ns);
+        if(ns === activeNs()){ lsSet(Q_KEY,'0'); lsSet(ERR_KEY,''); lsSet(LAST_KEY, String(Date.now())); }
+        return true;
+      });
+    }
+    var urlBuilder = function(noAuth){ return fbEndpointForNs(ns, 'live_state', noAuth); };
+    if(!urlBuilder(false)) return Promise.resolve(false);
     return fbFetchWithAuthFallback(urlBuilder, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
@@ -37371,6 +37382,93 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     return base + '/mahaindustries_erp/' + subPath + '.json' + (auth ? ('?auth=' + encodeURIComponent(auth)) : '');
   }
 
+  function getSyncMode(){
+    var m = rawLsGet(MODE_KEY) || lsGet(MODE_KEY, 'firebase');
+    return m === 'gdrive' ? 'gdrive' : 'firebase';
+  }
+  function getGdUrl(){ return String(rawLsGet(GD_URL) || lsGet(GD_URL, '') || '').trim(); }
+  function getGdTok(){ return String(rawLsGet(GD_TOK) || lsGet(GD_TOK, 'MahaERP2026') || '').trim(); }
+  function isSyncConfigured(){
+    return getSyncMode() === 'gdrive' ? /^https:\/\/script\.google\.com\/macros\/s\//i.test(getGdUrl()) : !!normalizeFbUrl(lsGet(FB_KEY,''));
+  }
+
+  function gdRequest(action, pathKey, payloadObj){
+    var url = getGdUrl();
+    if(!url) return Promise.reject(new Error('Google Drive Apps Script URL खाली है'));
+    var tok = getGdTok();
+    if(action === 'get'){
+      var sep = url.indexOf('?') >= 0 ? '&' : '?';
+      return fetch(url + sep + 'action=get&path=' + encodeURIComponent(pathKey) + '&token=' + encodeURIComponent(tok))
+        .then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.json(); })
+        .then(function(j){ if(j && j.error) throw new Error(j.error); return (j && j.data) ? j.data : null; });
+    }
+    return fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'put', path: pathKey, token: tok, backupDate: todayISO(), payload: payloadObj })
+    }).then(function(r){ if(!r.ok) throw new Error('Drive HTTP ' + r.status); return r.json(); })
+      .then(function(j){ if(j && j.error) throw new Error(j.error); return true; });
+  }
+
+  window.mahaCopyDriveAppsScript = function(){
+    var tok = ((document.getElementById('mcGdTok')||{}).value || getGdTok() || 'MahaERP2026').trim();
+    var code = [
+      '/* === MAHA ERP GOOGLE DRIVE REAL-TIME SYNC & AUTO-BACKUP (Code.gs) === */',
+      'var SECRET_TOKEN = "' + tok.replace(/"/g,'') + '";',
+      'var FOLDER_NAME  = "MahaERP_Cloud_Sync";',
+      '',
+      'function getFolder_() {',
+      '  var it = DriveApp.getFoldersByName(FOLDER_NAME);',
+      '  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);',
+      '}',
+      'function writeJson_(folder, name, text) {',
+      '  var it = folder.getFilesByName(name);',
+      '  if (it.hasNext()) { it.next().setContent(text); }',
+      '  else { folder.createFile(name, text, MimeType.PLAIN_TEXT); }',
+      '}',
+      'function readJson_(folder, name) {',
+      '  var it = folder.getFilesByName(name);',
+      '  return it.hasNext() ? JSON.parse(it.next().getBlob().getDataAsString()) : null;',
+      '}',
+      'function jsonOut_(obj) {',
+      '  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);',
+      '}',
+      'function doGet(e) {',
+      '  try {',
+      '    var p = e.parameter || {};',
+      '    if (SECRET_TOKEN && p.token !== SECRET_TOKEN) return jsonOut_({ error: "Invalid Token" });',
+      '    var path = String(p.path || "MAHA_CLEAN_live").replace(/[^A-Za-z0-9_\-]/g, "_") + ".json";',
+      '    var data = readJson_(getFolder_(), path);',
+      '    return jsonOut_({ ok: true, data: data });',
+      '  } catch (err) { return jsonOut_({ error: String(err) }); }',
+      '}',
+      'function doPost(e) {',
+      '  try {',
+      '    var body = JSON.parse(e.postData.contents || "{}");',
+      '    if (SECRET_TOKEN && body.token !== SECRET_TOKEN) return jsonOut_({ error: "Invalid Token" });',
+      '    var folder = getFolder_();',
+      '    var safePath = String(body.path || "MAHA_CLEAN_live").replace(/[^A-Za-z0-9_\-]/g, "_");',
+      '    var txt = JSON.stringify(body.payload || {});',
+      '    writeJson_(folder, safePath + ".json", txt);',
+      '    if (body.backupDate && safePath !== "companies_registry") {',
+      '      var bName = "Backup_" + safePath + "_" + String(body.backupDate).replace(/[^0-9\-]/g, "") + ".json";',
+      '      writeJson_(folder, bName, txt);',
+      '    }',
+      '    return jsonOut_({ ok: true, saved: safePath });',
+      '  } catch (err) { return jsonOut_({ error: String(err) }); }',
+      '}'
+    ].join('\n');
+    try{
+      if(navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(code).then(function(){ say('📋 Google Apps Script (Code.gs) कॉपी हो गया! script.google.com पर पेस्ट करें।'); });
+      } else {
+        prompt('यह कोड कॉपी करें और script.google.com पर पेस्ट करें:', code);
+      }
+    }catch(e){
+      prompt('यह कोड कॉपी करें और script.google.com पर पेस्ट करें:', code);
+    }
+  };
+
   function fbFetchWithAuthFallback(urlBuilder, opts){
     var u1 = urlBuilder(false);
     if(!u1) return Promise.reject(new Error('No Firebase URL'));
@@ -37401,11 +37499,11 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     }
 
     var regUrlBuilder = function(noAuth){ return fbGlobalEndpoint('companies_registry', noAuth); };
+    var fetchRegP = (getSyncMode() === 'gdrive')
+      ? gdRequest('get', 'companies_registry')
+      : fbFetchWithAuthFallback(regUrlBuilder).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.json(); });
 
-    return fbFetchWithAuthFallback(regUrlBuilder).then(function(r){
-      if(!r.ok) throw new Error('HTTP ' + r.status);
-      return r.json();
-    }).then(function(remote){
+    return fetchRegP.then(function(remote){
       var remList = (remote && Array.isArray(remote.companies)) ? remote.companies : [];
       var remDel = (remote && remote.deletedIds && typeof remote.deletedIds === 'object') ? remote.deletedIds : {};
 
@@ -37489,11 +37587,10 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
       if(remoteNeedsPush){
         var payload = { companies: mergedList, deletedIds: mergedDel, updatedAt: Date.now() };
-        return fbFetchWithAuthFallback(regUrlBuilder, {
-          method: 'PUT',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        }).then(function(){ return true; }).catch(function(){ return localChanged; });
+        var putRegP = (getSyncMode() === 'gdrive')
+          ? gdRequest('put', 'companies_registry', payload)
+          : fbFetchWithAuthFallback(regUrlBuilder, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) });
+        return putRegP.then(function(){ return true; }).catch(function(){ return localChanged; });
       }
       return localChanged;
     }).catch(function(e){
@@ -37512,7 +37609,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
 
   function refreshNetPill(){
     var online = navigator.onLine !== false;
-    var hasFb = !!normalizeFbUrl(lsGet(FB_KEY, ''));
+    var hasFb = isSyncConfigured();
     var dirtyCnt = getDirtyNsCount();
     var pend = (lsGet(Q_KEY, '0') === '1') || dirtyCnt > 0;
     if(!online){
@@ -37524,7 +37621,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     } else if(pend){
       updateCloudPill('⏳ Pending Sync' + (dirtyCnt > 1 ? (' (' + dirtyCnt + ')') : ''), 'gold');
     } else {
-      updateCloudPill('☁️ Live Synced', 'active');
+      updateCloudPill(getSyncMode()==='gdrive' ? '📁 Drive Synced' : '☁️ Live Synced', 'active');
     }
   }
 
@@ -37533,6 +37630,24 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     if(!manual && !initialPullDone) return Promise.resolve(false);
     if(typeof window.mahaSyncCompaniesRegistry === 'function'){
       window.mahaSyncCompaniesRegistry('push');
+    }
+    if(getSyncMode() === 'gdrive'){
+      if(!isSyncConfigured()){
+        if(manual) say('पहले Google Drive Apps Script URL सेव करें।');
+        return Promise.resolve(false);
+      }
+      if(navigator.onLine === false){ lsSet(Q_KEY,'1'); refreshNetPill(); return Promise.resolve(false); }
+      syncing = true; refreshNetPill();
+      return pushCompanyNs(activeNs()).then(function(){
+        syncing = false; refreshNetPill();
+        if(manual) say('✅ Google Drive Sync & Daily Backup पूरा हो गया!');
+        return true;
+      }).catch(function(err){
+        lsSet(Q_KEY,'1'); lsSet(ERR_KEY, (err&&err.message)||'Drive Sync Error');
+        syncing = false; refreshNetPill();
+        if(manual) say('⚠ Drive Sync: ' + lsGet(ERR_KEY,''));
+        return false;
+      });
     }
     var rawFb = lsGet(FB_KEY, '').trim();
     var url = fbEndpoint('live_state');
@@ -37607,6 +37722,31 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   }
 
   window.mahaCloudPull = function(manual){
+    if(getSyncMode() === 'gdrive'){
+      if(!isSyncConfigured() || navigator.onLine === false){
+        initialPullDone = true;
+        if(manual) say('पहले Google Drive Script URL सेव करें और इंटरनेट ON रखें।');
+        return Promise.resolve(false);
+      }
+      var regGd = (typeof window.mahaSyncCompaniesRegistry === 'function') ? window.mahaSyncCompaniesRegistry('pull') : Promise.resolve(false);
+      return Promise.all([regGd, gdRequest('get', activeNs() + '_live')]).then(function(both){
+        initialPullDone = true;
+        lsSet(ERR_KEY, '');
+        var regCh = !!both[0], res = both[1];
+        var dCh = !!(res && res.data && applyCloudSnapshot(res.data, res.dataset));
+        if(dCh || regCh){
+          lsSet(LAST_KEY, String(Date.now())); lsSet(Q_KEY,'0'); refreshNetPill();
+          refreshErpUiAfterPull(manual);
+        } else if(manual){
+          say('📁 Google Drive से सभी डेटा पहले से ही अपडेटेड है!');
+        }
+        return true;
+      }).catch(function(e){
+        initialPullDone = true; lsSet(ERR_KEY, 'Drive Pull: ' + ((e&&e.message)||'Failed'));
+        if(manual) say('⚠ ' + lsGet(ERR_KEY,''));
+        return false;
+      });
+    }
     var url = fbEndpoint('live_state');
     if(!url || navigator.onLine === false){
       initialPullDone = true;
@@ -37727,7 +37867,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
         origSet(Q_KEY, '1');
         markNsDirty(activeNs());
         refreshNetPill();
-        if(navigator.onLine !== false && normalizeFbUrl(lsGet(FB_KEY,''))){
+        if(navigator.onLine !== false && isSyncConfigured()){
           if(pushTimer) clearTimeout(pushTimer);
           pushTimer = setTimeout(function(){ mahaCloudPush(false); }, 1800);
         }
@@ -37752,9 +37892,20 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
       + '<h3>Live Status: ' + (online ? '<span style="color:#0b7a4b">🟢 Online</span>' : '<span style="color:#c0392b">🔴 Offline (Local Save Active)</span>') + '</h3>'
       + '<p class="mp20-sub">Last Cloud Sync: <b>' + (last ? new Date(Number(last)).toLocaleString('en-IN') : 'Not synced yet') + '</b> • Pending Queue: <b>' + (pend ? 'Yes (Will auto-sync)' : 'All Synced') + '</b> • 🏢 Synced Companies: <b>' + (function(){ try{ var c=JSON.parse(rawLsGet(REG_KEY)||'[]'); return Array.isArray(c)?c.length:1; }catch(e){ return 1; } })() + '</b></p>'
       + (lastErr ? '<div style="margin-bottom:10px;padding:9px 11px;border-radius:8px;background:#fef2f2;border:1px solid #fecaca;color:#991b1b;font-size:12px"><b>⚠ Sync Status Note:</b> ' + escH(lastErr) + '</div>' : '')
-      + '<div class="mp20-row">'
-      + '<div><label>Firebase Realtime Database URL</label><input id="mcFbUrl" placeholder="https://maha-erp-c0801-default-rtdb.firebaseio.com" value="'+escH(fbUrl)+'"></div>'
-      + '<div><label>Database Secret / Auth Token (Optional)</label><input id="mcFbAuth" type="password" placeholder="Optional auth token" value="'+escH(fbAuth)+'"></div></div>'
+      + '<div style="display:flex;gap:6px;margin-bottom:10px;flex-wrap:wrap">'
+      + '<button type="button" class="meb-btn '+(getSyncMode()==='firebase'?'gold':'')+'" style="'+(getSyncMode()==='firebase'?'':'background:#e2e8f0;color:#0f172a')+'" onclick="mahaSetSyncMode(\'firebase\')">🔥 Firebase Sync (Default)</button>'
+      + '<button type="button" class="meb-btn '+(getSyncMode()==='gdrive'?'gold':'')+'" style="'+(getSyncMode()==='gdrive'?'background:#059669;color:#fff':'background:#e2e8f0;color:#0f172a')+'" onclick="mahaSetSyncMode(\'gdrive\')">📁 Google Drive Sync (Test Mode)</button>'
+      + '</div>'
+      + (getSyncMode()==='gdrive'
+        ? ('<div style="padding:10px;border-radius:9px;background:#ecfdf5;border:1px solid #6ee7b7;margin-bottom:10px;font-size:12px;color:#065f46">'
+           + '<b>📁 100% फ्री Google Drive Sync (बिना Firebase):</b> पहले <b>script.google.com</b> खोलें → नीचे वाला कोड कॉपी करके Deploy (Web App → Anyone) करें → जो URL मिले उसे यहाँ सेव करें। रोज़ाना ऑटो-बैकअप आपके <b>MahaERP_Cloud_Sync</b> ड्राइव फोल्डर में बनेगा!'
+           + '<div style="margin-top:7px"><button type="button" class="meb-btn" style="background:#059669;color:#fff;padding:5px 10px;font-size:11.5px" onclick="mahaCopyDriveAppsScript()">📋 Google Apps Script (Code.gs) कॉपी करें</button></div></div>'
+           + '<div class="mp20-row">'
+           + '<div><label>Google Apps Script Web App URL</label><input id="mcGdUrl" placeholder="https://script.google.com/macros/s/.../exec" value="'+escH(getGdUrl())+'"></div>'
+           + '<div><label>Private Security Token (Passcode)</label><input id="mcGdTok" placeholder="MahaERP2026" value="'+escH(getGdTok())+'"></div></div>')
+        : ('<div class="mp20-row">'
+           + '<div><label>Firebase Realtime Database URL</label><input id="mcFbUrl" placeholder="https://maha-erp-c0801-default-rtdb.firebaseio.com" value="'+escH(fbUrl)+'"></div>'
+           + '<div><label>Database Secret / Auth Token (Optional)</label><input id="mcFbAuth" type="password" placeholder="Optional auth token" value="'+escH(fbAuth)+'"></div></div>'))
       + '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'
       + '<button type="button" class="meb-btn gold" onclick="mahaCloudSaveCfg()">💾 Save &amp; Sync Now</button>'
       + '<button type="button" class="meb-btn" style="background:#0284c7;color:#fff" onclick="mahaSyncAllCompaniesNow(true)">🔄 सभी कंपनियाँ सिंक करें</button>'
@@ -37769,7 +37920,21 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
   window.closeMahaCloudSync = function(){
     var ov = document.getElementById('mahaCloudOv'); if(ov) ov.classList.remove('show');
   };
+  window.mahaSetSyncMode = function(m){
+    rawLsSet(MODE_KEY, m === 'gdrive' ? 'gdrive' : 'firebase');
+    lsSet(MODE_KEY, m === 'gdrive' ? 'gdrive' : 'firebase');
+    refreshNetPill();
+    openMahaCloudSync();
+  };
   window.mahaCloudSaveCfg = function(){
+    if(getSyncMode() === 'gdrive'){
+      var gu = ((document.getElementById('mcGdUrl')||{}).value||'').trim();
+      var gt = ((document.getElementById('mcGdTok')||{}).value||'MahaERP2026').trim();
+      rawLsSet(GD_URL, gu); lsSet(GD_URL, gu);
+      rawLsSet(GD_TOK, gt); lsSet(GD_TOK, gt);
+      mahaCloudPush(true).then(function(){ openMahaCloudSync(); });
+      return;
+    }
     var u = normalizeFbUrl(((document.getElementById('mcFbUrl')||{}).value||'').trim());
     var a = ((document.getElementById('mcFbAuth')||{}).value||'').trim();
     lsSet(FB_KEY, u); lsSet(SEC_KEY, a);
@@ -37891,7 +38056,7 @@ html.maha-royal-theme .mp20-tbl th{background:#182744;color:#f5dc8e}
     runLocalAutoBackup();
     setInterval(runLocalAutoBackup, 1800000);
     setInterval(function(){
-      if(navigator.onLine === false || !normalizeFbUrl(lsGet(FB_KEY,''))) return;
+      if(navigator.onLine === false || !isSyncConfigured()) return;
       if(getDirtyNsCount() > 0 || lsGet(Q_KEY,'0')==='1'){
         mahaSyncAllCompaniesNow(false);
       } else if(initialPullDone){
